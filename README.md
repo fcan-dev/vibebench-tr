@@ -57,7 +57,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details and the local preview command
 ## Decoding used for the current Bilge-9B run
 
 ```
-max_tokens = 512, temperature = 0.6, top_p = 0.9, repetition_penalty = 1.1
+max_tokens = 64, temperature = 0.6, top_p = 0.9, repetition_penalty = 1.1
 (do_sample=True, one fresh /v1/completions request per question)
 ```
 
