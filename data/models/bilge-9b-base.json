@@ -107,5 +107,5 @@
       "question_id": "Q8"
     }
   ],
-  "disclaimer": "Bu model, talimat takibi için sonradan eğitilmemiş (post-training uygulanmamış) bir temel (base) modeldir. Doğrudan asistan olarak kullanılmak üzere tasarlanmamıştır; cevapları düzensiz, eksik veya hatalı olabilir. Bu karşılaştırmada yalnızca fikir vermesi ve referans olması amacıyla yer almaktadır."
+  "disclaimer": "Bu model, instruct için post-training'den geçirilmemiş, base modeldir. Doğrudan asistan olarak kullanılmak üzere tasarlanmamıştır; cevapları düzensiz, eksik veya hatalı olabilir. Bu karşılaştırmada yalnızca fikir vermesi ve referans olması amacıyla yer almaktadır."
 }
