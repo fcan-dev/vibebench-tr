@@ -283,7 +283,7 @@ async function init() {
 }
 
 function renderModelCards() {
-  document.getElementById("modelCards").innerHTML = state.data.models.map(m => {
+  document.getElementById("modelCards").innerHTML = state.data.models.filter(m => m.id === state.model).map(m => {
     const s = m.serving || {};
     const stats = [
       ["GPU", esc(s.gpu || "–")],
@@ -318,6 +318,7 @@ function renderModelChips() {
   el.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
     state.model = b.dataset.model;
     renderModelChips();
+    renderModelCards();
     renderQuestions();
   }));
 }
