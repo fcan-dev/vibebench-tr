@@ -83,6 +83,8 @@
   .ans-text pre code { background: none; padding: 0; color: inherit; }
   .ans-text hr { border: none; border-top: 1px solid var(--line); margin: 14px 0; }
   .ans-text strong { font-weight: 650; }
+  .math-block { margin: 10px 0; }
+  .boxed { display: inline-block; border: 1px solid var(--line); background: var(--chip); padding: 4px 12px; border-radius: 6px; font-family: var(--serif); }
   .more { font-size: 12px; color: var(--teal); cursor: pointer; user-select: none; display: inline-block; margin-top: 6px; }
   .unanswered { color: var(--muted); font-style: italic; padding: 12px 0 2px; }
   .hidden { display: none !important; }
@@ -143,8 +145,18 @@ function inlineMd(raw) {
   s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
   s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/\\boxed\s*\{\s*\\text\s*\{([\s\S]*?)\}\s*\}/g, (m, t) => '<span class="boxed">' + t + '</span>');
+  s = s.replace(/\\boxed\s*\{([^{}]+)\}/g, (m, t) => '<span class="boxed">' + t + '</span>');
+  s = s.replace(/\\text\s*\{([^{}]*)\}/g, "$1");
   s = s.replace(/\u0001(\d+)\u0001/g, (m, i) => "<code>" + codes[+i] + "</code>");
   return s;
+}
+
+function texBlock(raw) {
+  let h = inlineMd(raw);
+  h = h.replace(/\\([a-zA-Z]+)\s*/g, "");
+  h = h.replace(/[{}]/g, "");
+  return h;
 }
 
 function md(src) {
@@ -153,6 +165,11 @@ function md(src) {
   text = text.replace(/```[^\n]*\n([\s\S]*?)```/g, (m, code) => {
     fences.push(code.replace(/\n$/, ""));
     return "\n\u0000" + (fences.length - 1) + "\u0000\n";
+  });
+  const maths = [];
+  text = text.replace(/\\\[([\s\S]*?)\\\]/g, (m, body) => {
+    maths.push(body.trim());
+    return "\n\u0003" + (maths.length - 1) + "\u0003\n";
   });
   const lines = text.split("\n");
   const out = [];
@@ -173,6 +190,9 @@ function md(src) {
     // fenced code block placeholder
     const ph = trimmed.match(/^\u0000(\d+)\u0000$/);
     if (ph) { closeAllLists(); out.push("<pre><code>" + esc(fences[+ph[1]]) + "</code></pre>"); i++; continue; }
+    // display math placeholder
+    const mh = trimmed.match(/^\u0003(\d+)\u0003$/);
+    if (mh) { closeAllLists(); out.push('<div class="math-block">' + texBlock(maths[+mh[1]]) + "</div>"); i++; continue; }
     // blank line
     if (!trimmed) { closeAllLists(); i++; continue; }
     // horizontal rule
@@ -225,7 +245,7 @@ function md(src) {
     closeAllLists();
     const para = [];
     while (i < lines.length && lines[i].trim()
-           && !/^\s*(\u0000\d+\u0000|>|#{1,6}\s|([-*+•]|\d+[.)])\s+)/.test(lines[i])
+           && !/^\s*(\u0000\d+\u0000|\u0003\d+\u0003|>|#{1,6}\s|([-*+•]|\d+[.)])\s+)/.test(lines[i])
            && !hrRe.test(lines[i].trim())) {
       para.push(inlineMd(lines[i].trim())); i++;
     }
