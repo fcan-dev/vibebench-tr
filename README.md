@@ -1,6 +1,6 @@
 ---
 title: VibeBench TR
-emoji: 🇹🇷
+emoji: 🧪
 colorFrom: red
 colorTo: gray
 sdk: static
