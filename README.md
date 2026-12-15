@@ -61,8 +61,9 @@ max_tokens = 512, temperature = 0.6, top_p = 0.9, repetition_penalty = 1.1
 (do_sample=True, one fresh /v1/completions request per question)
 ```
 
-Bilge-9B-base has no chat template. No system prompt is used: each question text is sent
-directly to `/v1/completions` as the raw prompt (one fresh request per question).
+Bilge-9B-base has no chat template, so the simple system prompt stored in
+`data/models/<id>.json` under `run.system_prompt` is applied as a plain prompt prefix
+(`Sistem: ... / Kullanıcı: ... / Asistan:`), one fresh `/v1/completions` request per question.
 
 ## Licence
 
