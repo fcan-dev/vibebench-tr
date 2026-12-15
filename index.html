@@ -298,7 +298,7 @@ function renderModelCards() {
       <div class="mc-grid">${stats}</div>
       <div class="mc-foot">
         <span>Timestamp: 2026-12-25</span>
-        <span>Temperature: 0</span>
+        <span>Temperature: ${esc((m.run && m.run.temperature) ?? "0")}</span>
       </div>
     </div>`;
   }).join("");

@@ -57,7 +57,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details and the local preview command
 ## Decoding used for the current Bilge-9B run
 
 ```
-max_tokens = 2048, temperature = 0.0, top_p = 1.0, one fresh /v1/completions request per question
+max_tokens = 2048, temperature = 0.6, top_p = 0.9, repetition_penalty = 1.1
+(do_sample=True, one fresh /v1/completions request per question)
 ```
 
 Bilge-9B-base has no chat template, so the system prompt is applied as a plain prompt prefix

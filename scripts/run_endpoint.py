@@ -22,10 +22,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def ask_completions(base_url: str, model: str, prompt: str, max_tokens: int, temperature: float):
+def ask_completions(base_url: str, model: str, prompt: str, max_tokens: int, temperature: float,
+                    top_p: float = 1.0, repetition_penalty: float = 1.0):
     body = json.dumps({
         "model": model, "prompt": prompt, "max_tokens": max_tokens,
-        "temperature": temperature, "top_p": 1.0,
+        "temperature": temperature, "top_p": top_p,
+        "repetition_penalty": repetition_penalty,
     }).encode("utf-8")
     req = urllib.request.Request(
         base_url.rstrip("/") + "/completions", data=body,
@@ -49,14 +51,15 @@ def ask_completions(base_url: str, model: str, prompt: str, max_tokens: int, tem
 
 
 def ask_chat(base_url: str, model: str, prompt: str, max_tokens: int, temperature: float,
-             system_prompt: str | None = None):
+             system_prompt: str | None = None, top_p: float = 1.0, repetition_penalty: float = 1.0):
     messages = []
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": prompt})
     body = json.dumps({
         "model": model, "messages": messages,
-        "max_tokens": max_tokens, "temperature": temperature, "top_p": 1.0,
+        "max_tokens": max_tokens, "temperature": temperature, "top_p": top_p,
+        "repetition_penalty": repetition_penalty,
     }).encode("utf-8")
     req = urllib.request.Request(
         base_url.rstrip("/") + "/chat/completions", data=body,
@@ -87,6 +90,8 @@ def main(argv=None) -> int:
     ap.add_argument("--max-tokens", type=int, default=None, help="override run.max_tokens")
     ap.add_argument("--temperature", type=float, default=None, help="override run.temperature")
     ap.add_argument("--force", action="store_true", help="re-ask all questions (replace existing results)")
+    ap.add_argument("--top-p", type=float, default=None, help="override run.top_p")
+    ap.add_argument("--repetition-penalty", type=float, default=None, help="override run.repetition_penalty")
     args = ap.parse_args(argv)
 
     mpath = Path(args.model_file)
@@ -99,6 +104,9 @@ def main(argv=None) -> int:
     api = ep.get("api", "openai-completions")
     max_tokens = args.max_tokens if args.max_tokens is not None else int(run.get("max_tokens", 256))
     temperature = args.temperature if args.temperature is not None else float(run.get("temperature", 0.0))
+    top_p = args.top_p if args.top_p is not None else float(run.get("top_p", 1.0))
+    repetition_penalty = (args.repetition_penalty if args.repetition_penalty is not None
+                          else float(run.get("repetition_penalty", 1.0)))
     system_prompt = run.get("system_prompt") or model.get("system_prompt")
     if not base_url:
         print("error: no endpoint.base_url in model file (or pass --base-url)", file=sys.stderr)
@@ -116,12 +124,14 @@ def main(argv=None) -> int:
     for q in missing:
         print(f"  {q['id']} ...", end=" ", flush=True)
         if ask is ask_chat:
-            r = ask_chat(base_url, model_id, q["text"], max_tokens, temperature, system_prompt)
+            r = ask_chat(base_url, model_id, q["text"], max_tokens, temperature, system_prompt,
+                         top_p=top_p, repetition_penalty=repetition_penalty)
         else:
             prompt = q["text"]
             if system_prompt:
                 prompt = f"Sistem: {system_prompt}\n\nKullanıcı: {q['text']}\nAsistan:"
-            r = ask_completions(base_url, model_id, prompt, max_tokens, temperature)
+            r = ask_completions(base_url, model_id, prompt, max_tokens, temperature,
+                                top_p=top_p, repetition_penalty=repetition_penalty)
         r["question_id"] = q["id"]
         model.setdefault("results", []).append(r)
         print(f"{r['completion_tokens']} tok, {r['latency_ms'] / 1000:.1f}s, {r['tok_s']} tok/s")
