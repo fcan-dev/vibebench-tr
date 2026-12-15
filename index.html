@@ -87,12 +87,12 @@
 <div class="wrap">
   <header class="top">
     <div class="eyebrow">vibebench-tr · qualitative benchmark</div>
-    <h1>Bilge-9B<span style="color:var(--accent)">.</span> Turkish questions, answered.</h1>
-    <p class="lede">A small hand-written Turkish question bank sent to Bilge-9B-base, one fresh session per question. Answers are for human judgement — there is no automatic score.</p>
+    <h1>Türkçe LLM’ler<span style="color:var(--accent)">.</span> Sorular, cevaplar.</h1>
+    <p class="lede">An open qualitative benchmark for Turkish LLMs: a hand-written Turkish question bank sent to every configured model, one fresh session per question. Answers are shown for human judgement — there is no automatic score.</p>
     <div class="links">
       <a class="btn" id="githubLink" href="https://github.com/fcan-dev/vibebench-tr" target="_blank" rel="noopener">GitHub repo</a>
-      <a class="btn" id="hfModelLink" href="https://huggingface.co/BILGEM-AI/Bilge-9B-base" target="_blank" rel="noopener">Base model on HF</a>
-      <a class="btn" href="#contribute">Contribute a question</a>
+      <a class="btn" href="https://huggingface.co/spaces/fatih-can/vibebench-tr" target="_blank" rel="noopener">HF Space</a>
+      <a class="btn" href="#contribute">Add a question / model</a>
     </div>
   </header>
 
@@ -107,8 +107,8 @@
   <main id="questions"></main>
 
   <footer id="contribute">
-    <div>Contribute: open a PR editing <code>data/questions.json</code> (see <a href="https://github.com/fcan-dev/vibebench-tr/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>). CI validates the data.</div>
-    <div>Bilge-9B-base © BİLGEM-AI · <a href="https://huggingface.co/BILGEM-AI/Bilge-9B-base" target="_blank" rel="noopener">bilge-community-1.0</a></div>
+    <div>Contribute: open a PR adding a question to <code>data/questions.json</code> or a model to <code>data/models/</code> (see <a href="https://github.com/fcan-dev/vibebench-tr/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>). CI validates the data.</div>
+    <div>Model outputs © their respective authors &amp; licences · open PRs welcome</div>
   </footer>
 </div>
 
@@ -157,7 +157,7 @@ function renderModelCards() {
     return `<div class="model-card">
       <div class="mc-head">
         <div><div class="mc-name">${esc(m.name)}</div>
-          <div class="mc-sub"><a href="${hfUrl}" target="_blank" rel="noopener">${esc(m.hf_model || "")}</a> · base model, no chat template</div></div>
+          <div class="mc-sub"><a href="${hfUrl}" target="_blank" rel="noopener">${esc(m.hf_model || "")}</a>${e.note ? " · " + esc(e.note) : ""}</div></div>
         <span class="license">${esc(m.license || "")}</span>
       </div>
       <div class="mc-grid">${stats}</div>
