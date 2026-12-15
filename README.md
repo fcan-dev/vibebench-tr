@@ -7,7 +7,7 @@ sdk: static
 pinned: false
 ---
 
-# Bilge-9B Vibe Bench
+# VibeBench TR — Bilge-9B
 
 Qualitative Turkish LLM benchmark for [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base).
 A hand-written Turkish question bank is sent to one model, one fresh session per question; the
