@@ -86,6 +86,7 @@
   .math-block { margin: 10px 0; }
   .boxed { display: inline-block; border: 1px solid var(--line); background: var(--chip); padding: 4px 12px; border-radius: 6px; font-family: var(--serif); }
   .more { font-size: 12px; color: var(--teal); cursor: pointer; user-select: none; display: inline-block; margin-top: 6px; }
+  .ans.expandable { cursor: pointer; }
   .unanswered { color: var(--muted); font-style: italic; padding: 12px 0 2px; }
   .hidden { display: none !important; }
 
@@ -102,7 +103,9 @@
   <header class="top">
     <h1>VibeBench-TR</h1>
     <p class="subtitle">Türkçe Dil Modelleri Kalite Karşılaştırması</p>
-    <p class="lede">Bu sayfa, Türkçe Dil Modelleri için açık kaynaklı kalite karşılaştırması amacıyla yapılmıştır. Her Soru, modele ayrı bir session'da sorulmaktadır. Cevaplar puanlanmadan insan değerlendirmesine sunulmaktadır.</p>
+    <p class="lede">Bu sayfa, Türkçe Dil Modelleri için açık kaynaklı kalite karşılaştırması amacıyla yapılmıştır.</p>
+    <p class="lede">Her soru, modele ayrı bir session'da sorulmaktadır.</p>
+    <p class="lede">Cevaplar puanlanmadan insan değerlendirmesine sunulmaktadır.</p>
     <p class="lede">Soru ve model katkılarınız için <a href="https://github.com/fcan-dev/vibebench-tr" target="_blank" rel="noopener">Github reposuna</a> PR açabilirsiniz.</p>
   </header>
 
@@ -337,7 +340,7 @@ function renderQuestions() {
       return `<div class="ans">
         <div class="ans-label"><span class="ans-stats">${stats}</span></div>
         <div class="ans-text clamp">${md(a.answer)}</div>
-        <span class="more" data-more>tam cevabı göster ↓</span>
+        <span class="more hidden" data-more>tam cevabı göster ↓</span>
       </div>`;
     }).join("");
     out.push(`<article class="q" id="${esc(qLabel(q))}">
@@ -346,14 +349,49 @@ function renderQuestions() {
     </article>`);
   }
   el.innerHTML = out.join("");
-  el.querySelectorAll("[data-more]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const t = btn.previousElementSibling;
-      t.classList.toggle("clamp");
-      btn.textContent = t.classList.contains("clamp") ? "tam cevabı göster ↓" : "daralt ↑";
+  setupAnswers(el);
+}
+
+function setupAnswers(root) {
+  root.querySelectorAll(".ans").forEach(ans => {
+    const text = ans.querySelector(".ans-text");
+    const more = ans.querySelector("[data-more]");
+    if (!text || !more) return;
+    const lh = parseFloat(getComputedStyle(text).lineHeight) || 23;
+    const long = text.scrollHeight > lh * 5 + 2;
+    ans.classList.toggle("expandable", long);
+    more.classList.toggle("hidden", !long);
+    if (!long) text.classList.remove("clamp");
+    const setOpen = open => {
+      text.classList.toggle("clamp", !open);
+      more.textContent = open ? "daralt ↑" : "tam cevabı göster ↓";
+    };
+    setOpen(false);
+    ans.addEventListener("click", e => {
+      if (!long || e.target.closest("a")) return;
+      setOpen(text.classList.contains("clamp"));
     });
   });
 }
+
+function expandQuestion(id) {
+  const art = document.getElementById(id);
+  if (!art) return;
+  art.querySelectorAll(".ans.expandable").forEach(ans => {
+    const text = ans.querySelector(".ans-text");
+    const more = ans.querySelector("[data-more]");
+    if (!text) return;
+    text.classList.remove("clamp");
+    if (more) more.textContent = "daralt ↑";
+  });
+}
+
+document.addEventListener("click", e => {
+  const chip = e.target.closest("#qchips a.chip");
+  if (!chip) return;
+  const id = decodeURIComponent((chip.getAttribute("href") || "").slice(1));
+  expandQuestion(id);
+});
 
 init().catch(err => {
   document.getElementById("questions").innerHTML = `<div class="q"><div class="q-head"><div class="q-text">Veri yüklenemedi: ${esc(err.message)}</div></div></div>`;
