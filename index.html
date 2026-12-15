@@ -302,8 +302,8 @@ function renderModelCards() {
       </div>
       <div class="mc-grid">${stats}</div>
       <div class="mc-foot">
-        <span>Çıkış (ay-yıl): ${esc(m.release ?? "–")}</span>
-        <span>Timestamp: ${esc((m.run && m.run.date) ?? "–")}</span>
+        <span>Yayınlanma Tarihi: ${esc(m.release ?? "–")}</span>
+        <span>Test Tarihi: ${esc((m.run && m.run.date) ?? "–")}</span>
         <span>Temperature: ${esc((m.run && m.run.temperature) ?? "0")}</span>
         <span>Max Token: ${esc((m.run && m.run.max_tokens) ?? "–")}</span>
         <span>Top P: ${esc((m.run && m.run.top_p) ?? "–")}</span>
