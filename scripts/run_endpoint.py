@@ -24,11 +24,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def ask_completions(base_url: str, model: str, prompt: str, max_tokens: int, temperature: float,
                     top_p: float = 1.0, repetition_penalty: float = 1.0):
-    body = json.dumps({
+    payload = {
         "model": model, "prompt": prompt, "max_tokens": max_tokens,
-        "temperature": temperature, "top_p": top_p,
-        "repetition_penalty": repetition_penalty,
-    }).encode("utf-8")
+        "temperature": temperature, "repetition_penalty": repetition_penalty,
+    }
+    if top_p and top_p > 0:
+        payload["top_p"] = top_p
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         base_url.rstrip("/") + "/completions", data=body,
         headers={"Content-Type": "application/json", "Authorization": "Bearer EMPTY"},
@@ -56,11 +58,14 @@ def ask_chat(base_url: str, model: str, prompt: str, max_tokens: int, temperatur
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": prompt})
-    body = json.dumps({
+    payload = {
         "model": model, "messages": messages,
-        "max_tokens": max_tokens, "temperature": temperature, "top_p": top_p,
+        "max_tokens": max_tokens, "temperature": temperature,
         "repetition_penalty": repetition_penalty,
-    }).encode("utf-8")
+    }
+    if top_p and top_p > 0:
+        payload["top_p"] = top_p
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         base_url.rstrip("/") + "/chat/completions", data=body,
         headers={"Content-Type": "application/json", "Authorization": "Bearer EMPTY"},
