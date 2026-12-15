@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 QID_RE = re.compile(r"^Q\d+$")
+RELEASE_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
 
 def _load(path: Path):
@@ -50,11 +51,14 @@ def validate_model(obj, known_qids, path="model") -> list[str]:
     errs: list[str] = []
     if not isinstance(obj, dict):
         return [f"{path}: must be a JSON object"]
-    for key in ("id", "name", "hf_model", "endpoint", "serving", "run", "results"):
+    for key in ("id", "name", "hf_model", "release", "endpoint", "serving", "run", "results"):
         if key not in obj:
             errs.append(f"{path}: missing '{key}'")
     if errs:
         return errs
+    rel = obj["release"]
+    if rel is not None and not (isinstance(rel, str) and RELEASE_RE.match(rel)):
+        errs.append(f"{path}: 'release' must be a 'YYYY-MM' month string or null, got {rel!r}")
     res = obj["results"]
     if not isinstance(res, list):
         return [f"{path}: results must be an array"]

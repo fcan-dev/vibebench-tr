@@ -34,8 +34,10 @@ Thanks for helping grow the Turkish LLM question bank! Everything is plain JSON 
 
 ## Add a model / another endpoint
 
-Copy `data/models/bilge-9b-base.json`, change `id`, `name`, `endpoint` and `serving`, clear
-`results`, then add an entry to `data/manifest.json`:
+Copy `data/models/bilge-9b-base.json`, change `id`, `name`, `hf_model`, `endpoint`, `serving`
+and `release`, clear `results`, then add an entry to `data/manifest.json`.
+`release` is the model's release month as `"YYYY-MM"` (e.g. `"2026-12"`); use `null` if the
+release month is unknown and fill it in later.
 
 ```json
 { "id": "my-model", "file": "data/models/my-model.json" }

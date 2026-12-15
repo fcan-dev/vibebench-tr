@@ -4,6 +4,7 @@
   "name": "Kıvılcım-Bilge-9B-Instruct-TR",
   "hf_model": "merterbak/Kivilcim-Bilge-9B-Instruct-TR",
   "license": "bilge-community-1.0",
+  "release": "2026-12",
   "endpoint": {
     "provider": "self-hosted (transcription-server)",
     "base_url": "http://192.168.1.8:8095/v1",

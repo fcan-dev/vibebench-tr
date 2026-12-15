@@ -74,6 +74,7 @@ class TestValidateModel(unittest.TestCase):
     def model(self):
         return {
             "schema": 1, "id": "m", "name": "M", "hf_model": "x/y",
+            "release": "2026-12",
             "endpoint": {"base_url": "http://localhost:1/v1", "model": "m"},
             "serving": {}, "run": {},
             "results": [{"question_id": "Q1", "answer": "ok", "completion_tokens": 1,
@@ -82,6 +83,21 @@ class TestValidateModel(unittest.TestCase):
 
     def test_ok(self):
         self.assertEqual(validate.validate_model(self.model(), {"Q1"}), [])
+
+    def test_release_null_allowed(self):
+        m = self.model()
+        m["release"] = None
+        self.assertEqual(validate.validate_model(m, {"Q1"}), [])
+
+    def test_release_bad_format(self):
+        m = self.model()
+        m["release"] = "Dec 2026"
+        self.assertTrue(any("'release'" in e for e in validate.validate_model(m, {"Q1"})))
+
+    def test_release_missing(self):
+        m = self.model()
+        del m["release"]
+        self.assertTrue(any("missing 'release'" in e for e in validate.validate_model(m, {"Q1"})))
 
     def test_unknown_question_id(self):
         m = self.model()
