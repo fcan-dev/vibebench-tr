@@ -22,6 +22,7 @@ answers are shown for human judgement (there is no automatic score).
 | id | model | endpoint / serving | notes |
 |---|---|---|---|
 | `bilge-9b-base` | [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base) | self-hosted vLLM, BF16, `max_model_len=40960`, fp8 KV, RTX 3090 Ti — ~49.8 tok/s | base model, no chat template (`/v1/completions`); licence `bilge-community-1.0` |
+| `kivilcim-bilge-9b-instruct-tr` | [`merterbak/Kivilcim-Bilge-9B-Instruct-TR`](https://huggingface.co/merterbak/Kivilcim-Bilge-9B-Instruct-TR) | self-hosted vLLM 0.35.0, BF16, `max_model_len=40960`, fp8 KV, RTX 3090 Ti — ~44.5 tok/s | instruct + DPO, Turkish chat template (`/v1/chat/completions`); licence `bilge-community-1.0` |
 
 Each model file holds its **endpoint card** (base URL, API, model id, serving/VRAM facts) and its
 **answers** with tokens / latency / tok/s. The viewer renders all models from `data/manifest.json`
@@ -54,16 +55,25 @@ CONTRIBUTING.md             how to add questions, models/endpoints, answers, tes
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details and the local preview command
 (`python3 -m http.server 8000`).
 
-## Decoding used for the current Bilge-9B run
+## Decoding used for the current runs
+
+**Bilge-9B-base**
 
 ```
 max_tokens = 256, temperature = 0.0, top_p = 0.0, repetition_penalty = 1.1
-(do_sample=True, one fresh /v1/completions request per question)
+(do_sample=False, one fresh /v1/completions request per question)
 ```
 
 Bilge-9B-base has no chat template, so the simple system prompt stored in
-`data/models/<id>.json` under `run.system_prompt` is applied as a plain prompt prefix
+`data/models/bilge-9b-base.json` under `run.system_prompt` is applied as a plain prompt prefix
 (`Sistem: ... / Kullanıcı: ... / Asistan:`), one fresh `/v1/completions` request per question.
+
+**Kıvılcım-Bilge-9B-Instruct-TR** (model-card recommended settings, `/v1/chat/completions`)
+
+```
+max_tokens = 512, temperature = 0.6, top_p = 0.9, repetition_penalty = 1.0
+(do_sample=True, Turkish chat template, model default system prompt, one fresh request per question)
+```
 
 ## Licence
 

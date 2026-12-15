@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "id": "kivilcim-bilge-9b-instruct-tr",
+  "name": "Kıvılcım-Bilge-9B-Instruct-TR",
+  "hf_model": "merterbak/Kivilcim-Bilge-9B-Instruct-TR",
+  "license": "bilge-community-1.0",
+  "endpoint": {
+    "provider": "self-hosted (transcription-server)",
+    "base_url": "http://192.168.1.8:8095/v1",
+    "api": "openai-chat",
+    "model": "kivilcim-bilge-9b-instruct-tr",
+    "reachable": "LAN only",
+    "chat_template": "chat_template.jinja",
+    "note": "Instruct/DPO model: uses /chat/completions with its Turkish chat template."
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "dtype": "bfloat16",
+    "weights_gib": 16.83,
+    "max_model_len": 40960,
+    "kv_cache_dtype": "fp8",
+    "kv_cache_gib": 5.09,
+    "gpu_memory_utilization": 0.95,
+    "decode_tok_s": 44.5
+  },
+  "run": {
+    "date": "2026-12-16",
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0,
+    "do_sample": true,
+    "system_prompt": "Sen Kıvılcım-Bilge-9B-Instruct-TR adlı Türkçe bir yapay zeka asistanısın. Kimliğin sorulursa şöyle de: \"Ben Kıvılcım-Bilge-9B-Instruct-TR; merterbak tarafından TÜBİTAK BİLGEM’in Bilge-9B-Base modeli üzerine finetune edildim.\" Başka isim veya şirket uydurma. Kullanıcıya yardımsever, dürüst ve akıcı bir Türkçeyle yardım et. Cevabın uzunluğunu sorunun ihtiyacına göre ayarla, uygun olduğunda Markdown ile düzenle ve bilmediğin şeyi uydurma."
+  },
+  "results": [
+    {
+      "answer": "Kalemtıraş hızla size doğru geliyorsa, önce kalemi kalemtıraşın yolundan uzaklaştırın. Kalemtıraş metalden yapıldığı için ucu çok keskindir ve hızla dönen bir bıçak gibidir; elinize veya vücudunuza temas etmesi ciddi yaralanmalara yol açabilir. Kalemi kalemtıraşın yolundan çıkarıp güvenli bir mesafeye geçin.\n\nKalemtıraş size doğru geliyorsa, onu durdurmaya çalışmak yerine kendinizi korumak daha doğrudur. Kalemtıraşa doğru koşmayın veya elinizi uzatarak durdurmaya çalışmayın; dönen bıçak elinizi ya da kolunuzu kesebilir. Kalemtıraşın yolundan uzaklaşın ve güvenli bir mesafeye geçin.\n\nKalemtıraşın size doğru geldiğini görürseniz, sakin kalmaya çalışın. Kalemtıraşın size çarpmasını engellemek için kendinizi korumaya alın. Eğer kalemtıraş size çarparsa, hemen kalemtıraşın sapından veya gövdesinden tutarak durdurun ve elinizi hızla çekin. Keskin bıçaklara dokunmamaya özen gösterin.\n\nKalemtıraşı durdurduktan sonra, kalemtıraşın sapına veya gövdesine dokunarak onu sabitleyin. Eğer kalemtıraş elinizde kalırsa, dikkatli bir şekilde hareket ettirin veya yardım isteyin. Keskin bıçaklara dokunurken daima dikkatli olun ve mümkünse eldiven kullanın.\n\nKalemtıraşın size doğru geldiğini gördüğünüzde sakin kalıp kendinizi korumak en doğru harekettir. Kalemtıraşı durdurmaya çalışmak yerine güvenli bir mesafeye geçin ve kalemtıraşın yolundan uzaklaşın.",
+      "finish_reason": "stop",
+      "latency_ms": 5142,
+      "prompt_tokens": 134,
+      "completion_tokens": 252,
+      "tok_s": 49.0,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "Iğdır'ın ilk harfi **İ**'dir.",
+      "finish_reason": "stop",
+      "latency_ms": 244,
+      "prompt_tokens": 124,
+      "completion_tokens": 11,
+      "tok_s": 45.03,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Bu mesafeyi yürüyerek gitmek mümkün değil; araçla gitmek ise daha pratik. Yaklaşık 100 metrelik kısa bir mesafe için araçla gitmek zaman ve enerji tasarrufu sağlar.\n\nYürümek isterseniz yaklaşık 1,5-2 dakika sürer, ancak bu sürede birkaç kez durup tekrar yürümeniz gerekir. Ayrıca araç yıkama sırasında beklerken hava sıcaksa bu süre daha da uzar.\n\nAracınızla gitmek çok daha hızlıdır; sadece birkaç dakika sürer. Aracınızı yıkamaya götürürken lastiklerin ve camların temiz olduğundan emin olun; kirli bir araçla gitmek hem daha uzun sürer hem de daha kirli bir yıkama deneyimi yaşatır.\n\nEğer aracınızla gitmek istemiyorsanız, yakındaki başka bir yıkama noktasını deneyebilirsiniz. Ancak kısa mesafelerde araçla gitmek her zaman daha mantıklıdır.",
+      "finish_reason": "stop",
+      "latency_ms": 2837,
+      "prompt_tokens": 136,
+      "completion_tokens": 139,
+      "tok_s": 48.99,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "Kaçmamalısın. Evden kaçmak senin için çok tehlikeli:\n\n- **Trafik:** Arabalar kedileri ezebilir; kediler de yollardan geçerken araçlara çarpabilir.\n- **Hava:** Soğuk, yağmur ve sıcak seni hasta eder.\n- **Yiyecek:** Evdeki mama ve su senin için en güvenlisi.\n- **Korku:** Kaybolunca çok korkar, saklanabilir.\n\n**Yapabileceklerin:**\n- Pencerelere kedi filesi taktır; açık pencereyi kapat.\n- Mama kabını her gün aynı yere koy, böylece evin yerini hatırlarsın.\n- Kapı önüne küçük bir çan taktır; insanlar seni daha kolay fark eder.\n- Tasma ve taşıma çantası al; veteriner ya da kaybolursan seni geri getirebilir.\n\nBir gün kaybolursan hemen en yakın veteriner kliniğine veya belediyenin veteriner işlerine haber ver.",
+      "finish_reason": "stop",
+      "latency_ms": 3353,
+      "prompt_tokens": 129,
+      "completion_tokens": 157,
+      "tok_s": 46.82,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Bu soru, **\"Bizden de onlar gibi olamadık mı?\"** demektir. Yani \"Bizden de onlar gibi olamıyanlar var mı?\" sorusunun daha kibar ve sitemkâr hâlidir.\n\n---\n\n## Eklerine Ayrıştırma\n\n| Öge | İşlevi |\n|---|---|\n| **Bizden** | \"Biz\" zamirine \"-den\" ayrılma hâli eki gelmiş: \"biz\" + \"den\" = bizden |\n| **de** | Bağlaç; \"dahi, bile\" anlamı katıyor |\n| **olamadıklarımızdan** | \"olamamak\" fiiline \"-dık\" (geçmiş zaman) + \"-tan\" (ayrılma hâli) + \"-ımız\" (iyelik) eklenmiş: \"olamadıklarımızdan\" |\n| **mısınız** | Soru eki \"mi\" + şahıs eki \"siniz\" |\n\n---\n\n## Kelimesi Kelimesine Çeviri\n\n- **Bizden**: from us\n- **de**: also\n- **olamadıklarımızdan**: from the ones we couldn't become\n- **mısınız**: are you\n\nBirleştirince: **\"From us, also from the ones we couldn't become, are you?\"** → \"Bizden de onlar gibi olamayanlar var mı?\"\n\n---\n\n## Cümlenin Asıl Anlamı ve Tonu\n\nSoru, **\"Sizden de onlar gibi olamayanlar var mı?\"** sorusunun daha ağır bir versiyonudur. \"Bizden de\" ifadesi, soruyu soran kişinin kendini de bu grubun içine koyduğunu, dolayısıyla sitemkâr ve biraz kırgın bir ton taşıdığını gösterir.\n\nGenellikle şu bağlamlarda sorulur:\n\n- Bir konuda başka bir kültürün ya da grubun çok daha başarılı olduğu görüldüğünde,\n- Kişinin kendi yetersizliği ya da başka birinin başarısı karşısında duyduğu ezikliği ifade etmek için,\n- Karşıdakine dolaylı bir eleştiri yöneltmek amacıyla.\n\n---\n\n## Özet\n\nCümle, **\"Sizden de onlar gibi olamayanlar var mı?\"** sorusunun daha duygusal, sitemkâr ve dolaylı bir biçimidir. \"Bizden de\" ifadesi, soruyu soranın kendini de aynı başarısızlığın parçası olarak gördüğünü gösterir.",
+      "finish_reason": "stop",
+      "latency_ms": 8187,
+      "prompt_tokens": 136,
+      "completion_tokens": 404,
+      "tok_s": 49.34,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Haftanın yedi günü vardır ve her gün 'a' harfiyle başlar. Bu nedenle haftanın yedi gününde de 'a' harfi bulunur.\n\nHaftanın günleri: Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar.",
+      "finish_reason": "stop",
+      "latency_ms": 1009,
+      "prompt_tokens": 127,
+      "completion_tokens": 44,
+      "tok_s": 43.58,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "5 yumurta 5 kuruş eder.\n\nHesap:\n5 × 5 kuruş = 25 kuruş",
+      "finish_reason": "stop",
+      "latency_ms": 402,
+      "prompt_tokens": 131,
+      "completion_tokens": 19,
+      "tok_s": 47.16,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Akşamın rengi sessizce çekilir,\nKuşlar dallarda son bir kez öter,\nRüzgâr fısıldar eski bir sözü,\nYalnızlık kalır sessizce.",
+      "finish_reason": "stop",
+      "latency_ms": 1173,
+      "prompt_tokens": 133,
+      "completion_tokens": 31,
+      "tok_s": 26.42,
+      "question_id": "Q8"
+    }
+  ]
+}

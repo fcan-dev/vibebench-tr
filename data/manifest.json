@@ -4,6 +4,10 @@
     {
       "id": "bilge-9b-base",
       "file": "data/models/bilge-9b-base.json"
+    },
+    {
+      "id": "kivilcim-bilge-9b-instruct-tr",
+      "file": "data/models/kivilcim-bilge-9b-instruct-tr.json"
     }
   ]
 }
