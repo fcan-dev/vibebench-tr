@@ -1,5 +1,5 @@
 ---
-title: Bilge-9B Vibe Bench
+title: VibeBench TR
 emoji: 🇹🇷
 colorFrom: red
 colorTo: gray
@@ -36,7 +36,7 @@ and tok/s), and is rendered at the top of the Space.
 ## Run decoding used
 
 ```
-max_tokens = 256, temperature = 0.0, top_p = 1.0, one fresh /v1/completions request per question
+max_tokens = 1024, temperature = 0.0, top_p = 1.0, one fresh /v1/completions request per question
 ```
 
 ## Repo layout
