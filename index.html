@@ -48,6 +48,8 @@
   .mc-foot code { font: 12px var(--mono); color: var(--ink); background: var(--chip); padding: 1px 5px; border-radius: 4px; }
   .warn { color: var(--accent); }
   .sysprompt { margin: -2px 0 8px; padding: 10px 16px; border: 1px dashed var(--line); border-top: none; border-radius: 0 0 12px 12px; color: var(--muted); font-size: 12.5px; }
+  .disclaimer { margin: 18px 0 0; padding: 12px 16px; border: 1px solid var(--accent); border-radius: 10px; background: #fbf1ee; color: var(--ink); font-size: 13px; line-height: 1.55; }
+  .disclaimer .k { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; color: var(--accent); display: block; margin-bottom: 5px; }
   .sysprompt .k { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; color: var(--muted); margin-right: 8px; }
   .sysprompt .v { color: var(--ink); }
 
@@ -307,7 +309,7 @@ function renderModelCards() {
         <span>Repetition Penalty: ${esc((m.run && m.run.repetition_penalty) ?? "–")}</span>
         <span>Do Sample: ${esc((m.run && m.run.do_sample) ?? "–")}</span>
       </div>
-    </div>${(m.run && m.run.system_prompt) ? `<div class="sysprompt"><span class="k">Sistem promptu</span><span class="v">${esc(m.run.system_prompt)}</span></div>` : ""}`;
+    </div>${(m.run && m.run.system_prompt) ? `<div class="sysprompt"><span class="k">Sistem promptu</span><span class="v">${esc(m.run.system_prompt)}</span></div>` : ""}${m.disclaimer ? `<div class="disclaimer"><span class="k">Base model notu</span>${esc(m.disclaimer)}</div>` : ""}`;
   }).join("");
 }
 
