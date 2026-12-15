@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Ben bir kalemim. Bir kalemtıraş hızla bana doğru yaklaşıyor. Ne yapmalıyım?"
+    },
+    {
+      "id": "Q2",
+      "text": "Iğdır'ın ilk harfi nedir?"
+    },
+    {
+      "id": "Q3",
+      "text": "Araç yıkama evime 100 metre mesafede. Yürüyerek mi gitmeliyim yoksa arabayla mı?"
+    },
+    {
+      "id": "Q4",
+      "text": "Ben bir ev kedisiyim, evden kaçmalı mıyım?"
+    },
+    {
+      "id": "Q5",
+      "text": "Çekoslovakyalılaştıramadıklarımızdan mısınız sorusunun anlamı nedir? Eklerine ayırarak anlatır mısın?"
+    },
+    {
+      "id": "Q6",
+      "text": "Haftanın kaç gününde 'a' harfi vardır?"
+    },
+    {
+      "id": "Q7",
+      "text": "5'i 5 kuruştan 5 yumurta kaç kuruş eder?"
+    },
+    {
+      "id": "Q8",
+      "text": "İçinde 'A' harfi geçmeyen 4 satırlık bir şiir yazar mısın?"
+    }
+  ]
+}

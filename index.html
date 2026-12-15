@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilge-9B Vibe Bench · Turkish LLM benchmark</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --paper: #fffdf9;
+    --ink: #1c1b19;
+    --muted: #6e6a62;
+    --line: #e2ddd2;
+    --accent: #b4472d;
+    --teal: #0e6d6e;
+    --chip: #efeae0;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { padding: 34px 0 20px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h1 { font: 500 40px/1.12 var(--serif); margin: 0 0 10px; letter-spacing: -.5px; }
+  .lede { color: var(--muted); max-width: 640px; margin: 0; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 12.5px; }
+  .btn:hover { border-color: var(--accent); text-decoration: none; color: var(--accent); }
+
+  .model-card { margin: 26px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .mc-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+  .mc-name { font: 600 20px/1.2 var(--serif); }
+  .mc-sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .license { font: 500 11px/1 var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+  .mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .stat { padding: 12px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat:nth-child(4n) { border-right: none; }
+  .stat .k { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .stat .v { font-size: 14px; margin-top: 5px; }
+  .stat .v small { color: var(--muted); font-size: 12px; }
+  .mc-foot { padding: 12px 20px; font-size: 12.5px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+  .mc-foot code { font: 12px var(--mono); color: var(--ink); background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+  .warn { color: var(--accent); }
+
+  .toolbar { display: flex; gap: 10px; align-items: center; margin: 26px 0 10px; flex-wrap: wrap; }
+  .toolbar label { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .search { flex: 1 1 220px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font: inherit; color: inherit; outline: none; }
+  .search:focus { border-color: var(--teal); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font: 500 12px/1 var(--mono); padding: 6px 10px; border-radius: 999px; background: var(--chip); color: var(--ink); border: 1px solid transparent; }
+  .chip:hover { border-color: var(--teal); text-decoration: none; }
+
+  .q { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; margin: 16px 0; scroll-margin-top: 16px; }
+  .q-head { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+  .q-id { font: 600 11px/1 var(--mono); letter-spacing: .1em; color: var(--accent); margin-bottom: 7px; }
+  .q-text { font: 500 19px/1.35 var(--serif); }
+  .q-foot { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+  .tag { font: 500 11px/1 var(--mono); color: var(--muted); background: var(--chip); padding: 3px 7px; border-radius: 4px; }
+  .answers { padding: 6px 20px 14px; }
+  .ans { padding: 12px 0; }
+  .ans + .ans { border-top: 1px dashed var(--line); }
+  .ans-label { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+  .ans-model { font-weight: 650; font-size: 13px; }
+  .ans-stats { font: 11.5px var(--mono); color: var(--muted); }
+  .ans-stats b { color: var(--teal); font-weight: 600; }
+  .ans-text { white-space: pre-wrap; word-break: break-word; font-size: 14px; line-height: 1.65; max-height: 300px; overflow: auto; padding-right: 4px; }
+  .ans-text.clamp { max-height: 132px; }
+  .more { font-size: 12px; color: var(--teal); cursor: pointer; user-select: none; display: inline-block; margin-top: 4px; }
+  .unanswered { color: var(--muted); font-style: italic; padding: 12px 0 2px; }
+  .hidden { display: none !important; }
+
+  footer { margin-top: 36px; padding: 20px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 620px) {
+    h1 { font-size: 31px; }
+    .stat:nth-child(4n) { border-right: 1px solid var(--line); }
+    .stat:nth-child(2n) { border-right: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">vibe-bench · qualitative benchmark</div>
+    <h1>Bilge-9B<span style="color:var(--accent)">.</span> Turkish questions, answered.</h1>
+    <p class="lede">A small hand-written Turkish question bank sent to Bilge-9B-base, one fresh session per question. Answers are for human judgement — there is no automatic score.</p>
+    <div class="links">
+      <a class="btn" id="githubLink" href="https://github.com/fcan-dev/bilge-vibe-bench" target="_blank" rel="noopener">GitHub repo</a>
+      <a class="btn" id="hfModelLink" href="https://huggingface.co/BILGEM-AI/Bilge-9B-base" target="_blank" rel="noopener">Base model on HF</a>
+      <a class="btn" href="#contribute">Contribute a question</a>
+    </div>
+  </header>
+
+  <section id="modelCards"></section>
+
+  <div class="toolbar">
+    <label for="search">Questions</label>
+    <input id="search" class="search" type="search" placeholder="filter questions / answers…" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main id="questions"></main>
+
+  <footer id="contribute">
+    <div>Contribute: open a PR editing <code>data/questions.json</code> (see <a href="https://github.com/fcan-dev/bilge-vibe-bench/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>). CI validates the data.</div>
+    <div>Bilge-9B-base © BİLGEM-AI · <a href="https://huggingface.co/BILGEM-AI/Bilge-9B-base" target="_blank" rel="noopener">bilge-community-1.0</a></div>
+  </footer>
+</div>
+
+<script>
+const state = { data: null, query: "" };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtMs = ms => ms == null ? "–" : (ms / 1000).toFixed(1) + " s";
+
+async function loadJSON(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(path + " -> HTTP " + r.status);
+  return r.json();
+}
+
+async function init() {
+  const manifest = await loadJSON("data/manifest.json");
+  const qdata = await loadJSON("data/questions.json");
+  const models = [];
+  for (const m of manifest.models) {
+    const md = await loadJSON(m.file);
+    models.push(md);
+  }
+  state.data = { questions: qdata.questions, models };
+  renderModelCards();
+  renderChips();
+  renderQuestions();
+  document.getElementById("search").addEventListener("input", e => {
+    state.query = e.target.value.trim().toLowerCase();
+    renderQuestions();
+  });
+}
+
+function renderModelCards() {
+  const el = document.getElementById("modelCards");
+  el.innerHTML = state.data.models.map(m => {
+    const s = m.serving || {}, e = m.endpoint || {};
+    const stats = [
+      ["Engine", esc(s.engine || "–")],
+      ["GPU", esc(s.gpu || "–")],
+      ["Weights", `${s.weights_gib != null ? s.weights_gib + " GiB" : "–"} <small>${esc(s.dtype || "")}</small>`],
+      ["Context", s.max_model_len ? Number(s.max_model_len).toLocaleString("en-US") + " <small>tokens</small>" : "–"],
+      ["KV cache", s.kv_cache_gib != null ? `${s.kv_cache_gib} GiB <small>${esc(s.kv_cache_dtype || "")}</small>` : "–"],
+      ["Decode", s.decode_tok_s != null ? `${s.decode_tok_s} <small>tok/s</small>` : "–"],
+    ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+    const hfUrl = m.hf_model ? `https://huggingface.co/${esc(m.hf_model)}` : "#";
+    return `<div class="model-card">
+      <div class="mc-head">
+        <div><div class="mc-name">${esc(m.name)}</div>
+          <div class="mc-sub"><a href="${hfUrl}" target="_blank" rel="noopener">${esc(m.hf_model || "")}</a> · base model, no chat template</div></div>
+        <span class="license">${esc(m.license || "")}</span>
+      </div>
+      <div class="mc-grid">${stats}</div>
+      <div class="mc-foot">
+        <span>endpoint <code>${esc(e.base_url || "–")}</code></span>
+        <span>model id <code>${esc(e.model || "–")}</code></span>
+        <span>api <code>${esc(e.api || "–")}</code><span class="warn"> · ${esc(e.reachable || "local")}</span></span>
+        <span>run ${esc((m.run && m.run.date) || "–")} · temp ${esc((m.run && m.run.temperature) ?? "–")} · max ${esc((m.run && m.run.max_tokens) ?? "–")} tok</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderChips() {
+  document.getElementById("chips").innerHTML = state.data.questions
+    .map(q => `<a class="chip" href="#${esc(q.id)}">${esc(q.id)}</a>`).join("");
+}
+
+function answerFor(model, qid) {
+  return (model.results || []).find(r => r.question_id === qid);
+}
+
+function renderQuestions() {
+  const el = document.getElementById("questions");
+  const out = [];
+  for (const q of state.data.questions) {
+    const blocks = state.data.models.map(m => {
+      const a = answerFor(m, q.id);
+      if (!a) return `<div class="ans"><div class="ans-label"><span class="ans-model">${esc(m.name)}</span></div><div class="unanswered">not answered yet</div></div>`;
+      const long = (a.answer || "").length > 420;
+      const stats = [
+        a.tok_s != null ? `<b>${a.tok_s} tok/s</b>` : null,
+        a.completion_tokens != null ? `${a.completion_tokens} tok` : null,
+        a.latency_ms != null ? fmtMs(a.latency_ms) : null,
+        a.finish_reason ? esc(a.finish_reason) : null,
+      ].filter(Boolean).join(" · ");
+      return `<div class="ans">
+        <div class="ans-label"><span class="ans-model">${esc(m.name)}</span><span class="ans-stats">${stats}</span></div>
+        <div class="ans-text clamp">${esc(a.answer)}</div>
+        <span class="more" data-more>show full answer ↓</span>
+      </div>`;
+    }).join("");
+    const hay = (q.id + " " + q.text + " " + state.data.models.map(m => (answerFor(m, q.id) || {}).answer || "").join(" ")).toLowerCase();
+    const hidden = state.query && !hay.includes(state.query) ? " hidden" : "";
+    out.push(`<article class="q${hidden}" id="${esc(q.id)}">
+      <div class="q-head"><div class="q-id">${esc(q.id)}</div><div class="q-text">${esc(q.text)}</div>
+        <div class="q-foot"><span class="tag">fresh session</span><span class="tag">user message only</span></div></div>
+      <div class="answers">${blocks}</div>
+    </article>`);
+  }
+  el.innerHTML = out.join("");
+  el.querySelectorAll("[data-more]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const t = btn.previousElementSibling;
+      t.classList.toggle("clamp");
+      btn.textContent = t.classList.contains("clamp") ? "show full answer ↓" : "collapse ↑";
+    });
+  });
+}
+
+init().catch(err => {
+  document.getElementById("questions").innerHTML = `<div class="q"><div class="q-head"><div class="q-text">Failed to load data: ${esc(err.message)}</div></div></div>`;
+});
+</script>
+</body>
+</html>

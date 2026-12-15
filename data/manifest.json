@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "bilge-9b-base",
+      "file": "data/models/bilge-9b-base.json"
+    }
+  ]
+}

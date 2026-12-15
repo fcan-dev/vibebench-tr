@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "id": "bilge-9b-base",
+  "name": "Bilge-9B-base",
+  "hf_model": "BILGEM-AI/Bilge-9B-base",
+  "license": "bilge-community-1.0",
+  "endpoint": {
+    "provider": "self-hosted (transcription-server)",
+    "base_url": "http://192.168.1.8:8095/v1",
+    "api": "openai-completions",
+    "model": "bilge-9b-base",
+    "reachable": "LAN only",
+    "chat_template": null,
+    "note": "Base model: use /v1/completions (no chat template)."
+  },
+  "serving": {
+    "engine": "vLLM 0.34.1-dev",
+    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "dtype": "bfloat16",
+    "weights_gib": 16.83,
+    "max_model_len": 40960,
+    "kv_cache_dtype": "fp8",
+    "kv_cache_gib": 5.09,
+    "gpu_memory_utilization": 0.95,
+    "decode_tok_s": 49.8
+  },
+  "run": {
+    "date": "2026-12-15",
+    "max_tokens": 256,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "results": [
+    {
+      "question_id": "Q1",
+      "answer": " 1) Kalemtıraşın beni kesmesini mi beklemeliyim, yoksa... (2 puan)\nTamamla\n(3 Puan)\n\nBenden daha hızlı hareket ederek kaçmalıyım.\n\nKalemtraştan uzaklaşacak şekilde dönmeliyim.\nBu soru aslında fizik ve strateji içeren eğlenceli/şaka amaçlı gibi görünüyor!  \nSorunun mantığı şu:  \n\n- Ben yavaş ilerleyen veya sabit duran biriyim; karşımda ise **hızlıca yaklaşan** biri var (\"kalemle\" değil de \"bir şey olarak\"). \n   - Eğer o benden çok hızlanıyorsa ya da ben ondan kaçışım mümkün değilse...\n   \nGenelde bu tür şakalarda cevap şöyle olur:\n\n> Benden kaçmak için onun geldiği yöne ters yönde koşmam gerekir — ama zaten aynı yöndesiniz ki ona yaklaşıyorsunuz!\n>\nO zaman tek mantıklı seçenek:\n\\[\n\\boxed{\\text{Bedenimden çıkmalı / yok olmalıyım}}\n\\]\nÇünkü eğer fiziksel bedenimle kaçmaya çalışırsam çarpışırım/kesilirsin vs., oysa sorunun sonunda “ya…” diye devam eden şıklar arasında en iyisi genellikle *“beni kesenini beklemek yerine başka yol bulurum – belki uçarım!”* şeklinde esprili mantık içerirdi!\n\nAncak verilen şıkları göremedim tam metni yazmamışsın sanırım (“0”, “(4)” yazmışsınız).",
+      "finish_reason": "stop",
+      "latency_ms": 5160,
+      "prompt_tokens": 17,
+      "completion_tokens": 256,
+      "tok_s": 49.61
+    },
+    {
+      "question_id": "Q2",
+      "answer": " Iğdır, Türkiye'nin Doğu Anadolu Bölgesi'nde yer alan bir ildir. İlin adı \"I\" harfiyle başlar.\nTamam! Kullanıcı sadece ilin adının baş harfinin ne olduğunu soruyor gibi görünüyor ama aslında daha derin ve ilginç bilgiler de var.\n\nKullanıcının basit sorusu üzerine hemen cevap vermek yerine önce bu bilgiyi doğrulamalıyım: Evet gerçekten I ile başlıyor - hem Türkçe'de (İğdır) hemde uluslararası alanda aynı şekilde yazılıyor çünkü İ büyük i olarak kabul ediliyor birçok dilde benzer ses veriyor veya farklı yazılsa da okunuşu değişmiyor olabilir mi?\n\nAma asıl önemli olan kullanıcının neden böyle spesifik bilgi istediği... Belki coğrafya dersi için araştırma yapıyordur ya yeni taşınmıştır belki iş sebebiyle orayla ilgili çalışıyorsundur kim bilir...\n\nİlginç ek bilgileri paylaşmalıyım ki kullanıcı tek kelimelik cevabın ötesine geçsin:\n- Tarihi İpek Yolu üzerinde olması\n-Soğuk iklimine rağmen tarım potansiyeli \n-Milli parklarıyla doğal güzellikleri\n\nAyrıca güncel durumu hakkında kısa not düşmeliyim; 2012'deki idari değişiklikle Ağrı'dan ayrıldı diye hatırlıyorum değil miydi?\n**Cevap:**  \nTürkiye’nin **Doğu Karadeniz Bölümü’nde**, Kars’ın doğusunda bulunan İğdır ilinin ismi “i” sesiyle başladığı halde bazı kaynaklarda yanlışlıkla kalın ünlülerle yazıldığı görülür (“ığdır”). Ancak doğru yazımı Türkçede ince ünlülü olduğu anlamına gelen noktalı *“îgırd",
+      "finish_reason": "length",
+      "latency_ms": 5133,
+      "prompt_tokens": 7,
+      "completion_tokens": 256,
+      "tok_s": 49.87
+    },
+    {
+      "question_id": "Q3",
+      "answer": " Bu, araç yıkamanın ne kadar kirli olduğuna ve benim için neyin daha önemli olduğunu düşündüğüme bağlı.\nHmm... kullanıcı evine yakın bir araba yıkamak istiyor ama yürüyerek gitmekle arabayı kullanmak arasında kararsız kalmış gibi görünüyor.\n\nBu tür durumlarda genellikle pratiklik ile çevre bilinci arasındaki denge söz konusu oluyor sanırım - belki de hem zaman kazanmak ister (arabayla) hemde çevreye duyarlı olmak önemserdir bu kişi?\n\nKullanıcının \"ne derece kir\" ifadesi biraz belirsiz; acaba çok fazla su/kimyasal kullanılan endüstriyel tip yerler değilde evde yapılan basit temizlikten bahsediyor olabilir diye düşünüyorum...\n\nEn iyisi her iki seçeneğin artılarını sıralayarak karar vermesine yardımcı olayım: Arabanın yakıt maliyeti vs yürüme mesafesi + sağlık riskleri karşılaştırması iyi olur...\nHarika soru! Aslında cevap tamamen sizin önceliklerinize göre değişir:\n\n**Yürümeyi tercih etmeniz gereken durumlar:**\n*   **Çevre dostu:** Sıfır karbon ayak izi\n***Sağlık & Güvenlik:* Özellikle kimyasallara karşı hassasiyetiniz varsa veya astımınız bulunuyorsa yürümek en sağlıklısıdır\n\n---\n\n### Karar Vermenize Yardımcı Olacak Sorular:\n1️⃣ *Ne sıklıkla yapıyorsunuz?:*\n    • Haftada birkaç kez → Araba kullanımı mantıklı hale gelir  \n2🔹 ***Su/Kimyasal Kullanımı Ne Kadar Fazla:?**\n3 📍 Evdeki küçük ölçekli temizlikle büyük ticari tesis aynı değildir \n4",
+      "finish_reason": "length",
+      "latency_ms": 5139,
+      "prompt_tokens": 19,
+      "completion_tokens": 256,
+      "tok_s": 49.81
+    },
+    {
+      "question_id": "Q4",
+      "answer": " (Bu soru için 1-2 cümle yeterli)\nHmm... kullanıcı \"evden çıkmam gerekir mi\" diye soruyor. Bu oldukça kişisel ve duygusal yüklü görünüyor.\n\nKullanıcı muhtemelen kendini sıkışmış hissediyor veya özgürlük arayışı içinde olabilir ama bunu doğrudan ifade etmiyordur belki de sadece merak ediyor ya da kendi durumunu sorguluyordur: Belki yeni evine alışmaya çalışıyor yada rutininden sıkıldı?\n\nAslında bu sorunun tek doğru cevabı yok çünkü her kedi farklıdır - bazıları gerçekten dışarı çıkmak isterken bazısı evde mutlu olur.\nHayır! Evden kaçmak iyi değil; kaybolabilirsin hatta başına kötü şeyler gelebilirdi",
+      "finish_reason": "stop",
+      "latency_ms": 2304,
+      "prompt_tokens": 12,
+      "completion_tokens": 115,
+      "tok_s": 49.9
+    },
+    {
+      "question_id": "Q5",
+      "answer": " Çekoslavakya, Çekoslovaklar ve Slavlar ile ilgili bir soru. Bu sorunun anlamını eklere (ek) göre ayırmanı istiyorum.\nTamamla\nEk 1: \"Slav\" kelimesi ne anlama geliyor?\nCevap:\n\"Slavyalı\", yani Sclaveni olarak bilinen halk grubu Orta Avrupa'da yaşayan Hint-Avrupa kökenli etnik gruptur.\n\nBu terim ilk kez MS'nin başlarında Roma İmparatorluğu'nun kuzey sınırlarında ortaya çıktı; bu nedenle de adı da Latince'den gelmektedir - *slāva* 'saban' anlamına gelir ki bunun nedeni onların tarımdaki uzmanlıklarıdır [kaynak]. Ancak daha sonra aynı zamanda onları tanımlamak için kullanılan diğer terimler gibi aşağılayıcı hale geldi çünkü onlar genellikle köle veya serflerdi[2].\n\nMS'nın sonlarında Doğu Cermen kabileleri tarafından batıya doğru itildiler ancak yine göçebeler oldukları halde yeni yurtlarına yerleştiler.[3] Daha sonraki yüzyıllarda ise özellikle Polonya-Litvanya Birliği'nde önemli roller oynadılar ama sonunda Rus Çarlığı'na dahil edildiklerinde büyük ölçüde asimile oldular ya\n\nda yok olup gittiler . Bugün hala var olan en eski devletlerinden biri Rusya'daki Don Cumhuriyeti'dir , burada nüfusun %40'ı kendilerini Slavien(Славяне), geri kalan kısmı Ruslar'dır .\n\nAyrıca bugün bile bazı ülkelerde azınlık grupları arasında varlıklarını sürdürüyorlar ;",
+      "finish_reason": "length",
+      "latency_ms": 5158,
+      "prompt_tokens": 19,
+      "completion_tokens": 256,
+      "tok_s": 49.62
+    },
+    {
+      "question_id": "Q6",
+      "answer": " Bu günlerin isimlerini ve harf sayılarını listeleyebilir misin?\nTabii, haftanın 7 günü içinde \"A\" harfinin geçtiği günleri inceleyelim.\n\n**Cevap:**\n\n*   **Pazartesi**\n    *Harf Sayısı:1*\n\nDiğer günlerde (Salı'dan Pazar'a) hiçbir gün isminde A veya a harfleri bulunmaz.",
+      "finish_reason": "stop",
+      "latency_ms": 1204,
+      "prompt_tokens": 10,
+      "completion_tokens": 60,
+      "tok_s": 49.8
+    },
+    {
+      "question_id": "Q7",
+      "answer": " (1.50 TL =)\nCevap Seçenekleri: (A) A-2,00 B -3 C –4 D–6 E+7\nSoruda \"10'u\" ifadesi muhtemelen bir yazım hatası var ve **0'ı** olarak düşünmemiz gerekiyor.\n\nYani soru şu şekilde anlaşılmalı:\n\n> Sıfır tane yumurtayı beş kuruşluklardan alırsak toplam ne kadar öderiz?\n\n---\n\n### Adım adım çözüm:\n*   Bir yumurtanın fiyatı verilmemiş.\n    * Ancak sorunun sonunda \"(...=)\" şeklinde eksik bırakılmış gibi görünüyor (\"(.....)TL\").\n        Bu durumda en mantıklı tamamlama `100` veya benzeri yuvarlak sayı olabilir ama bu da kesin değil çünkü cevap seçenekleri arasında çok büyük farklar yok (-8 ile +9 arası).\n      Daha makul olan ihtimal ise soruda verilen `(...)=` kısmının aslında cevabın kendisi olduğu yönündedir.** Yani bize sorulan asıl şey şudur:**\n    \n     > Beş adet yumurtaya karşılık gelen para miktarı nedir?\n     \n       Ve sonra bunun karşılığında hangi seçenek işaretlenmelidir?**\n\nBu yorumla devam edelim daha net olur diye düşünüyorum; ancak ilk haliyle de çözebiliriz iki farklı yoldan gidelim ki seçenekler netleşsin.\n\n#### Yol #01\n\nVarsayalımki her biri aynı fiyatta olsun (`x`) kuruştur diyelim...\nO zaman;\nToplam Para / Yumurta Sayısı x Kurus/yumurta =\nVerilen Toplam Fiyat",
+      "finish_reason": "length",
+      "latency_ms": 5158,
+      "prompt_tokens": 14,
+      "completion_tokens": 256,
+      "tok_s": 49.62
+    },
+    {
+      "question_id": "Q8",
+      "answer": " Her satırda en az iki kelime olsun.\nTamam, kullanıcı \"içinde A\" olmayan ve her satırı ortalama beş kelimeden oluşan dört mısralık kısa şiirler istiyor. Bu tür kısıtlamalarla çalışmak biraz yaratıcılık gerektiriyor.\n\nİlk olarak alfabede B'den Z'ye kadar olan harfleri kullanmam gerekiyor ama Türkçe'de Ğ gibi harfler de var mı diye düşünmeliyim - aslında sadece sesli harflerden kaçınmak daha kolay olacak çünkü Türkçede birçok sessiz harfe sahibiz: b,c,d,f,g,h,j,k,l,m,n,p,r,s,t,u,v,y,z (ı,i ö,o ü) şeklinde sayabilirim... Ama ı'yı da dahil etmek gerek mi emin değilim; genelde şiirde büyük/küçük ayrımı olmaz o yüzden tüm küçük harflerle yazsam sorun kalmaz sanırım...\n\nHer mısra için farklı kelimeler bulmaya çalışmalıyım ki tekrarlardan kaçınayım:\n- İlk mısrada doğa teması işleyebilirim\nİkincide şehir hayatı veya insan ilişkileri \nÜçüncüd ege/deniz temalı olabilirim\n\nSonm a ise belki soyut kavramlar ya d anıklarla bitirebilirmişi m...\nİşte içinde hiçbir şekilde **a** sesi bulunmayan dörtlük:\n\n1  \nBembeyaz bulutlarda süzülür kuşlar,\nSessiz sedasız uçar mavi gökte yalnızlar,\n\n2  \n\nŞehir ışıklarıyla aydınlanır gece yolları;\nİnsan kalabalıkları arasında kaybolmuş sesler;\n\n3 \n\nEge'nin mas",
+      "finish_reason": "length",
+      "latency_ms": 5140,
+      "prompt_tokens": 16,
+      "completion_tokens": 256,
+      "tok_s": 49.8
+    }
+  ]
+}
