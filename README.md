@@ -57,8 +57,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details and the local preview command
 ## Decoding used for the current Bilge-9B run
 
 ```
-max_tokens = 1024, temperature = 0.0, top_p = 1.0, one fresh /v1/completions request per question
+max_tokens = 2048, temperature = 0.0, top_p = 1.0, one fresh /v1/completions request per question
 ```
+
+Bilge-9B-base has no chat template, so the system prompt is applied as a plain prompt prefix
+(`Sistem: ... / Kullanıcı: ... / Asistan:`). The system prompt (stored in
+`data/models/<id>.json` under `run.system_prompt`) asks the model to answer directly, avoid
+exam-style additions (points, choices, "Tamamla"), and end with the exact answer on a
+`Cevap: ...` line.
 
 ## Licence
 

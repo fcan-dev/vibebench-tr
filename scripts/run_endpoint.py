@@ -48,9 +48,14 @@ def ask_completions(base_url: str, model: str, prompt: str, max_tokens: int, tem
     }
 
 
-def ask_chat(base_url: str, model: str, prompt: str, max_tokens: int, temperature: float):
+def ask_chat(base_url: str, model: str, prompt: str, max_tokens: int, temperature: float,
+             system_prompt: str | None = None):
+    messages = []
+    if system_prompt:
+        messages.append({"role": "system", "content": system_prompt})
+    messages.append({"role": "user", "content": prompt})
     body = json.dumps({
-        "model": model, "messages": [{"role": "user", "content": prompt}],
+        "model": model, "messages": messages,
         "max_tokens": max_tokens, "temperature": temperature, "top_p": 1.0,
     }).encode("utf-8")
     req = urllib.request.Request(
@@ -81,6 +86,7 @@ def main(argv=None) -> int:
     ap.add_argument("--base-url", default=None, help="override endpoint.base_url")
     ap.add_argument("--max-tokens", type=int, default=None, help="override run.max_tokens")
     ap.add_argument("--temperature", type=float, default=None, help="override run.temperature")
+    ap.add_argument("--force", action="store_true", help="re-ask all questions (replace existing results)")
     args = ap.parse_args(argv)
 
     mpath = Path(args.model_file)
@@ -93,20 +99,29 @@ def main(argv=None) -> int:
     api = ep.get("api", "openai-completions")
     max_tokens = args.max_tokens if args.max_tokens is not None else int(run.get("max_tokens", 256))
     temperature = args.temperature if args.temperature is not None else float(run.get("temperature", 0.0))
+    system_prompt = run.get("system_prompt") or model.get("system_prompt")
     if not base_url:
         print("error: no endpoint.base_url in model file (or pass --base-url)", file=sys.stderr)
         return 2
 
     done = {r["question_id"] for r in model.get("results", [])}
-    missing = [q for q in questions if q["id"] not in done]
+    missing = questions if args.force else [q for q in questions if q["id"] not in done]
     if not missing:
         print("all questions already answered")
         return 0
     print(f"asking {len(missing)} unanswered question(s) -> {base_url} ({api}, model={model_id})")
     ask = ask_chat if api == "openai-chat" else ask_completions
+    if args.force:
+        model["results"] = []
     for q in missing:
         print(f"  {q['id']} ...", end=" ", flush=True)
-        r = ask(base_url, model_id, q["text"], max_tokens, temperature)
+        if ask is ask_chat:
+            r = ask_chat(base_url, model_id, q["text"], max_tokens, temperature, system_prompt)
+        else:
+            prompt = q["text"]
+            if system_prompt:
+                prompt = f"Sistem: {system_prompt}\n\nKullanıcı: {q['text']}\nAsistan:"
+            r = ask_completions(base_url, model_id, prompt, max_tokens, temperature)
         r["question_id"] = q["id"]
         model.setdefault("results", []).append(r)
         print(f"{r['completion_tokens']} tok, {r['latency_ms'] / 1000:.1f}s, {r['tok_s']} tok/s")
