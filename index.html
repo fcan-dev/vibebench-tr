@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VibeBench TR · Turkish LLM benchmark</title>
+<title>VibeBench TR · Türkçe LLM kıyaslaması</title>
 <style>
   :root {
     --bg: #f6f4ef;
@@ -28,19 +28,18 @@
   header.top { padding: 34px 0 20px; border-bottom: 1px solid var(--line); }
   .eyebrow { font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
   h1 { font: 500 40px/1.12 var(--serif); margin: 0 0 10px; letter-spacing: -.5px; }
-  .lede { color: var(--muted); max-width: 640px; margin: 0; }
+  .lede { color: var(--muted); max-width: 660px; margin: 0; }
   .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
   .btn { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 12.5px; }
   .btn:hover { border-color: var(--accent); text-decoration: none; color: var(--accent); }
 
-  .model-card { margin: 26px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .model-card { margin: 24px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .mc-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
   .mc-name { font: 600 20px/1.2 var(--serif); }
   .mc-sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
   .license { font: 500 11px/1 var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
   .mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .stat { padding: 12px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .stat:nth-child(4n) { border-right: none; }
   .stat .k { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .stat .v { font-size: 14px; margin-top: 5px; }
   .stat .v small { color: var(--muted); font-size: 12px; }
@@ -48,13 +47,16 @@
   .mc-foot code { font: 12px var(--mono); color: var(--ink); background: var(--chip); padding: 1px 5px; border-radius: 4px; }
   .warn { color: var(--accent); }
 
-  .toolbar { display: flex; gap: 10px; align-items: center; margin: 26px 0 10px; flex-wrap: wrap; }
-  .toolbar label { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .toolbar { display: flex; flex-direction: column; gap: 10px; margin: 24px 0 12px; }
+  .trow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .trow label { font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); min-width: 74px; }
   .search { flex: 1 1 220px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font: inherit; color: inherit; outline: none; }
   .search:focus { border-color: var(--teal); }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .chip { font: 500 12px/1 var(--mono); padding: 6px 10px; border-radius: 999px; background: var(--chip); color: var(--ink); border: 1px solid transparent; }
+  .chip { font: 500 12px/1 var(--mono); padding: 6px 10px; border-radius: 999px; background: var(--chip); color: var(--ink); border: 1px solid transparent; cursor: pointer; }
   .chip:hover { border-color: var(--teal); text-decoration: none; }
+  .chip.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .chip.all.on { background: var(--accent); border-color: var(--accent); }
 
   .q { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; margin: 16px 0; scroll-margin-top: 16px; }
   .q-head { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
@@ -62,60 +64,185 @@
   .q-text { font: 500 19px/1.35 var(--serif); }
   .q-foot { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
   .tag { font: 500 11px/1 var(--mono); color: var(--muted); background: var(--chip); padding: 3px 7px; border-radius: 4px; }
-  .answers { padding: 6px 20px 14px; }
+  .answers { padding: 4px 20px 14px; }
   .ans { padding: 12px 0; }
   .ans + .ans { border-top: 1px dashed var(--line); }
   .ans-label { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
   .ans-model { font-weight: 650; font-size: 13px; }
   .ans-stats { font: 11.5px var(--mono); color: var(--muted); }
   .ans-stats b { color: var(--teal); font-weight: 600; }
-  .ans-text { white-space: pre-wrap; word-break: break-word; font-size: 14px; line-height: 1.65; max-height: 300px; overflow: auto; padding-right: 4px; }
-  .ans-text.clamp { max-height: 132px; }
-  .more { font-size: 12px; color: var(--teal); cursor: pointer; user-select: none; display: inline-block; margin-top: 4px; }
+
+  /* markdown answer */
+  .ans-text { font-size: 14px; line-height: 1.65; overflow: auto; padding-right: 4px; }
+  .ans-text.clamp { max-height: 150px; overflow: hidden; position: relative; }
+  .ans-text.clamp::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42px; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
+  .ans-text > :first-child { margin-top: 0; }
+  .ans-text > :last-child { margin-bottom: 0; }
+  .ans-text h1, .ans-text h2, .ans-text h3, .ans-text h4 { font-family: var(--serif); font-weight: 600; line-height: 1.25; margin: 16px 0 6px; }
+  .ans-text h1 { font-size: 19px; } .ans-text h2 { font-size: 17px; } .ans-text h3 { font-size: 15.5px; } .ans-text h4 { font-size: 14px; }
+  .ans-text p { margin: 8px 0; }
+  .ans-text ul, .ans-text ol { margin: 8px 0; padding-left: 22px; }
+  .ans-text li { margin: 2px 0; }
+  .ans-text blockquote { margin: 10px 0; padding: 4px 12px; border-left: 3px solid var(--accent); color: #3d3a35; background: #f3efe7; border-radius: 0 6px 6px 0; }
+  .ans-text code { font: 12.5px var(--mono); background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+  .ans-text pre { background: #22201c; color: #f3efe7; padding: 10px 12px; border-radius: 8px; overflow: auto; font: 12.5px/1.5 var(--mono); margin: 10px 0; }
+  .ans-text pre code { background: none; padding: 0; color: inherit; }
+  .ans-text hr { border: none; border-top: 1px solid var(--line); margin: 14px 0; }
+  .ans-text strong { font-weight: 650; }
+  .more { font-size: 12px; color: var(--teal); cursor: pointer; user-select: none; display: inline-block; margin-top: 6px; }
   .unanswered { color: var(--muted); font-style: italic; padding: 12px 0 2px; }
   .hidden { display: none !important; }
 
   footer { margin-top: 36px; padding: 20px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer code { font: 12px var(--mono); background: var(--chip); padding: 1px 5px; border-radius: 4px; }
   @media (max-width: 620px) {
     h1 { font-size: 31px; }
-    .stat:nth-child(4n) { border-right: 1px solid var(--line); }
-    .stat:nth-child(2n) { border-right: none; }
+    .stat { border-right: none; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">vibebench-tr · qualitative benchmark</div>
+    <div class="eyebrow">vibebench-tr · niteliksel karşılaştırma</div>
     <h1>Türkçe LLM’ler<span style="color:var(--accent)">.</span> Sorular, cevaplar.</h1>
-    <p class="lede">An open qualitative benchmark for Turkish LLMs: a hand-written Turkish question bank sent to every configured model, one fresh session per question. Answers are shown for human judgement — there is no automatic score.</p>
+    <p class="lede">Türkçe LLM’ler için açık, niteliksel bir kıyaslama: elle yazılmış Türkçe soru bankası her modele ayrı bir oturumda sorulur. Cevaplar insan değerlendirmesi içindir — otomatik puanlama yoktur.</p>
     <div class="links">
-      <a class="btn" id="githubLink" href="https://github.com/fcan-dev/vibebench-tr" target="_blank" rel="noopener">GitHub repo</a>
-      <a class="btn" href="https://huggingface.co/spaces/fatih-can/vibebench-tr" target="_blank" rel="noopener">HF Space</a>
-      <a class="btn" href="#contribute">Add a question / model</a>
+      <a class="btn" id="githubLink" href="https://github.com/fcan-dev/vibebench-tr" target="_blank" rel="noopener">GitHub deposu</a>
+      <a class="btn" href="#contribute">Soru / model ekle</a>
     </div>
   </header>
 
   <section id="modelCards"></section>
 
   <div class="toolbar">
-    <label for="search">Questions</label>
-    <input id="search" class="search" type="search" placeholder="filter questions / answers…" autocomplete="off">
-    <div class="chips" id="chips"></div>
+    <div class="trow">
+      <label>Model</label>
+      <div class="chips" id="modelChips"></div>
+    </div>
+    <div class="trow">
+      <label for="search">Sorular</label>
+      <input id="search" class="search" type="search" placeholder="soru veya cevap ara…" autocomplete="off">
+      <div class="chips" id="qchips"></div>
+    </div>
   </div>
 
   <main id="questions"></main>
 
   <footer id="contribute">
-    <div>Contribute: open a PR adding a question to <code>data/questions.json</code> or a model to <code>data/models/</code> (see <a href="https://github.com/fcan-dev/vibebench-tr/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>). CI validates the data.</div>
-    <div>Model outputs © their respective authors &amp; licences · open PRs welcome</div>
+    <div>Katkı: <code>data/questions.json</code> dosyasına soru ekleyip PR açın; yeni model için <code>data/models/</code> altına dosya ekleyin (bkz. <a href="https://github.com/fcan-dev/vibebench-tr/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>). CI verileri doğrular.</div>
+    <div>Model çıktıları ilgili yazarlara ve lisanslarına aittir.</div>
   </footer>
 </div>
 
 <script>
-const state = { data: null, query: "" };
+const state = { data: null, query: "", model: "all" };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmtMs = ms => ms == null ? "–" : (ms / 1000).toFixed(1) + " s";
+const fmtSn = ms => ms == null ? "–" : (ms / 1000).toFixed(1) + " sn";
+
+/* ---------- tiny markdown renderer (safe: escape inline content) ---------- */
+function inlineMd(raw) {
+  let s = esc(raw);
+  const codes = [];
+  s = s.replace(/`([^`\n]+)`/g, (m, c) => { codes.push(c); return "\u0001" + (codes.length - 1) + "\u0001"; });
+  s = s.replace(/\*\*\*([^*\n]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+  s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/\u0001(\d+)\u0001/g, (m, i) => "<code>" + codes[+i] + "</code>");
+  return s;
+}
+
+function md(src) {
+  let text = String(src ?? "").replace(/\r\n/g, "\n");
+  const fences = [];
+  text = text.replace(/```[^\n]*\n([\s\S]*?)```/g, (m, code) => {
+    fences.push(code.replace(/\n$/, ""));
+    return "\n\u0000" + (fences.length - 1) + "\u0000\n";
+  });
+  const lines = text.split("\n");
+  const out = [];
+  const stack = []; // open lists {tag, indent}; the last <li> of each list stays open
+
+  const listRe = /^(\s*)([-*+•]|\d+[.)])\s+(.*)$/;
+  const hrRe = /^([-*_])(\s*\1){2,}\s*$/;
+
+  function closeAllLists() {
+    while (stack.length) out.push("</li></" + stack.pop().tag + ">");
+  }
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // fenced code block placeholder
+    const ph = trimmed.match(/^\u0000(\d+)\u0000$/);
+    if (ph) { closeAllLists(); out.push("<pre><code>" + esc(fences[+ph[1]]) + "</code></pre>"); i++; continue; }
+    // blank line
+    if (!trimmed) { closeAllLists(); i++; continue; }
+    // horizontal rule
+    if (hrRe.test(trimmed)) { closeAllLists(); out.push("<hr>"); i++; continue; }
+    // heading
+    const hm = line.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (hm) { closeAllLists(); const lvl = Math.min(hm[1].length + 1, 6); out.push("<h" + lvl + ">" + inlineMd(hm[2]) + "</h" + lvl + ">"); i++; continue; }
+    // blockquote
+    if (/^\s*>/.test(line)) {
+      closeAllLists();
+      const buf = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) { buf.push(inlineMd(lines[i].replace(/^\s*>\s?/, ""))); i++; }
+      out.push("<blockquote>" + buf.join("<br>") + "</blockquote>");
+      continue;
+    }
+    // list item
+    const lm = line.match(listRe);
+    if (lm) {
+      const indent = lm[1].replace(/\t/g, "    ").length;
+      const tag = /\d/.test(lm[2]) ? "ol" : "ul";
+      while (stack.length && indent < stack[stack.length - 1].indent) {
+        out.push("</li></" + stack.pop().tag + ">");
+      }
+      if (!stack.length) {
+        stack.push({ tag, indent });
+        out.push("<" + tag + ">");
+        out.push("<li>" + inlineMd(lm[3]));
+      } else if (indent > stack[stack.length - 1].indent) {
+        // nested list inside the currently open <li>
+        stack.push({ tag, indent });
+        out.push("<" + tag + ">");
+        out.push("<li>" + inlineMd(lm[3]));
+      } else if (stack[stack.length - 1].tag !== tag) {
+        // same level, list type changes: close previous list and open the new one
+        out.push("</li></" + stack.pop().tag + ">");
+        stack.push({ tag, indent });
+        out.push("<" + tag + ">");
+        out.push("<li>" + inlineMd(lm[3]));
+      } else {
+        // sibling item: close previous <li> only
+        out.push("</li>");
+        out.push("<li>" + inlineMd(lm[3]));
+      }
+      i++;
+      continue;
+    }
+    // indented continuation text inside a list item
+    if (stack.length && /^\s+/.test(line)) { out.push(inlineMd(trimmed) + "<br>"); i++; continue; }
+    // paragraph
+    closeAllLists();
+    const para = [];
+    while (i < lines.length && lines[i].trim()
+           && !/^\s*(\u0000\d+\u0000|>|#{1,6}\s|([-*+•]|\d+[.)])\s+)/.test(lines[i])
+           && !hrRe.test(lines[i].trim())) {
+      para.push(inlineMd(lines[i].trim())); i++;
+    }
+    if (para.length) out.push("<p>" + para.join("<br>") + "</p>");
+    else i++;
+  }
+  closeAllLists();
+  return out.join("\n");
+}
 
 async function loadJSON(path) {
   const r = await fetch(path);
@@ -127,13 +254,11 @@ async function init() {
   const manifest = await loadJSON("data/manifest.json");
   const qdata = await loadJSON("data/questions.json");
   const models = [];
-  for (const m of manifest.models) {
-    const md = await loadJSON(m.file);
-    models.push(md);
-  }
+  for (const m of manifest.models) models.push(await loadJSON(m.file));
   state.data = { questions: qdata.questions, models };
   renderModelCards();
-  renderChips();
+  renderModelChips();
+  renderQchips();
   renderQuestions();
   document.getElementById("search").addEventListener("input", e => {
     state.query = e.target.value.trim().toLowerCase();
@@ -142,16 +267,15 @@ async function init() {
 }
 
 function renderModelCards() {
-  const el = document.getElementById("modelCards");
-  el.innerHTML = state.data.models.map(m => {
+  document.getElementById("modelCards").innerHTML = state.data.models.map(m => {
     const s = m.serving || {}, e = m.endpoint || {};
     const stats = [
-      ["Engine", esc(s.engine || "–")],
+      ["Motor", esc(s.engine || "–")],
       ["GPU", esc(s.gpu || "–")],
-      ["Weights", `${s.weights_gib != null ? s.weights_gib + " GiB" : "–"} <small>${esc(s.dtype || "")}</small>`],
-      ["Context", s.max_model_len ? Number(s.max_model_len).toLocaleString("en-US") + " <small>tokens</small>" : "–"],
-      ["KV cache", s.kv_cache_gib != null ? `${s.kv_cache_gib} GiB <small>${esc(s.kv_cache_dtype || "")}</small>` : "–"],
-      ["Decode", s.decode_tok_s != null ? `${s.decode_tok_s} <small>tok/s</small>` : "–"],
+      ["Ağırlık", `${s.weights_gib != null ? s.weights_gib + " GiB" : "–"} <small>${esc(s.dtype || "")}</small>`],
+      ["Bağlam", s.max_model_len ? Number(s.max_model_len).toLocaleString("tr-TR") + " <small>token</small>" : "–"],
+      ["KV önbellek", s.kv_cache_gib != null ? `${s.kv_cache_gib} GiB <small>${esc(s.kv_cache_dtype || "")}</small>` : "–"],
+      ["Üretim hızı", s.decode_tok_s != null ? `${s.decode_tok_s} <small>tok/s</small>` : "–"],
     ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
     const hfUrl = m.hf_model ? `https://huggingface.co/${esc(m.hf_model)}` : "#";
     return `<div class="model-card">
@@ -162,17 +286,29 @@ function renderModelCards() {
       </div>
       <div class="mc-grid">${stats}</div>
       <div class="mc-foot">
-        <span>endpoint <code>${esc(e.base_url || "–")}</code></span>
-        <span>model id <code>${esc(e.model || "–")}</code></span>
-        <span>api <code>${esc(e.api || "–")}</code><span class="warn"> · ${esc(e.reachable || "local")}</span></span>
-        <span>run ${esc((m.run && m.run.date) || "–")} · temp ${esc((m.run && m.run.temperature) ?? "–")} · max ${esc((m.run && m.run.max_tokens) ?? "–")} tok</span>
+        <span>uç nokta <code>${esc(e.base_url || "–")}</code></span>
+        <span>model kimliği <code>${esc(e.model || "–")}</code></span>
+        <span>API <code>${esc(e.api || "–")}</code>${e.reachable ? `<span class="warn"> · ${esc(e.reachable)}</span>` : ""}</span>
+        <span>çalıştırma ${esc((m.run && m.run.date) || "–")} · sıcaklık ${esc((m.run && m.run.temperature) ?? "–")} · en çok ${esc((m.run && m.run.max_tokens) ?? "–")} token</span>
       </div>
     </div>`;
   }).join("");
 }
 
-function renderChips() {
-  document.getElementById("chips").innerHTML = state.data.questions
+function renderModelChips() {
+  const el = document.getElementById("modelChips");
+  const chips = [`<button class="chip all ${state.model === "all" ? "on" : ""}" data-model="all">Tümü</button>`]
+    .concat(state.data.models.map(m => `<button class="chip ${state.model === m.id ? "on" : ""}" data-model="${esc(m.id)}">${esc(m.name)}</button>`));
+  el.innerHTML = chips.join("");
+  el.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    state.model = b.dataset.model;
+    renderModelChips();
+    renderQuestions();
+  }));
+}
+
+function renderQchips() {
+  document.getElementById("qchips").innerHTML = state.data.questions
     .map(q => `<a class="chip" href="#${esc(q.id)}">${esc(q.id)}</a>`).join("");
 }
 
@@ -182,29 +318,29 @@ function answerFor(model, qid) {
 
 function renderQuestions() {
   const el = document.getElementById("questions");
+  const models = state.model === "all" ? state.data.models : state.data.models.filter(m => m.id === state.model);
   const out = [];
   for (const q of state.data.questions) {
-    const blocks = state.data.models.map(m => {
+    const blocks = models.map(m => {
       const a = answerFor(m, q.id);
-      if (!a) return `<div class="ans"><div class="ans-label"><span class="ans-model">${esc(m.name)}</span></div><div class="unanswered">not answered yet</div></div>`;
-      const long = (a.answer || "").length > 420;
+      if (!a) return `<div class="ans"><div class="ans-label"><span class="ans-model">${esc(m.name)}</span></div><div class="unanswered">henüz cevaplanmadı</div></div>`;
       const stats = [
         a.tok_s != null ? `<b>${a.tok_s} tok/s</b>` : null,
-        a.completion_tokens != null ? `${a.completion_tokens} tok` : null,
-        a.latency_ms != null ? fmtMs(a.latency_ms) : null,
-        a.finish_reason ? esc(a.finish_reason) : null,
+        a.completion_tokens != null ? `${a.completion_tokens} token` : null,
+        a.latency_ms != null ? fmtSn(a.latency_ms) : null,
+        a.finish_reason === "length" ? "sınıra ulaştı" : (a.finish_reason === "stop" ? "EOS" : esc(a.finish_reason || "")),
       ].filter(Boolean).join(" · ");
       return `<div class="ans">
         <div class="ans-label"><span class="ans-model">${esc(m.name)}</span><span class="ans-stats">${stats}</span></div>
-        <div class="ans-text clamp">${esc(a.answer)}</div>
-        <span class="more" data-more>show full answer ↓</span>
+        <div class="ans-text clamp">${md(a.answer)}</div>
+        <span class="more" data-more>tam cevabı göster ↓</span>
       </div>`;
     }).join("");
-    const hay = (q.id + " " + q.text + " " + state.data.models.map(m => (answerFor(m, q.id) || {}).answer || "").join(" ")).toLowerCase();
+    const hay = (q.id + " " + q.text + " " + models.map(m => (answerFor(m, q.id) || {}).answer || "").join(" ")).toLowerCase();
     const hidden = state.query && !hay.includes(state.query) ? " hidden" : "";
     out.push(`<article class="q${hidden}" id="${esc(q.id)}">
       <div class="q-head"><div class="q-id">${esc(q.id)}</div><div class="q-text">${esc(q.text)}</div>
-        <div class="q-foot"><span class="tag">fresh session</span><span class="tag">user message only</span></div></div>
+        <div class="q-foot"><span class="tag">temiz oturum</span><span class="tag">yalnızca kullanıcı mesajı</span></div></div>
       <div class="answers">${blocks}</div>
     </article>`);
   }
@@ -213,13 +349,13 @@ function renderQuestions() {
     btn.addEventListener("click", () => {
       const t = btn.previousElementSibling;
       t.classList.toggle("clamp");
-      btn.textContent = t.classList.contains("clamp") ? "show full answer ↓" : "collapse ↑";
+      btn.textContent = t.classList.contains("clamp") ? "tam cevabı göster ↓" : "daralt ↑";
     });
   });
 }
 
 init().catch(err => {
-  document.getElementById("questions").innerHTML = `<div class="q"><div class="q-head"><div class="q-text">Failed to load data: ${esc(err.message)}</div></div></div>`;
+  document.getElementById("questions").innerHTML = `<div class="q"><div class="q-head"><div class="q-text">Veri yüklenemedi: ${esc(err.message)}</div></div></div>`;
 });
 </script>
 </body>

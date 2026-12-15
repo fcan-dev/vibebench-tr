@@ -13,7 +13,6 @@ pinned: false
 Turkish question bank is sent to each configured model, one fresh session per question, and the
 answers are shown for human judgement (there is no automatic score).
 
-- **Live:** https://huggingface.co/spaces/fatih-can/vibebench-tr (static Space, renders `index.html`)
 - **Repo:** https://github.com/fcan-dev/vibebench-tr (PRs welcome — add questions, models, answers, tests)
 - **Questions:** `data/questions.json` (`Q1`…`Q8`, may grow)
 - **Models:** one JSON per model under `data/models/<id>.json`, listed in `data/manifest.json`
