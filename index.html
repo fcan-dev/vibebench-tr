@@ -278,7 +278,7 @@ async function init() {
   const models = [];
   for (const m of manifest.models) models.push(await loadJSON(m.file));
   state.data = { questions: qdata.questions, models };
-  if (models.length) state.model = models[0].id;
+  if (models.length) state.model = (models.find(m => m.id === "kivilcim-bilge-9b-instruct-tr") ?? models[0]).id;
   renderModelCards();
   renderModelChips();
   renderQchips();
