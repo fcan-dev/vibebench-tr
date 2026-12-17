@@ -16,6 +16,10 @@
     {
       "id": "tigin-9b-instruct",
       "file": "data/models/tigin-9b-instruct.json"
+    },
+    {
+      "id": "ersa-bilge-9b-chat-tr",
+      "file": "data/models/ersa-bilge-9b-chat-tr.json"
     }
   ]
 }
