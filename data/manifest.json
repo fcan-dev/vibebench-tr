@@ -8,6 +8,14 @@
     {
       "id": "kivilcim-bilge-9b-instruct-tr",
       "file": "data/models/kivilcim-bilge-9b-instruct-tr.json"
+    },
+    {
+      "id": "kumru-2b",
+      "file": "data/models/kumru-2b.json"
+    },
+    {
+      "id": "tigin-9b-instruct",
+      "file": "data/models/tigin-9b-instruct.json"
     }
   ]
 }

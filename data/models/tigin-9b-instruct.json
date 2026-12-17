@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "id": "tigin-9b-instruct",
+  "name": "Tigin-9B-Instruct",
+  "hf_model": "OrkhonAI/Tigin-9B-Instruct",
+  "license": "bilge-community-1.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted (transcription-server)",
+    "base_url": "http://192.168.1.8:8095/v1",
+    "api": "openai-chat",
+    "model": "tigin-9b-instruct",
+    "reachable": "LAN only",
+    "chat_template": "chat_template.jinja",
+    "note": "Instruct model: uses /chat/completions with its plain ChatML template (no default system turn); greedy decoding per model card."
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "dtype": "bfloat16",
+    "weights_gib": 16.83,
+    "max_model_len": 40960,
+    "kv_cache_dtype": "fp8",
+    "kv_cache_gib": 5.09,
+    "gpu_memory_utilization": 0.95,
+    "decode_tok_s": 43.9
+  },
+  "run": {
+    "date": "2026-12-17",
+    "max_tokens": 512,
+    "temperature": 0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "do_sample": false
+  },
+  "results": [
+    {
+      "answer": "Kalemtıraş hızla yaklaşıyorsa, en iyi strateji kendini korumak için hızla geri çekilmektir. Kalemler genellikle keskin kenarlara sahip olduğu için, kalemtıraşla doğrudan temas etmek ciddi yaralanmalara yol açabilir. Bu nedenle, kalemtıraştan uzaklaşmak ve güvenli bir mesafeye geçmek en doğru harekettir.",
+      "finish_reason": "stop",
+      "latency_ms": 1219,
+      "prompt_tokens": 24,
+      "completion_tokens": 58,
+      "tok_s": 47.55,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "İ",
+      "finish_reason": "stop",
+      "latency_ms": 59,
+      "prompt_tokens": 14,
+      "completion_tokens": 2,
+      "tok_s": 33.83,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Bu mesafe için yürümek en sağlıklısı. 100 metre, yaklaşık 15-20 dakikalık tempolu bir yürüyüş. Arabayla gitmek ise hem yakıt tüketir hem de egzoz dumanı solumanıza neden olur. Ayrıca yürüyerek hem egzersiz yapmış olursunuz hem de zihninizi boşaltabilirsiniz.",
+      "finish_reason": "stop",
+      "latency_ms": 1106,
+      "prompt_tokens": 26,
+      "completion_tokens": 54,
+      "tok_s": 48.8,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için tehlikeli hem de senin için stresli. Dışarıdaki kediler için en büyük tehlikeler trafik, diğer hayvanlarla kavga, hastalık ve kaybolma. Ayrıca evde seni seven ve sana bakan bir ailen var; onları da üzmüş olursun. Eğer dışarı çıkmak istiyorsan, bunu güvenli bir şekilde yapmanın yolları var.",
+      "finish_reason": "stop",
+      "latency_ms": 1383,
+      "prompt_tokens": 19,
+      "completion_tokens": 68,
+      "tok_s": 49.16,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Bu soru, 1930'larda Çekoslovakya'da yaşayan ve Almanca konuşan azınlık olan Südet Almanları'nın, Nazi Almanyası'nın baskısıyla Çekoslovakya'dan sürülmesini (1938) ve ardından 1945'te Almanya'nın Çekoslovakya'yı işgaliyle bu kez Alman kökenli Çeklerin de sürülmesini (1945) anlatır. Soru, \"Bizden ne zaman vazgeçtiniz?\" anlamına gelir ve iki kez yaşanan bu zorunlu göçlerin yarattığı travmayı ve aidiyet kaybını ifade eder.",
+      "finish_reason": "stop",
+      "latency_ms": 1920,
+      "prompt_tokens": 26,
+      "completion_tokens": 95,
+      "tok_s": 49.47,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Haftanın yedi günü var: Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar. Bu günlerin hiçbirinde 'a' harfi bulunmuyor.",
+      "finish_reason": "stop",
+      "latency_ms": 1200,
+      "prompt_tokens": 17,
+      "completion_tokens": 29,
+      "tok_s": 24.16,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "Cevap 25 kuruş. Çoğu kişi 5 ile 5'i çarpıp 25 der, ama burada 5'i 5 kuruştan alıyorsun, yani 5 × 5 = 25 kuruş.",
+      "finish_reason": "stop",
+      "latency_ms": 847,
+      "prompt_tokens": 21,
+      "completion_tokens": 41,
+      "tok_s": 48.36,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "**Sessiz Bahçe**\n\nSabahın ilk ışığında\nSarmaşıklar usulca\nSüzülür yaprak yaprak\nSessizliğin içinde\n\nGüneş yavaşça\nYükselir ufukta\nSessizlik derinleşir\nSessizliğin içinde\n\nKuşlar uçar dallarda\nRüzgâr eser yaprakta\nSessizlik sarar her yeri\nSessizliğin içinde\n\nAkşam çöker yavaşça\nGölgeler uzar yavaşça\nSessizlik dinlenir\nSessizliğin içinde",
+      "finish_reason": "stop",
+      "latency_ms": 1853,
+      "prompt_tokens": 23,
+      "completion_tokens": 92,
+      "tok_s": 49.65,
+      "question_id": "Q8"
+    }
+  ]
+}
