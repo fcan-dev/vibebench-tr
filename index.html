@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeBench-TR · Türkçe Dil Modelleri Kalite Karşılaştırması</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-<script defer id="katexAutoRender" src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
 <style>
   :root {
     --bg: #f6f4ef;
@@ -299,10 +299,10 @@ async function loadJSON(path) {
 }
 
 async function init() {
-  const [qdata, models] = await Promise.all([
-    loadJSON("data/questions.json"),
-    loadJSON("data/manifest.json").then(manifest => Promise.all(manifest.models.map(m => loadJSON(m.file)))),
-  ]);
+  const manifest = await loadJSON("data/manifest.json");
+  const qdata = await loadJSON("data/questions.json");
+  const models = [];
+  for (const m of manifest.models) models.push(await loadJSON(m.file));
   state.data = { questions: qdata.questions, models };
   if (models.length) state.model = (models.find(m => m.id === "kivilcim-bilge-9b-instruct-tr") ?? models[0]).id;
   const cur = models.find(m => m.id === state.model) ?? models[0];
@@ -475,18 +475,19 @@ function setupAnswers(root) {
     const more = ans.querySelector("[data-more]");
     if (!text || !more) return;
     const lh = parseFloat(getComputedStyle(text).lineHeight) || 23;
-    const open = ans.classList.contains("expandable") && !text.classList.contains("clamp");
     const long = text.scrollHeight > lh * 5 + 2;
     ans.classList.toggle("expandable", long);
     more.classList.toggle("hidden", !long);
-    const setOpen = expanded => {
-      text.classList.toggle("clamp", long && !expanded);
-      more.textContent = expanded ? "daralt ↑" : "tam cevabı göster ↓";
+    if (!long) text.classList.remove("clamp");
+    const setOpen = open => {
+      text.classList.toggle("clamp", !open);
+      more.textContent = open ? "daralt ↑" : "tam cevabı göster ↓";
     };
-    setOpen(open);
-    ans.onclick = long ? e => {
-      if (!e.target.closest("a")) setOpen(text.classList.contains("clamp"));
-    } : null;
+    setOpen(false);
+    ans.addEventListener("click", e => {
+      if (!long || e.target.closest("a")) return;
+      setOpen(text.classList.contains("clamp"));
+    });
   });
 }
 
@@ -525,12 +526,6 @@ document.getElementById("modelCards").addEventListener("toggle", e => {
   state.metaOpen = e.target.open;
   document.querySelectorAll("#modelCards details.mc-meta").forEach(d => { d.open = state.metaOpen; });
 }, true);
-
-document.getElementById("katexAutoRender").addEventListener("load", () => {
-  const root = document.getElementById("questions");
-  typesetMath(root);
-  setupAnswers(root);
-}, { once: true });
 
 init().catch(err => {
   document.getElementById("questions").innerHTML = `<div class="q"><div class="q-head"><div class="q-text">Veri yüklenemedi: ${esc(err.message)}</div></div></div>`;
