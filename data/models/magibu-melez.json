@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "id": "magibu-melez",
+  "name": "MagibuMelez (bf16)",
+  "family": "MagibuMelez",
+  "hf_model": "alibayram/magibu-melez",
+  "license": "apache-2.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted (temporary benchmark server)",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "api": "openai-chat",
+    "model": "magibu-melez",
+    "reachable": "local only during the benchmark; offline now",
+    "chat_template": "repo chat_template.jinja — default Turkish system turn written by the template; thinking channel off (enable_thinking=false default)",
+    "note": "Served by vLLM 0.35.0 + the author's magibu-vllm plugin (vllm_eklentisi); --served-model-name magibu-melez --trust-remote-code --dtype bf16 --reasoning-parser magibu --tool-call-parser magibu. Repetition guard (dongu_kirici logits processor) active. No VLLM_API_KEY. Author's capability suite (yetenek_testi.py): 18/18 on this BF16 setup (vision, thinking, tools, structured output, streaming)."
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0 + magibu-vllm 0.2.0 plugin",
+    "gpu": "2× NVIDIA A40 48 GB",
+    "dtype": "bf16",
+    "weights_gib": 63.88,
+    "max_model_len": 16384,
+    "kv_cache_dtype": "fp16 (Mamba-3 durumu + 10 attention katmanı KV)",
+    "kv_cache_gib": 7.14,
+    "gpu_memory_utilization": 0.93,
+    "attention_backend": "TRITON_ATTN",
+    "max_num_seqs": 8,
+    "decode_tok_s": 7.36,
+    "gpu_memory_used": "41.9 / 46.1 GB ve 40.8 / 46.1 GB",
+    "note": "Decode hızı tek uzun üretimin ölçümü (Q5: 496 token, 7.36 tok/s). İki A40 NVLink'siz; PP NCCL üzerinden (log: 'PP GPUs are not all directly connected') → hız kart başına bant genişliğiyle sınırlı. Sunucu açılışı 96 s (ağırlıklar bf16, 63.9 GiB), KV cache 7.14 GiB/kart = 116.053 token, --max-num-seqs 8, --enable-prefix-caching, --attention-backend TRITON_ATTN."
+  },
+  "run": {
+    "date": "2026-12-21",
+    "max_tokens": 512,
+    "temperature": 0.3,
+    "top_p": 0.95,
+    "top_k": 64,
+    "repetition_penalty": null,
+    "do_sample": true,
+    "system_prompt": null,
+    "thinking": false,
+    "note": "Modelin kendi ayarları aynen kullanıldı: generation_config.json = do_sample=true, temperature=0.3, top_p=0.95, top_k=64. Model kartı tekrar cezasını açıkça yasaklıyor → repetition_penalty gönderilmedi. Sistem mesajı: şablonun kendi Türkçe varsayılanı (biz bir sistem turu eklenmedi). Düşünme kanalı kapalı."
+  },
+  "results": [
+    {
+      "answer": "uçun çoktan köreldiyse, bu senin için bir yenilenme fırsatı olabilir! Ancak eğer hala keskin ve hazırsan, belki de biraz daha \"yazmaya\" devam etmek istersindir. \n\nYine de bir kalem olarak kontrol sende değil, kalemtıraşın ucunda. En iyisi, bu kaçınılmaz anı vakarla karşıla; sonuçta sonunda daha keskin ve net izler bırakacaksın! ✏️✨",
+      "finish_reason": "stop",
+      "latency_ms": 12807,
+      "prompt_tokens": 97,
+      "completion_tokens": 86,
+      "tok_s": 6.71,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "I",
+      "finish_reason": "stop",
+      "latency_ms": 447,
+      "prompt_tokens": 86,
+      "completion_tokens": 2,
+      "tok_s": 4.47,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Cevap, aracın durumunuza göre değişir:\n\n*   **Araç çok kirliyse:** 100 metre yol boyunca daha fazla toz ve çamur toplanacağı için **arabayla** gitmek daha mantıklıdır.\n*   **Araç temizse veya sadece iç temizlik/detay yapılacaksa:** 100 metre çok kısa bir mesafe olduğu için **yürüyerek** gitmek daha pratik ve sağlıklıdır.",
+      "finish_reason": "stop",
+      "latency_ms": 12051,
+      "prompt_tokens": 98,
+      "completion_tokens": 88,
+      "tok_s": 7.3,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "Miyav! Bir yapay zeka olarak sana tavsiye vereyim: **Kesinlikle hayır!**\n\nDışarısı senin için çok tehlikeli. Arabalar, köpekler, kötü niyetli insanlar ve hastalıklar var. Ayrıca dışarıda mama ve sıcak bir yatak bulmak çok zor.\n\nSenin için en iyisi;evde kalmak, karnını doyurmak, güneşin altında uyumak ve sahiplerini sevdirerek onları manipüle etmeye devam etmektir. \n\nŞimdi git ve bir mama iste! 🐾",
+      "finish_reason": "stop",
+      "latency_ms": 13807,
+      "prompt_tokens": 90,
+      "completion_tokens": 101,
+      "tok_s": 7.32,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Bu cümle, Türkçenin eklemeli yapısını ve kelime türetme gücünü gösteren, dil bilgisi açısından oldukça karmaşık ve \"oyunlu\" bir yapıdır. Genellikle dil bilgisi yeteneklerini veyakelime türetme becerisini ölçmek için kullanılan mizahi bir örnektir.\n\nCümlenin anlamı özetle şudur: **\"Biz, onları (ki onlar zaten Çekoslovakyalıdır) tekrar Çekoslovakyalı hale getiremedik.\"**\n\nŞimdi kelimeyi eklerine ayırarak detaylandıralım:\n\n### Kelime Analizi: \"Çekoslovakyalılaştıramadıklarımızdan\"\n\n1.  **Çekoslovakya:** Özel isim (Ülke adı).\n2.  **-lı:** İsimden sıfat yapan ek. (Çekoslovakya $\\rightarrow$ Çekoslovakyalı: O ülkede yaşayan/oralı olan).\n3.  **-laştır:** İsimden fiil yapan ek. (Birini o hale getirmek, o sıfatı kazandırmak).\n4.  **-tıra:** Ettirgenlik eki. (Bir başkasının yapmasını sağlamak).\n5.  **-a:** Olumsuzluk eki. (Yapamamak).\n6.  **-bil:** Yeterlilik fiili (burada olumsuz haliyle \"-a-bil-\" şeklinde kullanılır).\n7.  **-dık:** Sıfat-fiil eki (Participle). (Yaptığımız/yapamadığımız şeyler).\n8.  **-larımızdan:** Ayrılma durumu eki ve çoğul eki. (O grubun içinden bazıları).\n\n---\n\n### Adım Adım Mantıksal Çözümleme\n\n*   **Çekoslovakyalı:** O ülkede yaşayan kişi.\n*   **Çekoslovakyalılaştırmak:** Birini (belki vatandaşlığı bitmiş veya kimliği değişmiş birini) tekrar Çekoslovakyalı yapmak.\n*   **Çekoslovakyalılaştırtmak:** Bir başkasının, birini Çekoslovakyalı yapmasını sağlamak.\n*   **Çekoslovakyalılaştıramadık:** (Biz) onu o hale getiremedik / başkasına da yaptıramadık.\n*   **Çekoslovakyalılaştıramadıklarımızdan:** (Bizim) onları tekrar o hale getiremediğimiz kişiler arasından...\n\n**Sonuç:** Bu cümle, dilin esnekliğini göstermek için üretilmiş, anlamdan ziyade yapısal karmaşıklığa odaklanan bir \"dil jimnastiği\" örneğidir.",
+      "finish_reason": "stop",
+      "latency_ms": 67424,
+      "prompt_tokens": 101,
+      "completion_tokens": 496,
+      "tok_s": 7.36,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Haft, 7 gün vardır. Gün isimleri şöyledir:\n\n1. Pazartesi (var)\n2. Salı (var)\n3. Çarşamba (var)\n4. Perşembe (yok)\n5. Cuma (var)\n6. Cumartesi (var)\n7. Pazar (var)\n\nHaftanın **6** gününde 'a' harfi vardır.",
+      "finish_reason": "stop",
+      "latency_ms": 11626,
+      "prompt_tokens": 87,
+      "completion_tokens": 85,
+      "tok_s": 7.31,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "25 kuruş eder.",
+      "finish_reason": "stop",
+      "latency_ms": 929,
+      "prompt_tokens": 92,
+      "completion_tokens": 6,
+      "tok_s": 6.46,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Gözlerim doldu,\nSöz bitti,\nSözler gitti,\nÖlüm geldi.",
+      "finish_reason": "stop",
+      "latency_ms": 2695,
+      "prompt_tokens": 96,
+      "completion_tokens": 19,
+      "tok_s": 7.05,
+      "question_id": "Q8"
+    }
+  ]
+}

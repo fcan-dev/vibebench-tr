@@ -49,6 +49,17 @@ The viewer renders one answer block per model in manifest order.
 For a model that uses the OpenAI **chat** API instead of `/v1/completions`, set
 `"endpoint": { "api": "openai-chat", ... }` (runner sends `messages` instead of `prompt`).
 
+Sampling comes from the model file's `run` block (CLI flags `--max-tokens/--temperature/--top-p/
+--top-k/--presence-penalty/--repetition-penalty/--no-repetition-penalty/--thinking/--no-thinking` override it). Use the
+model card's own settings and prefer `generation_config.json` over our habits: a `null` value means
+*do not send that field at all* — e.g. MagibuMelez forbids a repetition penalty, and its `top_k = 64`
+is only applied because `run.top_k` is set. `run.thinking: true` sends
+`chat_template_kwargs={"enable_thinking": true}`, and `run.thinking_token_budget` caps the thinking
+channel; when thinking is on, `max_tokens` covers thinking **and** answer, and the returned
+`reasoning` is stored per answer as `thinking`.
+
+Store answers as returned by the model.
+
 ## Add tests
 
 `tests/test_data.py` uses only the stdlib `unittest` module; the validator helper functions are

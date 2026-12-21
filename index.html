@@ -39,12 +39,21 @@
   .model-card { margin: 24px 0 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .mc-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
   .mc-name { font: 600 20px/1.2 var(--serif); }
+  .mc-source { font: 600 11px/1.2 var(--mono); color: var(--accent); }
+  .mc-source a { color: var(--accent); text-decoration: underline; }
+  #altChips a { color: inherit; text-decoration: underline; }
   .mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .stat { padding: 12px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .stat .k { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; color: var(--muted); }
   .stat .v { font-size: 14px; margin-top: 5px; }
   .stat .v small { color: var(--muted); font-size: 12px; }
   .mc-foot { padding: 12px 20px; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+  details.mc-meta { border-top: 1px solid var(--line); }
+  details.mc-meta summary { cursor: pointer; padding: 10px 20px; font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); list-style: none; user-select: none; }
+  details.mc-meta summary::-webkit-details-marker { display: none; }
+  details.mc-meta summary::before { content: "+ "; }
+  details.mc-meta[open] summary::before { content: "− "; }
+  details.mc-meta .mc-foot { padding-top: 4px; }
   .mc-foot .row { display: flex; gap: 18px; flex-wrap: wrap; }
   .mc-foot code { font: 12px var(--mono); color: var(--ink); background: var(--chip); padding: 1px 5px; border-radius: 4px; }
   .warn { color: var(--accent); }
@@ -118,8 +127,16 @@
 
   <div class="toolbar">
     <div class="trow">
-      <label>Model</label>
+      <label>Aile</label>
+      <div class="chips" id="familyChips"></div>
+    </div>
+    <div class="trow">
+      <label>Varyant</label>
       <div class="chips" id="modelChips"></div>
+    </div>
+    <div class="trow hidden" id="altRow">
+      <label>Sonuçlar</label>
+      <div class="chips" id="altChips"></div>
     </div>
   </div>
 
@@ -140,7 +157,16 @@
 </div>
 
 <script>
-const state = { data: null, model: null };
+const state = { data: null, family: null, model: null, alt: false, metaOpen: false, lastByFamily: {} };
+const familyOf = m => m.family || m.hf_model || "Diğer";
+const currentModel = () => state.data.models.find(m => m.id === state.model);
+function viewOf(m) {
+  if (state.alt && m.community) {
+    const c = m.community;
+    return { ...m, endpoint: c.endpoint || m.endpoint, serving: c.serving || m.serving, run: c.run || m.run, results: c.results || m.results, sourceLabel: c.label || c.source || "Topluluk koşusu" };
+  }
+  return m;
+}
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtSn = ms => ms == null ? "–" : (ms / 1000).toFixed(1) + " sn";
 
@@ -279,53 +305,114 @@ async function init() {
   for (const m of manifest.models) models.push(await loadJSON(m.file));
   state.data = { questions: qdata.questions, models };
   if (models.length) state.model = (models.find(m => m.id === "kivilcim-bilge-9b-instruct-tr") ?? models[0]).id;
+  const cur = models.find(m => m.id === state.model) ?? models[0];
+  state.family = cur ? familyOf(cur) : null;
+  renderFamilyChips();
+  renderAltToggle();
   renderModelCards();
   renderModelChips();
   renderQchips();
   renderQuestions();
 }
 
+function renderAltToggle() {
+  const m = currentModel();
+  const row = document.getElementById("altRow");
+  const el = document.getElementById("altChips");
+  if (!m || !m.community) { row.classList.add("hidden"); return; }
+  row.classList.remove("hidden");
+  el.innerHTML = `
+    <span class="chip ${!state.alt ? "on" : ""}" data-alt="0" role="button" tabindex="0">VibeBench Testi</span>
+    <span class="chip ${state.alt ? "on" : ""}" data-alt="1" role="button" tabindex="0">${communityLabel(m.community)}</span>`;
+}
+
+function communityLabel(community) {
+  const pr = community.pr ? `<a href="${esc(community.pr)}" target="_blank" rel="noopener">PR</a>` : "PR";
+  return `${esc(community.label || "Topluluk Benchmarkı")}(${pr})`;
+}
+
 function renderModelCards() {
-  document.getElementById("modelCards").innerHTML = state.data.models.filter(m => m.id === state.model).map(m => {
+  document.getElementById("modelCards").innerHTML = state.data.models.filter(m => m.id === state.model).map(raw => {
+    const m = viewOf(raw);
     const s = m.serving || {};
     const stats = [
       ["GPU", esc(s.gpu || "–")],
       ["LLM Engine", esc(s.engine || "–")],
-      ["Weight", `${esc(s.dtype || "–")}<br><small>${s.weights_gib != null ? s.weights_gib + " GiB" : "–"}</small>`],
-      ["Bağlam", s.max_model_len ? Number(s.max_model_len).toLocaleString("tr-TR") + " <small>token</small>" : "–"],
-      ["KV Cache", `${esc(s.kv_cache_dtype || "–")}<br><small>${s.kv_cache_gib != null ? s.kv_cache_gib + " GiB" : "–"}</small>`],
-      ["Hız", s.decode_tok_s != null ? `${s.decode_tok_s} <small>tok/s</small>` : "–"],
+      ["Weight", esc(s.dtype || "–")],
     ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
     const hfUrl = m.hf_model ? `https://huggingface.co/${esc(m.hf_model)}` : "#";
     return `<div class="model-card">
       <div class="mc-head">
         <div class="mc-name"><a href="${hfUrl}" target="_blank" rel="noopener">${esc(m.hf_model || "")}</a></div>
+        ${m.sourceLabel ? `<span class="mc-source">${communityLabel(m.community)}</span>` : ""}
       </div>
       <div class="mc-grid">${stats}</div>
-      <div class="mc-foot">
-        <div class="row">
-          <span>Temperature: ${esc((m.run && m.run.temperature) ?? "0")}</span>
-          <span>Max Token: ${esc((m.run && m.run.max_tokens) ?? "–")}</span>
-          <span>Top P: ${esc((m.run && m.run.top_p) ?? "–")}</span>
-          <span>Repetition Penalty: ${esc((m.run && m.run.repetition_penalty) ?? "–")}</span>
-          <span>Do Sample: ${esc((m.run && m.run.do_sample) ?? "–")}</span>
+      <details class="mc-meta"${state.metaOpen ? " open" : ""}>
+        <summary>Çalıştırma ayarları</summary>
+        <div class="mc-foot">
+          <div class="row">
+            <span>Temperature: ${esc((m.run && m.run.temperature) ?? "0")}</span>
+            <span>Max Token: ${esc((m.run && m.run.max_tokens) ?? "–")}</span>
+            <span>Top P: ${esc((m.run && m.run.top_p) ?? "–")}</span>
+            ${(m.run && m.run.top_k != null) ? `<span>Top K: ${esc(m.run.top_k)}</span>` : ""}
+            <span>Repetition Penalty: ${esc((m.run && m.run.repetition_penalty) ?? "yok")}</span>
+            <span>Do Sample: ${esc((m.run && m.run.do_sample) ?? "–")}</span>
+            ${(m.run && m.run.thinking != null) ? `<span>Düşünme: ${m.run.thinking ? "açık" : "kapalı"}</span>` : ""}
+          </div>
+          <div class="row">
+            <span>Bağlam: ${s.max_model_len ? Number(s.max_model_len).toLocaleString("tr-TR") + " token" : "–"}</span>
+            <span>KV Cache: ${esc(s.kv_cache_dtype || "–")}</span>
+          </div>
+          <div class="row">
+            <span>Yayınlanma Tarihi: ${esc(m.release ?? "–")}</span>
+            <span>Test Tarihi: ${esc((m.run && m.run.date) ?? "–")}</span>
+          </div>
         </div>
-        <div class="row">
-          <span>Yayınlanma Tarihi: ${esc(m.release ?? "–")}</span>
-          <span>Test Tarihi: ${esc((m.run && m.run.date) ?? "–")}</span>
-        </div>
-      </div>
-    </div>${(m.run && m.run.system_prompt) ? `<div class="sysprompt"><span class="k">Sistem promptu</span><span class="v">${esc(m.run.system_prompt)}</span></div>` : ""}${m.disclaimer ? `<div class="disclaimer"><span class="k">Base model notu</span>${esc(m.disclaimer)}</div>` : ""}`;
+      </details>
+    </div>${m.id === "bilge-9b-base" && m.run?.system_prompt ? `<div class="sysprompt"><span class="k">Sistem promptu</span><span class="v">${esc(m.run.system_prompt)}</span></div>` : ""}${m.disclaimer ? `<div class="disclaimer"><span class="k">Base model notu</span>${esc(m.disclaimer)}</div>` : ""}`;
   }).join("");
+}
+
+function families() {
+  const seen = [];
+  for (const m of state.data.models) {
+    const f = familyOf(m);
+    if (!seen.includes(f)) seen.push(f);
+  }
+  return seen;
+}
+
+function variantsOf(fam) {
+  return state.data.models.filter(m => familyOf(m) === fam);
+}
+
+function renderFamilyChips() {
+  const el = document.getElementById("familyChips");
+  const chips = families().map(f => `<button class="chip ${state.family === f ? "on" : ""}" data-family="${esc(f)}">${esc(f)}</button>`);
+  el.innerHTML = chips.join("");
+  el.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    state.family = b.dataset.family;
+    const vs = variantsOf(state.family);
+    state.model = state.lastByFamily[state.family] || (vs[0] && vs[0].id) || null;
+    state.alt = false;
+    renderFamilyChips();
+    renderModelChips();
+    renderAltToggle();
+    renderModelCards();
+    renderQuestions();
+  }));
 }
 
 function renderModelChips() {
   const el = document.getElementById("modelChips");
-  const chips = state.data.models.map(m => `<button class="chip ${state.model === m.id ? "on" : ""}" data-model="${esc(m.id)}">${esc(m.name)}</button>`);
+  const chips = variantsOf(state.family).map(m => `<button class="chip ${state.model === m.id ? "on" : ""}" data-model="${esc(m.id)}">${esc(m.name)}</button>`);
   el.innerHTML = chips.join("");
   el.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
     state.model = b.dataset.model;
+    state.alt = false;
+    state.lastByFamily[state.family] = state.model;
     renderModelChips();
+    renderAltToggle();
     renderModelCards();
     renderQuestions();
   }));
@@ -344,18 +431,13 @@ function answerFor(model, qid) {
 
 function renderQuestions() {
   const el = document.getElementById("questions");
-  const models = state.data.models.filter(m => m.id === state.model);
+  const models = state.data.models.filter(m => m.id === state.model).map(viewOf);
   const out = [];
   for (const q of state.data.questions) {
     const blocks = models.map(m => {
       const a = answerFor(m, q.id);
-      if (!a) return `<div class="ans"><div class="ans-label"><span class="ans-stats">${esc(m.name)}</span></div><div class="unanswered">henüz cevaplanmadı</div></div>`;
-      const stats = [
-        a.completion_tokens != null ? `${a.completion_tokens} token` : null,
-        a.latency_ms != null ? fmtSn(a.latency_ms) : null,
-      ].filter(Boolean).join(" · ");
+      if (!a) return `<div class="ans"><div class="unanswered">henüz cevaplanmadı</div></div>`;
       return `<div class="ans">
-        <div class="ans-label"><span class="ans-stats">${stats}</span></div>
         <div class="ans-text clamp">${md(a.answer)}</div>
         <span class="more hidden" data-more>tam cevabı göster ↓</span>
       </div>`;
@@ -426,6 +508,23 @@ document.addEventListener("click", e => {
   const id = decodeURIComponent((chip.getAttribute("href") || "").slice(1));
   expandQuestion(id);
 });
+
+document.getElementById("altChips").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const chip = e.target.closest("[data-alt]");
+  if (!chip || !currentModel() || !currentModel().community) return;
+  state.alt = chip.dataset.alt === "1";
+  renderAltToggle();
+  renderModelCards();
+  renderQuestions();
+});
+
+// one shared open/closed state for every "Çalıştırma ayarları" details block
+document.getElementById("modelCards").addEventListener("toggle", e => {
+  if (!e.target.matches || !e.target.matches("details.mc-meta")) return;
+  state.metaOpen = e.target.open;
+  document.querySelectorAll("#modelCards details.mc-meta").forEach(d => { d.open = state.metaOpen; });
+}, true);
 
 init().catch(err => {
   document.getElementById("questions").innerHTML = `<div class="q"><div class="q-head"><div class="q-text">Veri yüklenemedi: ${esc(err.message)}</div></div></div>`;

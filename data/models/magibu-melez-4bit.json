@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "license": "apache-2.0",
+  "release": "2026-12",
+  "hf_model": "alibayram/magibu-melez-vllm-4bit",
+  "serving": {
+    "engine": "vLLM 0.35.0 + magibu-vllm 0.2.0 plugin",
+    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "dtype": "4-bit (W4A16)",
+    "weights_gib": 20.21,
+    "max_model_len": 4096,
+    "kv_cache_dtype": "bf16 attention KV + int8 Mamba-3 durumu",
+    "gpu_memory_utilization": 0.97,
+    "attention_backend": "TRITON_ATTN",
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 512,
+    "vision_tower": "not loaded (--limit-mm-per-prompt '{\"image\": 0, \"video\": 0}'), text-only benchmark",
+    "note": "4-bit W4A16 (compressed-tensors) 34.3B hybrid served on one 24 GB card by lowering context to 4096, max-num-seqs 1, enforce-eager, int8 conversation state and skipping the vision tower. Card says 40 GB minimum for multi-user serving; single-user text works at 22.5/24.6 GB GPU memory.",
+    "compute_dtype": "bf16"
+  },
+  "id": "magibu-melez-4bit",
+  "name": "MagibuMelez (4-bit)",
+  "family": "MagibuMelez",
+  "endpoint": {
+    "provider": "self-hosted (transcription-server)",
+    "base_url": "http://192.168.1.8:8095/v1",
+    "api": "openai-chat",
+    "model": "magibu-melez-4bit",
+    "reachable": "LAN only",
+    "chat_template": "repo chat_template.jinja — enable_thinking kwarg; no repetition_penalty (model card forbids it)",
+    "note": "4-bit vLLM build of MagibuMelez (W4A16) on the single 3090 Ti. Thinking channel off (/v1/chat/completions)."
+  },
+  "run": {
+    "date": "2026-12-21",
+    "max_tokens": 512,
+    "temperature": 0.3,
+    "top_p": 0.95,
+    "top_k": 64,
+    "repetition_penalty": null,
+    "do_sample": true,
+    "system_prompt": null,
+    "thinking": false,
+    "note": "Modelin kendi ayarları aynen: generation_config.json = do_sample=true, temperature=0.3, top_p=0.95, top_k=64. Kart tekrar cezasını yasaklıyor → repetition_penalty gönderilmedi. Sistem mesajı: şablonun kendi Türkçe varsayılanı. Düşünme kanalı kapalı."
+  },
+  "results": [
+    {
+      "answer": "Korkma, bu senin için bir yenilenme süreci! Eğer ucunu kaybettiysen ve yazı yazmakta zorlanıyorsan, bu karşılaşma seni daha keskin ve akıcı hale getirecektir.\n\nAncak, eğer zaten keskin bir ucunda varsa ve bu durum seni rahatsız ediyorsa, kalemtıraşın hızını yavaşlatmak için bir yol bulmaya çalış veya birinin seni buradan uzaklaştırmasını bekle. Ama unutma, bir kalemin kaderi bazen yeniden bilenmektir!",
+      "finish_reason": "stop",
+      "latency_ms": 6532,
+      "prompt_tokens": 97,
+      "completion_tokens": 89,
+      "tok_s": 13.63,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "I",
+      "finish_reason": "stop",
+      "latency_ms": 393,
+      "prompt_tokens": 86,
+      "completion_tokens": 2,
+      "tok_s": 5.08,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Yürüyerek gitmeniz daha mantıklı görünüyor. 100 metre çok kısa bir mesafe olduğu için arabayla gitmek, park yeri bulma ve geri dönmekle uğraşmanıza neden olabilir.",
+      "finish_reason": "stop",
+      "latency_ms": 2973,
+      "prompt_tokens": 98,
+      "completion_tokens": 39,
+      "tok_s": 13.11,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "Miyav! Bir yapay zeka asistanı olarak sana dürüst olmam gerekirse: **Hayır, kaçmamalısın.**\n\nNedenlerini şöyle sıralayayım:\n\n1. **Güvenlik:** Dışarısı çok tehlikeli. Arabalar, köpekler ve seni incitebilecek pek çok şey var.\n2. **Konfor:** Evde sıcak bir yatak, düzenli mama ve seni seven insanlar var. Dışarıda karnını doyurmak ve kuru kalmak çok zordur.\n3. **Sağlık:** Dışarıdaki bakteriler ve parazitler seni hasta edebilir.\n\nEğer sıkıldıysan, sahiplerinden daha fazla oyun oynamalarını veya yeni bir oyuncak getirmelerini isteyebilirsin. Evin en rahat köşesinde kıvrılıp uyumak her zaman en iyi seçenektir! 🐾",
+      "finish_reason": "stop",
+      "latency_ms": 11463,
+      "prompt_tokens": 90,
+      "completion_tokens": 157,
+      "tok_s": 13.7,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Bu cümle, Türkçenin ekleme (bitişken) yapısını gösteren, oldukça karmaşık ve ironik bir yapıdır. Genellikle bir kişinin veya grubun, belirli bir kültüre veya düşünce yapısına adapte edilemeyen, \"yabancı\" kalan kısmını tanımlamak için kullanılır.\n\nCümleyi eklerine ayırarak inceleyelim:\n\n**1. Kelime: Çekoslovakyalılaştıramadıklarımızdan**\n\nBu kelime, Türkçenin eklemeli yapısını en uç noktalarda kullanan bir örnektir.\n\n*   **Çekoslovakya:** Özel isim (Ülke adı).\n*   **-lı:** İsimden sıfat yapan ek. (Çekoslovakyalı $\\rightarrow$ Çekoslovakya vatandaşı/kökenli).\n*   **-laştır:** Fiilden isim yapan ek. (Çekoslovakyalı $\\rightarrow$ Çekoslovakyalılaştırmak $\\rightarrow$ Birini Çekoslovakyalı hale getirmek).\n*   **-tıra:** Ettirgenlik eki. (Eylem, bir başkası aracılığıyla veya daha güçlü bir şekilde yapılıyor).\n*   **-ama:** Yeterlilik fiilinin olumsuzluk eki. (Yapabilmek $\\rightarrow$ Yapamamak).\n*   **-dık:** Sıfat-fiil eki. (Burada \"yapamadığımız kişiler\" anlamında bir grup tanımlıyor).\n*   **-larımızdan:** Ayrılma durumu eki (-dan) ve çoğul eki (-lar) ile iyelik eki (-ımız). (Bizim arasından/grubundan).\n\n**Özetle kelime anlamı:** \"Bizim, onları Çekoslovakyalı hale getirme girişiminde bulunup da başarılı olamadığımız kişiler arasından...\"\n\n**2. Kelime: mısınız?**\n\n*   **-mısınız:** Soru eki.\n\n---\n\n### Sorunun Genel Anlamı\n\nBu soru, aslında oldukça sofistike ve biraz da alaycı bir üsluba sahiptir. Şu anlama gelir:\n\n*\"Bizim, onları belli bir kültüre, düzene veya düşünce yapısına (burada sembolik olarak Çekoslovakya örneği verilmiş) adapte edemediğimiz, o yapıya uyduramadığımız kişiler grubundan mısınız?\"*\n\n**Kullanım bağlamı:**\nEğer birisi size bunu soruyorsa, sizin \"uyumsuz\", \"farklı\" veya \"standartlara uymayan\" biri olup olmadığınızı, ancak bunu çok dolaylı ve dilbilgisel olarak zorlayıcı bir şekilde sormaktadır. Genellikle entelektüel bir şaka veya dilinin esnekliğiyle yapılan bir kelime oyunu olarak kullanılır.",
+      "finish_reason": "stop",
+      "latency_ms": 36654,
+      "prompt_tokens": 101,
+      "completion_tokens": 511,
+      "tok_s": 13.94,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Haft, 7 gündür.\n\n1. Pazartesi (var)\n2. Salı (var)\n3. Çarşamba (var)\n4. Perşembe (var)\n5. Cuma (yok)\n6. Cumartesi (var)\n7. Pazar (var)\n\nHaftanın **6** gününde 'a' harfi vardır.",
+      "finish_reason": "stop",
+      "latency_ms": 5619,
+      "prompt_tokens": 87,
+      "completion_tokens": 77,
+      "tok_s": 13.7,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "25 kuruş eder.",
+      "finish_reason": "stop",
+      "latency_ms": 1347,
+      "prompt_tokens": 92,
+      "completion_tokens": 6,
+      "tok_s": 4.45,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Gözlerim doldu,\nSöz bitti,\nSözler gitti,\nÖlüm geldi.",
+      "finish_reason": "stop",
+      "latency_ms": 1522,
+      "prompt_tokens": 96,
+      "completion_tokens": 19,
+      "tok_s": 12.48,
+      "question_id": "Q8"
+    }
+  ]
+}

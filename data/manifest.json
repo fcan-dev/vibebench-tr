@@ -10,16 +10,28 @@
       "file": "data/models/kivilcim-bilge-9b-instruct-tr.json"
     },
     {
-      "id": "kumru-2b",
-      "file": "data/models/kumru-2b.json"
-    },
-    {
       "id": "tigin-9b-instruct",
       "file": "data/models/tigin-9b-instruct.json"
     },
     {
       "id": "ersa-bilge-9b-chat-tr",
       "file": "data/models/ersa-bilge-9b-chat-tr.json"
+    },
+    {
+      "id": "magibu-melez",
+      "file": "data/models/magibu-melez.json"
+    },
+    {
+      "id": "magibu-melez-4bit",
+      "file": "data/models/magibu-melez-4bit.json"
+    },
+    {
+      "id": "cisimcik-4b",
+      "file": "data/models/cisimcik-4b.json"
+    },
+    {
+      "id": "kumru-2b",
+      "file": "data/models/kumru-2b.json"
     }
   ]
 }

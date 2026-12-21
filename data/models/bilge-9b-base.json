@@ -2,6 +2,7 @@
   "schema": 1,
   "id": "bilge-9b-base",
   "name": "Bilge-9B-base",
+  "family": "Bilge-9B",
   "hf_model": "BILGEM-AI/Bilge-9B-base",
   "license": "bilge-community-1.0",
   "release": "2026-12",
@@ -17,7 +18,7 @@
   "serving": {
     "engine": "vLLM 0.35.0",
     "gpu": "NVIDIA RTX 3090 Ti 24 GB",
-    "dtype": "bfloat16",
+    "dtype": "bf16",
     "weights_gib": 16.83,
     "max_model_len": 40960,
     "kv_cache_dtype": "fp8",

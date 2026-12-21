@@ -24,13 +24,17 @@ class TestRepoData(unittest.TestCase):
     def test_manifest_points_to_existing_models(self):
         m = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(m["models"]), 1)
+        answered = 0
         for entry in m["models"]:
             fp = ROOT / entry["file"]
             self.assertTrue(fp.is_file(), entry["file"])
             doc = json.loads(fp.read_text(encoding="utf-8"))
             self.assertEqual(doc["id"], entry["id"])
             self.assertIsInstance(doc["results"], list)
-            self.assertGreater(len(doc["results"]), 0)
+            answered += len(doc["results"])
+        # A model may be listed with no answers yet (CONTRIBUTING: copy a card, clear
+        # results), but the benchmark itself must hold answers.
+        self.assertGreater(answered, 0)
 
     def test_new_questions_allowed_unanswered(self):
         """A PR can add a question without answers — that must still validate."""
@@ -118,6 +122,57 @@ class TestValidateModel(unittest.TestCase):
         m = self.model()
         m["results"][0]["latency_ms"] = -5
         self.assertTrue(validate.validate_model(m, {"Q1"}))
+
+
+class TestPayload(unittest.TestCase):
+    """Sampling parameters are sent exactly as the model file asks: a None value means
+    the key is left out (some model cards forbid a parameter outright)."""
+
+    def setUp(self):
+        import run_endpoint
+        self.re = run_endpoint
+
+    def test_chat_defaults(self):
+        p = self.re.chat_payload("m", [{"role": "user", "content": "x"}], 512, 0.6)
+        self.assertEqual(p["repetition_penalty"], 1.0)
+        self.assertNotIn("top_k", p)
+
+    def test_omitted_repetition_penalty_and_top_k(self):
+        p = self.re.chat_payload("m", [{"role": "user", "content": "x"}], 512, 0.3,
+                                 top_p=0.95, repetition_penalty=None, top_k=64)
+        self.assertNotIn("repetition_penalty", p)
+        self.assertEqual(p["top_k"], 64)
+        self.assertEqual(p["top_p"], 0.95)
+
+    def test_completions_payload(self):
+        p = self.re.completions_payload("m", "prompt", 64, 0.6, top_p=0.9,
+                                        repetition_penalty=1.1, top_k=None)
+        self.assertEqual(p["prompt"], "prompt")
+        self.assertEqual(p["repetition_penalty"], 1.1)
+        self.assertNotIn("top_k", p)
+
+    def test_thinking_kwargs(self):
+        p = self.re.chat_payload("m", [{"role": "user", "content": "x"}], 2048, 0.3,
+                                 thinking=True, thinking_token_budget=1024)
+        self.assertEqual(p["chat_template_kwargs"], {"enable_thinking": True})
+        self.assertEqual(p["thinking_token_budget"], 1024)
+
+    def test_thinking_unset_sends_nothing(self):
+        p = self.re.chat_payload("m", [{"role": "user", "content": "x"}], 512, 0.3)
+        self.assertNotIn("chat_template_kwargs", p)
+        self.assertNotIn("thinking_token_budget", p)
+
+    def test_magibu_model_file_omits_penalty(self):
+        """MagibuMelez runs with its own card settings: no repetition penalty, top_k 64."""
+        doc = json.loads((ROOT / "data/models/magibu-melez.json").read_text(encoding="utf-8"))
+        run = doc["run"]
+        self.assertIsNone(run["repetition_penalty"])
+        self.assertEqual((run["temperature"], run["top_p"], run["top_k"]), (0.3, 0.95, 64))
+        p = self.re.chat_payload("magibu-melez", [{"role": "user", "content": "x"}],
+                                 run["max_tokens"], run["temperature"], run["top_p"],
+                                 run["repetition_penalty"], run["top_k"])
+        self.assertNotIn("repetition_penalty", p)
+        self.assertEqual(p["top_k"], 64)
 
 
 if __name__ == "__main__":

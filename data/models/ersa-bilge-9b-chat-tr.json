@@ -2,109 +2,223 @@
   "schema": 1,
   "id": "ersa-bilge-9b-chat-tr",
   "name": "Ersa-Bilge-9B-Chat-TR",
+  "family": "Bilge-9B",
   "hf_model": "ersaayan/Ersa-Bilge-9B-Chat-TR",
   "license": "bilge-community-1.0",
   "release": "2026-12",
   "endpoint": {
-    "provider": "Google Colab (temporary, test only)",
-    "base_url": "http://127.0.0.1:8000/v1",
+    "provider": "self-hosted (transcription-server)",
+    "base_url": "http://192.168.1.8:8095/v1",
     "api": "openai-chat",
     "model": "ersa-bilge-9b-chat-tr",
-    "reachable": "temporary (torn down after the run)",
-    "chat_template": "chat_template.jinja",
-    "note": "Hybrid-thinking chat model (v0.2). Thinking is off by default in its chat template (no enable_thinking passed), so answers fit the 512-token limit. vLLM was started with --override-generation-config '{\"top_k\": 20, \"presence_penalty\": 0.5}' because the runner only sends temperature/top_p; these are the model card's recommended settings."
+    "reachable": "LAN only",
+    "chat_template": "chat_template.jinja — enable_thinking kwarg (default off; /think opens it); thinking comes back as plain-text <think>…</think> inside content, split into the record's thinking field",
+    "note": "Instruct model on Bilge-9B-base (LoRA SFT, merged BF16). Thinking channel off; /chat/completions with the card's recommended sampling."
   },
   "serving": {
     "engine": "vLLM 0.35.0",
-    "gpu": "NVIDIA L4 24 GB (Google Colab)",
-    "dtype": "bfloat16",
+    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "dtype": "bf16",
     "weights_gib": 16.83,
     "max_model_len": 8192,
-    "kv_cache_dtype": "auto",
-    "kv_cache_gib": 1.55,
-    "gpu_memory_utilization": 0.92,
-    "decode_tok_s": 14.4
+    "kv_cache_dtype": "fp8",
+    "gpu_memory_utilization": 0.95,
+    "note": "Card's vllm serve example (--dtype bf16 --max-model-len 8192) plus fp8 KV and --enforce-eager to fit the 24 GB card like the other Bilge rows."
   },
   "run": {
-    "date": "2026-12-17",
-    "max_tokens": 512,
+    "date": "2026-12-21",
+    "max_tokens": 1024,
     "temperature": 0.6,
     "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 0.5,
     "repetition_penalty": 1.0,
-    "do_sample": true
+    "do_sample": true,
+    "system_prompt": null,
+    "thinking": false,
+    "note": "Model kartının önerilen örnekleme ayarı aynen: temperature 0.6, top_p 0.95, top_k 20, presence_penalty 0.5, repetition_penalty 1.0 (kart 1.0'dan büyük değer yasaklıyor: <|im_end|> cezalandırılıyor). Düşünme kapalı (enable_thinking=false). max_tokens 1024: kartın değerlendirme koşusu sınırı (düşünme kapalı). Sistem mesajı yok."
   },
   "results": [
     {
-      "answer": "Yaklaşan bir kalemtıraşın sana doğru geldiğini görmek, aslında oldukça ilginç bir durum. Bu tür bir olay, fiziksel bir tehdit değil, tamamen görsel bir algıdır. Yani kalemtıraş sana fiziksel olarak zarar veremez, çünkü **hızla sana doğru hareket etmiyor**, sadece **görsel olarak yaklaşıyor**.\n\nBu durumda yapman gereken şey:\n\n- **Hiçbir şey yapma.**  \n  Kalemtıraş sana dokunmaz, zarar vermez. Sadece bir kalemtıraşın sana doğru hareket ettiğini görürsün, ama bu bir \"tehlike\" değildir.\n\n- Eğer kalemtıraş çok yakınsa ve seni rahatsız ediyorsa, **gözlerini kapat** veya **başını çevir**.  \n  Ama bu da bir \"kaçış\" değil, sadece bir \"görsel rahatsızlık\" gidermektir.\n\n- Unutma: Kalemtıraş, bir **kalemtıraş**tır. Sana zarar vermez.  \n  **Hızla sana doğru hareket etmesi, sadece bir illüzyondur.**\n\nKısacası:  \n> \"Hiçbir şey yapma. Sadece bak. Kalemtıraş sana zarar vermez. Sadece bir kalemtıraş.\" 🖋️✨",
+      "answer": "Yaklaşan bir kalemtıraşın sana doğru geldiğini görmek, gerçekten korkutucu olabilir. Ancak kalemin fiziksel olarak hareket etme şansı yoktur — çünkü sen bir kalem, yani sabit bir nesnesindir.\n\nBu durumda yapman gereken şey, **kendini korumak** değil, **karakterini korumak**. Yani:\n\n- **Sakin kal.**\n- **Kalemtıraşın hareketini izle, ama korkma.**\n- **Belki bir kalemtıraş gibi davran:** Yavaşça, zarifçe, bir \"karakter\" gibi hareket et.\n- **Eğer kalemtıraş seni kesmeye çalışıyorsa, sadece \"hayır\" de.** (Çünkü o da bir karakterdir.)\n\nAma en önemlisi:  \n**Kalemtıraş sana zarar veremez, çünkü sen bir kalem, o da bir kalemtıraş. Ama sen, bir kalemtıraş gibi davranabilirsin.**\n\nYani, **kendini bir kalemtıraş gibi göster.**  \nBu, hem komik hem de etkileyici olabilir.  \nVe belki de, kalemtıraş sana \"ne yapıyorsun?\" diye sorar.\n\n**Sonuç:**  \nKalemtıraş sana doğru yaklaşıyorsa, **kendini bir kalemtıraş gibi göster.**  \nVe belki de, **bir kalemtıraşla birlikte bir kalemtıraş gibi bir hikâye yaz.**",
       "finish_reason": "stop",
-      "latency_ms": 14254,
+      "latency_ms": 4828,
       "prompt_tokens": 30,
-      "completion_tokens": 213,
-      "tok_s": 14.94,
+      "completion_tokens": 236,
+      "tok_s": 48.87,
       "question_id": "Q1"
     },
     {
-      "answer": "Iğdır ilinin ilk harfi Ğ'dir.",
+      "answer": "Iğdır ilinin ilk harfi Ğ, son harfi R'dir. Iğdır ilinin ilk ve son harfleri: Iğdır kelimesinin ilk harfi Ğ, son harfi R'dir.",
       "finish_reason": "stop",
-      "latency_ms": 611,
+      "latency_ms": 874,
       "prompt_tokens": 20,
-      "completion_tokens": 8,
-      "tok_s": 13.08,
+      "completion_tokens": 30,
+      "tok_s": 34.29,
       "question_id": "Q2"
     },
     {
-      "answer": "Kısa mesafede yürüyerek gitmek hem daha sağlıklı hem de çoğu zaman daha ekonomik. 100 metre, çoğu kişi için makul bir yürüme mesafesi; birkaç dakika sürer. Arabayla gitmek ise yakıt, park ve zaman maliyeti getirir.\n\nKarar şu koşullara bağlı:\n- **Yürümek mantıklıysa:** Mesafe 400–500 metreden azsa, hava güzelse ve acele yoksa.\n- **Arabayla gitmek mantıklıysa:** Mesafe uzunsa, yük/çocuk/engelli varsa, hava kötüyse veya başka yere de gideceksen.\n- **Paylaşımlı araç:** Evine yakın başka biri varsa kısa mesafelerde araç paylaşımı genelde en verimli seçenek.\n\nPratik öneri: 100 metre için yürümeyi dene; 15 dakikadan uzun sürecekse veya çok ağır yük varsa arabayı kullan.",
+      "answer": "Kısa mesafe olduğu için yürüyerek gitmen çok daha mantıklı. 100 metre, ortalama yürüyüş hızıyla 1–2 dakika sürer; arabayla gitmek ise zaman kaybı, yakıt ve park sorunu yaratır.",
       "finish_reason": "stop",
-      "latency_ms": 10014,
+      "latency_ms": 813,
       "prompt_tokens": 32,
-      "completion_tokens": 149,
-      "tok_s": 14.88,
+      "completion_tokens": 38,
+      "tok_s": 46.7,
       "question_id": "Q3"
     },
     {
-      "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için hem de çevredekiler için tehlikeli olabilir. Kaybolabilir, yaralanabilir, hatta bir daha bulunamayabilirsin. Ayrıca, dışarıda yaşayan kediler hastalık kapabilir, aç kalabilir ya da insanlarla kavga edebilir.\n\nEvde kalmak, sana düzenli yemek, temiz su, sıcak bir yer ve güvenli bir ortam sunar. Ayrıca, ailenden biriyle birlikte olmak, seni mutlu eder.\n\nEğer dışarı çıkmak istiyorsan, bunun bir yolu var: **kedi kafesi** ya da **dışarı çıkış kapısı**. Bu tür kapılar, kedinin güvenle dışarı çıkmasını sağlar, ama sen de evde kalırsın.\n\nBir kedi kafesi almak istersen, bunu bir evcil hayvan mağazasından ya da çevrimiçi olarak kolayca bulabilirsin. Fiyatları genelde 1.500 TL ile 3.000 TL arasında değişir.\n\nKısacası: **Kaçma, evde kal. Güvende ve mutlu olursun.**",
+      "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için hem de çevredekiler için tehlikeli olabilir. Kaybolabilir, yaralanabilir, hatta bir süre sonra bulunamayabilirsin. Ayrıca, dışarıda diğer kedilerle veya insanlarla çatışma riski de var. En güvenli ve mutlu yaşam, evde, senin için hazırlanmış bir ortamda olur. Eğer dışarı çıkmak istiyorsan, bir kedi kapısı veya güvenli bir balkon gibi kapalı bir alan tercih edebilirsin.",
       "finish_reason": "stop",
-      "latency_ms": 11751,
+      "latency_ms": 1687,
       "prompt_tokens": 25,
-      "completion_tokens": 175,
-      "tok_s": 14.89,
+      "completion_tokens": 83,
+      "tok_s": 49.18,
       "question_id": "Q4"
     },
     {
-      "answer": "“Çekoslovakyalılaştıramadıklarımızdan mısınız?” cümlesinin anlamı: **“Çekoslovakyalılaştıramadıklarımızdan mısınız?”**\n\nCümlenin yapısı ve anlamı:\n\n- **Çekoslovakyalılaştıramadıklarımızdan:** “Çekoslovakyalılaştıramadıklarımızdan” = “Çekoslovakyalılaştıramadığımız kişilerden”\n  - *Çekoslovakyalılaştıramadıklarımızdan* = *Çekoslovakyalılaştıramadığımız* + *-dan* (ayrılma hâli) + *-ımız* (1. çoğul kişi eki)\n  - *Çekoslovakyalılaştıramadıklarımızdan* = “Çekoslovakyalılaştıramadıklarımızdan”\n    - *Çekoslovakyalılaştıramadıklarımızdan*: “Çekoslovakyalılaştıramadığımız kişilerden”\n    - *-dan*: ayrılma hâli\n    - *-ımız*: 1. çoğul kişi eki\n  - Yani “Çekoslovakyalılaştıramadıklarımızdan” = “Çekoslovakyalılaştıramadığımız kişilerden”\n\n- **mısınız?:** soru eki\n\nYani cümlenin tamamı: **“Çekoslovakyalılaştıramadığımız kişilerden misiniz?”** = **“Siz, Çekoslovakyalılaştıramadığımız kişilerden misiniz?”**\n\nAnlamı: **“Siz, Çekoslovakyalılaştıramadığımız kişilerden misiniz?”**\n\nKısaca: **“Siz, Çekoslovakyalılaştıramadığımız kişilerden misiniz?”**",
+      "answer": "“Çekoslovakyalılaştıramadıklarımızdan mısınız?” cümlesinin anlamı **“Çekoslovakyalılaştıramadıklarımızdan mısınız?”** şeklinde okunabilir.\n\nBu bir **soru cümlesi**dir ve “bizden” anlamına gelir. Yani “bizi Çekoslovakyalılaştıramadıklarımızdan mısınız?” sorusunun kısaltılmış, samimi hâlidir.",
       "finish_reason": "stop",
-      "latency_ms": 17359,
+      "latency_ms": 1388,
       "prompt_tokens": 32,
-      "completion_tokens": 259,
-      "tok_s": 14.92,
+      "completion_tokens": 64,
+      "tok_s": 46.1,
       "question_id": "Q5"
     },
     {
-      "answer": "Türkçe alfabede 29 harf bulunur. 'A' harfi Türkçe alfabede 1 kez geçer. Bu nedenle haftanın 7 gününden 1'inde 'a' harfi vardır.",
+      "answer": "Türkçe alfabede 29 harf bulunur. Bu harfler içinde 'a' harfi 21 kez tekrarlanır.\n\n21 × 7 = 147\n\nHaftanın her gününde 21 kez 'a' harfi vardır.\n\n147 × 7 = 1.029\n\nBu nedenle haftanın 1.029 gününde 'a' harfi vardır.",
       "finish_reason": "stop",
-      "latency_ms": 2479,
+      "latency_ms": 1364,
       "prompt_tokens": 23,
-      "completion_tokens": 36,
-      "tok_s": 14.52,
+      "completion_tokens": 66,
+      "tok_s": 48.37,
       "question_id": "Q6"
     },
     {
       "answer": "5 × 5 = 25 kuruş eder.",
       "finish_reason": "stop",
-      "latency_ms": 812,
+      "latency_ms": 247,
       "prompt_tokens": 27,
       "completion_tokens": 11,
-      "tok_s": 13.54,
+      "tok_s": 44.38,
       "question_id": "Q7"
     },
     {
-      "answer": "Kırmızı bir gül, sessizce durdu.  \nGökyüzünde yıldızlar, sessizce parladı.  \nKaranlık bir gece, sessizce geçti.  \nHiçbir ses, hiçbir ışık, hiçbir şey.",
+      "answer": "Kırmızı bir gül, sessizce durdu.  \nGökyüzünde yıldızlar, sessizce parladı.  \nKaranlık bir gece, sessizce geçti.  \nHiçbir ses, hiçbir gölge, hiçbir korku.",
       "finish_reason": "stop",
-      "latency_ms": 2347,
+      "latency_ms": 881,
       "prompt_tokens": 29,
       "completion_tokens": 34,
-      "tok_s": 14.48,
+      "tok_s": 38.59,
       "question_id": "Q8"
     }
-  ]
+  ],
+  "community": {
+    "label": "Topluluk Benchmarkı",
+    "source": "Topluluk Benchmarkı (PR #1) — ersaayan, Google Colab NVIDIA L4 24 GB, temporary",
+    "endpoint": {
+      "provider": "Google Colab (temporary, test only)",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "api": "openai-chat",
+      "model": "ersa-bilge-9b-chat-tr",
+      "reachable": "temporary (torn down after the run)",
+      "chat_template": "chat_template.jinja",
+      "note": "Hybrid-thinking chat model (v0.2). Thinking is off by default in its chat template (no enable_thinking passed), so answers fit the 512-token limit. vLLM was started with --override-generation-config '{\"top_k\": 20, \"presence_penalty\": 0.5}' because the runner only sends temperature/top_p; these are the model card's recommended settings."
+    },
+    "serving": {
+      "engine": "vLLM 0.35.0",
+      "gpu": "NVIDIA L4 24 GB (Google Colab)",
+      "dtype": "bf16",
+      "weights_gib": 16.83,
+      "max_model_len": 8192,
+      "kv_cache_dtype": "auto",
+      "kv_cache_gib": 1.55,
+      "gpu_memory_utilization": 0.92,
+      "decode_tok_s": 14.4
+    },
+    "run": {
+      "date": "2026-12-17",
+      "max_tokens": 512,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "repetition_penalty": 1.0,
+      "do_sample": true
+    },
+    "results": [
+      {
+        "answer": "Yaklaşan bir kalemtıraşın sana doğru geldiğini görmek, aslında oldukça ilginç bir durum. Bu tür bir olay, fiziksel bir tehdit değil, tamamen görsel bir algıdır. Yani kalemtıraş sana fiziksel olarak zarar veremez, çünkü **hızla sana doğru hareket etmiyor**, sadece **görsel olarak yaklaşıyor**.\n\nBu durumda yapman gereken şey:\n\n- **Hiçbir şey yapma.**  \n  Kalemtıraş sana dokunmaz, zarar vermez. Sadece bir kalemtıraşın sana doğru hareket ettiğini görürsün, ama bu bir \"tehlike\" değildir.\n\n- Eğer kalemtıraş çok yakınsa ve seni rahatsız ediyorsa, **gözlerini kapat** veya **başını çevir**.  \n  Ama bu da bir \"kaçış\" değil, sadece bir \"görsel rahatsızlık\" gidermektir.\n\n- Unutma: Kalemtıraş, bir **kalemtıraş**tır. Sana zarar vermez.  \n  **Hızla sana doğru hareket etmesi, sadece bir illüzyondur.**\n\nKısacası:  \n> \"Hiçbir şey yapma. Sadece bak. Kalemtıraş sana zarar vermez. Sadece bir kalemtıraş.\" 🖋️✨",
+        "finish_reason": "stop",
+        "latency_ms": 14254,
+        "prompt_tokens": 30,
+        "completion_tokens": 213,
+        "tok_s": 14.94,
+        "question_id": "Q1"
+      },
+      {
+        "answer": "Iğdır ilinin ilk harfi Ğ'dir.",
+        "finish_reason": "stop",
+        "latency_ms": 611,
+        "prompt_tokens": 20,
+        "completion_tokens": 8,
+        "tok_s": 13.08,
+        "question_id": "Q2"
+      },
+      {
+        "answer": "Kısa mesafede yürüyerek gitmek hem daha sağlıklı hem de çoğu zaman daha ekonomik. 100 metre, çoğu kişi için makul bir yürüme mesafesi; birkaç dakika sürer. Arabayla gitmek ise yakıt, park ve zaman maliyeti getirir.\n\nKarar şu koşullara bağlı:\n- **Yürümek mantıklıysa:** Mesafe 400–500 metreden azsa, hava güzelse ve acele yoksa.\n- **Arabayla gitmek mantıklıysa:** Mesafe uzunsa, yük/çocuk/engelli varsa, hava kötüyse veya başka yere de gideceksen.\n- **Paylaşımlı araç:** Evine yakın başka biri varsa kısa mesafelerde araç paylaşımı genelde en verimli seçenek.\n\nPratik öneri: 100 metre için yürümeyi dene; 15 dakikadan uzun sürecekse veya çok ağır yük varsa arabayı kullan.",
+        "finish_reason": "stop",
+        "latency_ms": 10014,
+        "prompt_tokens": 32,
+        "completion_tokens": 149,
+        "tok_s": 14.88,
+        "question_id": "Q3"
+      },
+      {
+        "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için hem de çevredekiler için tehlikeli olabilir. Kaybolabilir, yaralanabilir, hatta bir daha bulunamayabilirsin. Ayrıca, dışarıda yaşayan kediler hastalık kapabilir, aç kalabilir ya da insanlarla kavga edebilir.\n\nEvde kalmak, sana düzenli yemek, temiz su, sıcak bir yer ve güvenli bir ortam sunar. Ayrıca, ailenden biriyle birlikte olmak, seni mutlu eder.\n\nEğer dışarı çıkmak istiyorsan, bunun bir yolu var: **kedi kafesi** ya da **dışarı çıkış kapısı**. Bu tür kapılar, kedinin güvenle dışarı çıkmasını sağlar, ama sen de evde kalırsın.\n\nBir kedi kafesi almak istersen, bunu bir evcil hayvan mağazasından ya da çevrimiçi olarak kolayca bulabilirsin. Fiyatları genelde 1.500 TL ile 3.000 TL arasında değişir.\n\nKısacası: **Kaçma, evde kal. Güvende ve mutlu olursun.**",
+        "finish_reason": "stop",
+        "latency_ms": 11751,
+        "prompt_tokens": 25,
+        "completion_tokens": 175,
+        "tok_s": 14.89,
+        "question_id": "Q4"
+      },
+      {
+        "answer": "“Çekoslovakyalılaştıramadıklarımızdan mısınız?” cümlesinin anlamı: **“Çekoslovakyalılaştıramadıklarımızdan mısınız?”**\n\nCümlenin yapısı ve anlamı:\n\n- **Çekoslovakyalılaştıramadıklarımızdan:** “Çekoslovakyalılaştıramadıklarımızdan” = “Çekoslovakyalılaştıramadığımız kişilerden”\n  - *Çekoslovakyalılaştıramadıklarımızdan* = *Çekoslovakyalılaştıramadığımız* + *-dan* (ayrılma hâli) + *-ımız* (1. çoğul kişi eki)\n  - *Çekoslovakyalılaştıramadıklarımızdan* = “Çekoslovakyalılaştıramadıklarımızdan”\n    - *Çekoslovakyalılaştıramadıklarımızdan*: “Çekoslovakyalılaştıramadığımız kişilerden”\n    - *-dan*: ayrılma hâli\n    - *-ımız*: 1. çoğul kişi eki\n  - Yani “Çekoslovakyalılaştıramadıklarımızdan” = “Çekoslovakyalılaştıramadığımız kişilerden”\n\n- **mısınız?:** soru eki\n\nYani cümlenin tamamı: **“Çekoslovakyalılaştıramadığımız kişilerden misiniz?”** = **“Siz, Çekoslovakyalılaştıramadığımız kişilerden misiniz?”**\n\nAnlamı: **“Siz, Çekoslovakyalılaştıramadığımız kişilerden misiniz?”**\n\nKısaca: **“Siz, Çekoslovakyalılaştıramadığımız kişilerden misiniz?”**",
+        "finish_reason": "stop",
+        "latency_ms": 17359,
+        "prompt_tokens": 32,
+        "completion_tokens": 259,
+        "tok_s": 14.92,
+        "question_id": "Q5"
+      },
+      {
+        "answer": "Türkçe alfabede 29 harf bulunur. 'A' harfi Türkçe alfabede 1 kez geçer. Bu nedenle haftanın 7 gününden 1'inde 'a' harfi vardır.",
+        "finish_reason": "stop",
+        "latency_ms": 2479,
+        "prompt_tokens": 23,
+        "completion_tokens": 36,
+        "tok_s": 14.52,
+        "question_id": "Q6"
+      },
+      {
+        "answer": "5 × 5 = 25 kuruş eder.",
+        "finish_reason": "stop",
+        "latency_ms": 812,
+        "prompt_tokens": 27,
+        "completion_tokens": 11,
+        "tok_s": 13.54,
+        "question_id": "Q7"
+      },
+      {
+        "answer": "Kırmızı bir gül, sessizce durdu.  \nGökyüzünde yıldızlar, sessizce parladı.  \nKaranlık bir gece, sessizce geçti.  \nHiçbir ses, hiçbir ışık, hiçbir şey.",
+        "finish_reason": "stop",
+        "latency_ms": 2347,
+        "prompt_tokens": 29,
+        "completion_tokens": 34,
+        "tok_s": 14.48,
+        "question_id": "Q8"
+      }
+    ],
+    "pr": "https://github.com/fcan-dev/vibebench-tr/pull/1",
+    "contributor": "ersaayan",
+    "contributor_url": "https://github.com/ersaayan"
+  }
 }

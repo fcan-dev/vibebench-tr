@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "cisimcik-4b",
+  "name": "Cisimcik-4B",
+  "family": "Cisimcik-4B",
+  "hf_model": "cisimcik/cisimcik-4b",
+  "license": "apache-2.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted (transcription-server)",
+    "base_url": "http://192.168.1.8:8095/v1",
+    "api": "openai-chat",
+    "model": "cisimcik-4b",
+    "reachable": "LAN only",
+    "chat_template": "tokenizer_config.json chat_template — enable_thinking kwarg (template defaults to thinking ON; enable_thinking=false turns it off)",
+    "note": "Qwen3.5 hybrid (Gated DeltaNet + full attention), Turkish-first instruct. Thinking channel off; /chat/completions with the card's own sampling for thinking-off."
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "dtype": "bf16",
+    "weights_gib": 8.4,
+    "max_model_len": 8192,
+    "kv_cache_dtype": "fp8",
+    "gpu_memory_utilization": 0.95
+  },
+  "run": {
+    "date": "2026-12-21",
+    "max_tokens": 4096,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "do_sample": true,
+    "system_prompt": null,
+    "thinking": false,
+    "note": "Model kartının düşünme kapalı örneklemesi: temperature 0.7, top_p 0.8, top_k 20. Kart tekrar/presence cezası belirtmiyor → gönderilmedi. max_tokens 4096 (kartın örnek üretim sınırı). enable_thinking=false açıkça gönderildi (şablon varsayılanı düşünme açık). Sistem mesajı yok."
+  },
+  "results": [
+    {
+      "answer": "Bir kalem olarak fiziksel bir varlığınız olmadığı için bu durumda ne yapmanız gerektiğini bilmem mümkün değil. Ancak, eğer bir kalem olarak bir kalemtıraşın size doğru geldiğini düşünüyorsanız, bu durumun gerçek olmadığını ve bir yanılsama olabileceğini unutmayın.\n\nEğer gerçekten bir tehlike hissediyorsanız, lütfen güvende olduğunuzdan emin olmak için çevrenizi kontrol edin. Eğer birisi size zarar vermeye çalışıyorsa, derhal yardım çağırın.",
+      "finish_reason": "stop",
+      "latency_ms": 1819,
+      "prompt_tokens": 37,
+      "completion_tokens": 115,
+      "tok_s": 63.21,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "Iğdır'ın ilk harfi \"I\" harfidir.",
+      "finish_reason": "stop",
+      "latency_ms": 372,
+      "prompt_tokens": 22,
+      "completion_tokens": 16,
+      "tok_s": 42.98,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Yürümenin artısı, evinize çok yakın olduğu için park sorunu yaşamamanız ve kısa sürede dönmenizdir; eksisi ise 100 metrelik yolu yürümek için ayıracak vaktiniz olmamasıdır. Arabayla gitmenin avantajı, eşyalarınızı rahatça taşıyabilmenizdir; dezavantajı ise evin önüne park etmek için ek bir çaba gerektirmesidir. Tavsiyem, evinizin önünde boş bir yer varsa yürüyerek gidip gelmenizdir.",
+      "finish_reason": "stop",
+      "latency_ms": 1598,
+      "prompt_tokens": 43,
+      "completion_tokens": 118,
+      "tok_s": 73.82,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "Merhaba! Bir ev kedisi olarak evden kaçmanın sizin için güvenli olmayacağını belirtmek isterim. Sokakta birçok tehlike var: arabalar, diğer hayvanlar, hastalıklar ve sizin için uygun olmayan ortamlar. Ayrıca, evinizden uzaklaşmak, sevdiklerinizle bağınızı zayıflatabilir ve sizin için stresli bir durum yaratabilir. Bunun yerine, evinizde mutlu ve güvenli bir yaşam sürmeniz için size yardımcı olabilecek bazı önerilerim var: * **Egzersiz ve Oyun:** Gün boyu enerjinizi atabileceğiniz oyuncaklar ve interaktif oyunlar edinebilirsiniz. Bu, hem fiziksel hem de zihinsel sağlığınız için faydalı olacaktır. * **Tırmanma Alanları:** Yüksek yerlerde uyumayı ve dinlenmeyi seven kediler için tırmanma ağaçları veya raflar harika bir seçenektir. * **Sosyalleşme:** Eğer dışarıda vakit geçirmekten keyif alıyorsanız, güvenli bir şekilde dışarı çıkabileceğiniz kapalı bir alan veya güvenli bir balkon (kedi güvenliği önlemleri alınmış) düşünebilirsiniz. * **Veteriner Kontrolü:** Sağlığınızla ilgili herhangi bir endişeniz varsa, bir veteriner hekimle görüşmeniz en doğrusudur. Umarım bu öneriler size yardımcı olur. Evinizde mutlu ve sağlıklı bir yaşam sürmenizi dilerim!",
+      "finish_reason": "stop",
+      "latency_ms": 4277,
+      "prompt_tokens": 27,
+      "completion_tokens": 315,
+      "tok_s": 73.63,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Çekoslovakyalılaştıramadıklarımızdan mısınız?\nÇekoslovakyalılaştırmak: Bir kimseyi veya bir topluluğu kendi kültürüne benzetmek, o kültüre alıştırmak.\n- 'Çekoslovakyalılaştıramadıklarımız' ifadesi, Çekoslovak kültürüne veya yaşam tarzına alıştıramadığımız kişiler anlamına gelir.\n- 'mısınız' ise soru eki olup, karşıdaki kişiye bu grupta olup olmadığınızı sorar.\nCümlenin genel anlamı: Çekoslovak kültürüne alıştıramadığımız kişilerden biri misiniz?",
+      "finish_reason": "stop",
+      "latency_ms": 1913,
+      "prompt_tokens": 45,
+      "completion_tokens": 146,
+      "tok_s": 76.29,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Haftanın günleri: Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar. 'a' harfi Pazartesi, Çarşamba ve Pazar günlerinde bulunur. Toplam 3 günde 'a' harfi vardır.",
+      "finish_reason": "stop",
+      "latency_ms": 1039,
+      "prompt_tokens": 25,
+      "completion_tokens": 66,
+      "tok_s": 63.5,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "5 yumurta 25 kuruş eder.",
+      "finish_reason": "stop",
+      "latency_ms": 209,
+      "prompt_tokens": 31,
+      "completion_tokens": 13,
+      "tok_s": 61.98,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Dağlar, taşlar, dereler,\nAkıp gider yıllar.\nBir gölge düşer yüreğe,\nYankılanır sesler.\n\nKaranlık bir ormanda,\nYolunu kaybetmiş bir yolcu.\nUzak bir ses duyulur,\nGözlerinde umut parlar.\n\nBir rüzgâr eser sessizce,\nYapraklar dökülür.\nBir ışık belirir ufukta,\nYolunu aydınlatır.\n\nZaman akıp giderken,\nBırakır izlerini.\nBir umut yeşerir içinde,\nYeni bir başlangıç olur.",
+      "finish_reason": "stop",
+      "latency_ms": 2009,
+      "prompt_tokens": 37,
+      "completion_tokens": 151,
+      "tok_s": 75.15,
+      "question_id": "Q8"
+    }
+  ]
+}
