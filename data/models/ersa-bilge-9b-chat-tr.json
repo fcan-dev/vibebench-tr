@@ -3,6 +3,7 @@
   "id": "ersa-bilge-9b-chat-tr",
   "name": "Ersa-Bilge-9B-Chat-TR",
   "family": "Bilge-9B",
+  "parameters": "9B",
   "hf_model": "ersaayan/Ersa-Bilge-9B-Chat-TR",
   "license": "bilge-community-1.0",
   "release": "2026-12",

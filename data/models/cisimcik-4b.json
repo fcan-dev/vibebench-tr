@@ -3,6 +3,7 @@
   "id": "cisimcik-4b",
   "name": "Cisimcik-4B",
   "family": "Cisimcik-4B",
+  "parameters": "4.2B",
   "hf_model": "cisimcik/cisimcik-4b",
   "license": "apache-2.0",
   "release": "2026-12",

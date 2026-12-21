@@ -336,9 +336,10 @@ function renderModelCards() {
     const m = viewOf(raw);
     const s = m.serving || {};
     const stats = [
+      ["Parametre", m.parameters ? `<strong>${esc(m.parameters)}</strong>` : "–"],
+      ["Precision", esc(s.dtype || "–")],
       ["GPU", esc(s.gpu || "–")],
       ["LLM Engine", esc(s.engine || "–")],
-      ["Weight", esc(s.dtype || "–")],
     ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
     const hfUrl = m.hf_model ? `https://huggingface.co/${esc(m.hf_model)}` : "#";
     return `<div class="model-card">

@@ -3,6 +3,7 @@
   "id": "kumru-2b",
   "name": "Kumru-2B",
   "family": "Kumru-2B",
+  "parameters": "2B",
   "hf_model": "vngrs/Kumru-2B",
   "license": "apache-2.0",
   "release": "2025-09",

@@ -9,7 +9,7 @@
     "dtype": "4-bit (W4A16)",
     "weights_gib": 20.21,
     "max_model_len": 4096,
-    "kv_cache_dtype": "bf16 attention KV + int8 Mamba-3 durumu",
+    "kv_cache_dtype": "bf16 attention KV cache + int8 Mamba-3 state",
     "gpu_memory_utilization": 0.97,
     "attention_backend": "TRITON_ATTN",
     "max_num_seqs": 1,
@@ -21,6 +21,7 @@
   "id": "magibu-melez-4bit",
   "name": "MagibuMelez (4-bit)",
   "family": "MagibuMelez",
+  "parameters": "34.3B",
   "endpoint": {
     "provider": "self-hosted (transcription-server)",
     "base_url": "http://192.168.1.8:8095/v1",

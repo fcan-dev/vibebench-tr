@@ -3,6 +3,7 @@
   "id": "kivilcim-bilge-9b-instruct-tr",
   "name": "Kıvılcım-Bilge-9B-Instruct-TR",
   "family": "Bilge-9B",
+  "parameters": "9B",
   "hf_model": "merterbak/Kivilcim-Bilge-9B-Instruct-TR",
   "license": "bilge-community-1.0",
   "release": "2026-12",
