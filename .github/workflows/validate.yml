@@ -15,5 +15,7 @@ jobs:
           python-version: "3.12"
       - name: Validate data
         run: python3 scripts/validate.py
+      - name: Check bundled viewer data
+        run: python3 scripts/bundle_data.py --check
       - name: Unit tests
         run: python3 -m unittest discover -s tests -t . -v

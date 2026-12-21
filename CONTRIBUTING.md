@@ -69,7 +69,8 @@ importable from `scripts/validate.py` (e.g. `validate_questions(obj)`). Add case
 ## Local preview
 
 ```sh
+python3 scripts/bundle_data.py  # regenerate the viewer after changing data/*.json or data/models/*.json
 python3 -m http.server 8000     # then open http://localhost:8000
 ```
 
-(The page fetches `data/*.json`, so it must be served over HTTP — not opened via `file://`.)
+The JSON files are the source of truth. Commit the regenerated `index.html` with any data changes; CI checks that the embedded data is current.
