@@ -598,7 +598,7 @@ function renderQuestions() {
   const slots = models.length + (needSkel ? 1 : 0);
   // columns actually fit: measure the container, never guess from the viewport
   const cols = cmp ? Math.max(1, Math.min(slots, state.MAX, Math.floor((el.clientWidth + 18) / (MIN_COL_PX + 18)))) : 1;
-  const out = models.length ? [] : [`<div class="pick-hint" role="status">Lütfen bir model varyantı seçiniz.</div>`];
+  const out = models.length ? [] : [`<div class="pick-hint" role="status">İncelemeye devam etmek için bir model seçiniz.</div>`];
   for (const q of state.data.questions) {
     const blocks = models.map(m => {
       const a = answerFor(m, q.id);

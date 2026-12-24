@@ -21,7 +21,7 @@ pinned: false
 Bu çalışma, sosyal medyada viral olan sorular kullanılarak Türkçe Dil Modelleri için açık
 kaynaklı kalite karşılaştırması amacıyla yapılmıştır.
 
-Her soru, modele ayrı bir session'da sorulmaktadır.
+Her soru modele ayrı bir session'da sorulmaktadır.
 
 Cevaplar puanlanmadan değerlendirmenize sunulmaktadır.
 
