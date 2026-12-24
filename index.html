@@ -74,6 +74,7 @@
   .warn { color: var(--accent); }
   .sysprompt { margin: -2px 0 8px; padding: 10px 16px; border: 1px dashed var(--line); border-top: none; border-radius: 0 0 12px 12px; color: var(--muted); font-size: 12.5px; }
   .disclaimer { margin: 18px 0 0; padding: 12px 16px; border: 1px solid #000; border-radius: 10px; background: #fff; color: var(--ink); font-size: 13px; line-height: 1.55; }
+  .pick-hint { margin: 2px 0 16px; padding: 12px 16px; border: 1px dashed var(--accent); border-radius: 10px; background: var(--paper); color: var(--accent); font-size: 13.5px; text-align: center; }
   .disclaimer .k { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; color: var(--accent); display: block; margin-bottom: 5px; }
   .sysprompt .k { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; color: var(--muted); margin-right: 8px; }
   .sysprompt .v { color: var(--ink); }
@@ -597,7 +598,7 @@ function renderQuestions() {
   const slots = models.length + (needSkel ? 1 : 0);
   // columns actually fit: measure the container, never guess from the viewport
   const cols = cmp ? Math.max(1, Math.min(slots, state.MAX, Math.floor((el.clientWidth + 18) / (MIN_COL_PX + 18)))) : 1;
-  const out = [];
+  const out = models.length ? [] : [`<div class="pick-hint" role="status">Lütfen bir model varyantı seçiniz.</div>`];
   for (const q of state.data.questions) {
     const blocks = models.map(m => {
       const a = answerFor(m, q.id);
