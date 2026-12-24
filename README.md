@@ -10,14 +10,13 @@ pinned: false
 
 <p align="center">
   <a href="https://huggingface.co/spaces/fatih-can/vibebench-tr">
-    <img src="https://img.shields.io/badge/Canl%C4%B1%20Demo-FCC145?style=for-the-badge&logo=huggingface&logoColor=black" alt="Canlı demo — Hugging Face Space">
-  </a>
-  <a href="https://github.com/fcan-dev/vibebench-tr">
-    <img src="https://img.shields.io/badge/GitHub%20Deposu-181712?style=for-the-badge&logo=github&logoColor=white" alt="GitHub deposu">
+    <img src="https://huggingface.co/datasets/huggingface/badges/raw/main/open-in-hf-spaces-md.svg" alt="VibeBench TR — Hugging Face Space">
   </a>
 </p>
 
-# VibeBench TR — Türkçe Dil Modelleri Kalite Karşılaştırması
+# VibeBench TR
+
+**Türkçe Dil Modelleri Kalite Karşılaştırması**
 
 Bu çalışma, sosyal medyada viral olan sorular kullanılarak Türkçe Dil Modelleri için açık
 kaynaklı kalite karşılaştırması amacıyla yapılmıştır.
@@ -76,9 +75,4 @@ bir inceleme** yapmanın değerli olduğunu düşünüyoruz. VibeBench bu fikird
 
 ## Lisans
 
-Kod ve soru seti (derleme/kurgu) [MIT](LICENSE) lisansı altındadır: serbestçe kullanılır,
-dağıtılır, değiştirilir. Model çıktıları ve model adları kendi model lisanslarına
-tabidir (ör. Bilge-9B türevleri: `bilge-community-1.0`; Kumru-2B, Cisimcik-4B ve
-MagibuMelez: `apache-2.0`) — her modelin lisans bilgisi kendi model dosyasındadır.
-Sorular viral sosyal medya paylaşımlarından derlenmiştir; kendi çalışmanızda
-kullanmanız serbesttir.
+[MIT](LICENSE).
