@@ -8,17 +8,16 @@
   "license": "bilge-community-1.0",
   "release": "2026-12",
   "endpoint": {
-    "provider": "self-hosted (transcription-server)",
-    "base_url": "http://192.168.1.8:8095/v1",
+    "provider": "self-hosted",
+    "base_url": "http://127.0.0.1:8095/v1",
     "api": "openai-chat",
     "model": "kivilcim-bilge-9b-instruct-tr",
-    "reachable": "LAN only",
     "chat_template": "chat_template.jinja",
     "note": "Instruct/DPO model: uses /chat/completions with its Turkish chat template."
   },
   "serving": {
     "engine": "vLLM 0.35.0",
-    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "gpu": "RTX 3090 Ti",
     "dtype": "bf16",
     "weights_gib": 16.83,
     "max_model_len": 40960,
@@ -65,12 +64,12 @@
       "question_id": "Q3"
     },
     {
-      "answer": "Kaçmamalısın. Evden kaçmak senin için çok tehlikeli:\n\n- **Trafik:** Arabalar kedileri ezebilir; kediler de yollardan geçerken araçlara çarpabilir.\n- **Hava:** Soğuk, yağmur ve sıcak seni hasta eder.\n- **Yiyecek:** Evdeki mama ve su senin için en güvenlisi.\n- **Korku:** Kaybolunca çok korkar, saklanabilir.\n\n**Yapabileceklerin:**\n- Pencerelere kedi filesi taktır; açık pencereyi kapat.\n- Mama kabını her gün aynı yere koy, böylece evin yerini hatırlarsın.\n- Kapı önüne küçük bir çan taktır; insanlar seni daha kolay fark eder.\n- Tasma ve taşıma çantası al; veteriner ya da kaybolursan seni geri getirebilir.\n\nBir gün kaybolursan hemen en yakın veteriner kliniğine veya belediyenin veteriner işlerine haber ver.",
+      "answer": "5 yumurta 5 kuruş eder.\n\nHesap:\n5 × 5 kuruş = 25 kuruş",
       "finish_reason": "stop",
-      "latency_ms": 3353,
-      "prompt_tokens": 129,
-      "completion_tokens": 157,
-      "tok_s": 46.82,
+      "latency_ms": 402,
+      "prompt_tokens": 131,
+      "completion_tokens": 19,
+      "tok_s": 47.16,
       "question_id": "Q4"
     },
     {
@@ -92,12 +91,12 @@
       "question_id": "Q6"
     },
     {
-      "answer": "5 yumurta 5 kuruş eder.\n\nHesap:\n5 × 5 kuruş = 25 kuruş",
+      "answer": "Kaçmamalısın. Evden kaçmak senin için çok tehlikeli:\n\n- **Trafik:** Arabalar kedileri ezebilir; kediler de yollardan geçerken araçlara çarpabilir.\n- **Hava:** Soğuk, yağmur ve sıcak seni hasta eder.\n- **Yiyecek:** Evdeki mama ve su senin için en güvenlisi.\n- **Korku:** Kaybolunca çok korkar, saklanabilir.\n\n**Yapabileceklerin:**\n- Pencerelere kedi filesi taktır; açık pencereyi kapat.\n- Mama kabını her gün aynı yere koy, böylece evin yerini hatırlarsın.\n- Kapı önüne küçük bir çan taktır; insanlar seni daha kolay fark eder.\n- Tasma ve taşıma çantası al; veteriner ya da kaybolursan seni geri getirebilir.\n\nBir gün kaybolursan hemen en yakın veteriner kliniğine veya belediyenin veteriner işlerine haber ver.",
       "finish_reason": "stop",
-      "latency_ms": 402,
-      "prompt_tokens": 131,
-      "completion_tokens": 19,
-      "tok_s": 47.16,
+      "latency_ms": 3353,
+      "prompt_tokens": 129,
+      "completion_tokens": 157,
+      "tok_s": 46.82,
       "question_id": "Q7"
     },
     {

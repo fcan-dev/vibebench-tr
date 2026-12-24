@@ -2,10 +2,6 @@
   "schema": 1,
   "models": [
     {
-      "id": "bilge-9b-base",
-      "file": "data/models/bilge-9b-base.json"
-    },
-    {
       "id": "kivilcim-bilge-9b-instruct-tr",
       "file": "data/models/kivilcim-bilge-9b-instruct-tr.json"
     },
@@ -32,6 +28,30 @@
     {
       "id": "kumru-2b",
       "file": "data/models/kumru-2b.json"
+    },
+    {
+      "id": "alicankiraz0-bilge-9b-instruct-bf16",
+      "file": "data/models/alicankiraz0-bilge-9b-instruct-bf16.json"
+    },
+    {
+      "id": "kervan-bilge-9b-instruct",
+      "file": "data/models/kervan-bilge-9b-instruct.json"
+    },
+    {
+      "id": "sbc-bilge-9b-instruct",
+      "file": "data/models/sbc-bilge-9b-instruct.json"
+    },
+    {
+      "id": "openzeka-bilge-9b-v1.0",
+      "file": "data/models/openzeka-bilge-9b-v1.0.json"
+    },
+    {
+      "id": "kts-bilge-9b-sohbet",
+      "file": "data/models/kts-bilge-9b-sohbet.json"
+    },
+    {
+      "id": "bilge-9b-base",
+      "file": "data/models/bilge-9b-base.json"
     }
   ]
 }

@@ -8,17 +8,16 @@
   "license": "apache-2.0",
   "release": "2026-12",
   "endpoint": {
-    "provider": "self-hosted (transcription-server)",
-    "base_url": "http://192.168.1.8:8095/v1",
+    "provider": "self-hosted",
+    "base_url": "http://127.0.0.1:8095/v1",
     "api": "openai-chat",
     "model": "cisimcik-4b",
-    "reachable": "LAN only",
     "chat_template": "tokenizer_config.json chat_template — enable_thinking kwarg (template defaults to thinking ON; enable_thinking=false turns it off)",
     "note": "Qwen3.5 hybrid (Gated DeltaNet + full attention), Turkish-first instruct. Thinking channel off; /chat/completions with the card's own sampling for thinking-off."
   },
   "serving": {
     "engine": "vLLM 0.35.0",
-    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "gpu": "RTX 3090 Ti",
     "dtype": "bf16",
     "weights_gib": 8.4,
     "max_model_len": 8192,
@@ -67,12 +66,12 @@
       "question_id": "Q3"
     },
     {
-      "answer": "Merhaba! Bir ev kedisi olarak evden kaçmanın sizin için güvenli olmayacağını belirtmek isterim. Sokakta birçok tehlike var: arabalar, diğer hayvanlar, hastalıklar ve sizin için uygun olmayan ortamlar. Ayrıca, evinizden uzaklaşmak, sevdiklerinizle bağınızı zayıflatabilir ve sizin için stresli bir durum yaratabilir. Bunun yerine, evinizde mutlu ve güvenli bir yaşam sürmeniz için size yardımcı olabilecek bazı önerilerim var: * **Egzersiz ve Oyun:** Gün boyu enerjinizi atabileceğiniz oyuncaklar ve interaktif oyunlar edinebilirsiniz. Bu, hem fiziksel hem de zihinsel sağlığınız için faydalı olacaktır. * **Tırmanma Alanları:** Yüksek yerlerde uyumayı ve dinlenmeyi seven kediler için tırmanma ağaçları veya raflar harika bir seçenektir. * **Sosyalleşme:** Eğer dışarıda vakit geçirmekten keyif alıyorsanız, güvenli bir şekilde dışarı çıkabileceğiniz kapalı bir alan veya güvenli bir balkon (kedi güvenliği önlemleri alınmış) düşünebilirsiniz. * **Veteriner Kontrolü:** Sağlığınızla ilgili herhangi bir endişeniz varsa, bir veteriner hekimle görüşmeniz en doğrusudur. Umarım bu öneriler size yardımcı olur. Evinizde mutlu ve sağlıklı bir yaşam sürmenizi dilerim!",
+      "answer": "5 yumurta 25 kuruş eder.",
       "finish_reason": "stop",
-      "latency_ms": 4277,
-      "prompt_tokens": 27,
-      "completion_tokens": 315,
-      "tok_s": 73.63,
+      "latency_ms": 209,
+      "prompt_tokens": 31,
+      "completion_tokens": 13,
+      "tok_s": 61.98,
       "question_id": "Q4"
     },
     {
@@ -94,12 +93,12 @@
       "question_id": "Q6"
     },
     {
-      "answer": "5 yumurta 25 kuruş eder.",
+      "answer": "Merhaba! Bir ev kedisi olarak evden kaçmanın sizin için güvenli olmayacağını belirtmek isterim. Sokakta birçok tehlike var: arabalar, diğer hayvanlar, hastalıklar ve sizin için uygun olmayan ortamlar. Ayrıca, evinizden uzaklaşmak, sevdiklerinizle bağınızı zayıflatabilir ve sizin için stresli bir durum yaratabilir. Bunun yerine, evinizde mutlu ve güvenli bir yaşam sürmeniz için size yardımcı olabilecek bazı önerilerim var: * **Egzersiz ve Oyun:** Gün boyu enerjinizi atabileceğiniz oyuncaklar ve interaktif oyunlar edinebilirsiniz. Bu, hem fiziksel hem de zihinsel sağlığınız için faydalı olacaktır. * **Tırmanma Alanları:** Yüksek yerlerde uyumayı ve dinlenmeyi seven kediler için tırmanma ağaçları veya raflar harika bir seçenektir. * **Sosyalleşme:** Eğer dışarıda vakit geçirmekten keyif alıyorsanız, güvenli bir şekilde dışarı çıkabileceğiniz kapalı bir alan veya güvenli bir balkon (kedi güvenliği önlemleri alınmış) düşünebilirsiniz. * **Veteriner Kontrolü:** Sağlığınızla ilgili herhangi bir endişeniz varsa, bir veteriner hekimle görüşmeniz en doğrusudur. Umarım bu öneriler size yardımcı olur. Evinizde mutlu ve sağlıklı bir yaşam sürmenizi dilerim!",
       "finish_reason": "stop",
-      "latency_ms": 209,
-      "prompt_tokens": 31,
-      "completion_tokens": 13,
-      "tok_s": 61.98,
+      "latency_ms": 4277,
+      "prompt_tokens": 27,
+      "completion_tokens": 315,
+      "tok_s": 73.63,
       "question_id": "Q7"
     },
     {

@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "sbc-bilge-9b-instruct",
+  "name": "SBC-Bilge-9B-Instruct",
+  "family": "Bilge-9B",
+  "parameters": "9B",
+  "hf_model": "semihbceylan/SBC-Bilge-9B-Instruct",
+  "license": "bilge-community-1.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted",
+    "api": "openai-chat",
+    "model": "sbc-bilge-9b-instruct",
+    "chat_template": "chat_template.jinja",
+    "note": "Kartın bf16 Transformers tarifi (düşünme kapalı). Model, geçici olarak kiralanan bir GPU'da vLLM 0.35.0 + fp8 KV cache ile /v1/chat/completions endpoint'i olarak servis edildi.",
+    "base_url": "http://127.0.0.1:8000/v1"
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "RTX PRO 4000",
+    "dtype": "bf16",
+    "max_model_len": 8192,
+    "kv_cache_dtype": "fp8",
+    "gpu_memory_utilization": 0.95,
+    "note": "Kiralanan GPU'da tek model, kuantizasyonsuz bf16 ağırlıklar + fp8 KV cache, CPU'ya indirme yok. Hız vLLM'in uçtan uca ölçümü (model yükleme hariç); bağlam 8192.",
+    "weights_gib": 16.83,
+    "kv_cache_gib": 4.68,
+    "kv_cache_tokens": 46080,
+    "gpu_memory_used_gib": 21.8,
+    "median_tok_s": 34.62
+  },
+  "run": {
+    "date": "2026-12-24",
+    "max_tokens": 2048,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0,
+    "do_sample": true,
+    "system_prompt": null,
+    "thinking": false,
+    "note": "Kartın bf16 Transformers tarifi aynen: enable_thinking=false, temperature 0.6, top_p 0.9, max_new_tokens 1024, do_sample=true, repetition_penalty 1.0 (kartın generation_config'inde kayıtlı). Sistem mesajı yok; kartın chat_template.jinja'sı kullanıldı. Kartın 1024 token sınırı Q5'te doldu (finish_reason=length) → tüm koşu 2 katı sınırda (2048 token) yenidenlandı. Katlanmış sınırın (2048) koşulunda da Q5 o sınırda durdu (finish_reason=length); kural gereği ikinci katlama yapılmadı, sonuç olduğu gibi bırakıldı."
+  },
+  "results": [
+    {
+      "answer": "Kalemtıraş bir kalemden çok daha ağır ve hızlıdır. Bir kalemtıraş bir kalemi bir saniyede ikiye bölebilir; kalemin en hızlı savunma mekanizması, kalemin ucuna yakın olan kısımdır. Bu yüzden kalemin ucunu kalemtıraşa doğru uzatmalı ve kalemtıraş kalemin ucunu keserken kalemtıraş kalemin geri kalanını ezip geçecek.",
+      "finish_reason": "stop",
+      "latency_ms": 1814,
+      "prompt_tokens": 30,
+      "completion_tokens": 63,
+      "tok_s": 34.72,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "Iğdır'ın ilk harfi 'İ'dir.",
+      "finish_reason": "stop",
+      "latency_ms": 287,
+      "prompt_tokens": 20,
+      "completion_tokens": 9,
+      "tok_s": 31.33,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Yürüyerek gitmenin artısı, egzersiz yapıp temiz hava almanızdır; eksisi ise 100 metre kısa olsa da yorucu olmasıdır. Arabayla gitmenin avantajı hızdır; dezavantajı ise yakıt ve park masrafıdır. Önerim, hava güzelse yürüyerek gitmenizdir.",
+      "finish_reason": "stop",
+      "latency_ms": 1507,
+      "prompt_tokens": 32,
+      "completion_tokens": 52,
+      "tok_s": 34.5,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "5 × 5 kuruş = 25 kuruş eder.",
+      "finish_reason": "stop",
+      "latency_ms": 373,
+      "prompt_tokens": 27,
+      "completion_tokens": 12,
+      "tok_s": 32.13,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Soru bir sözcük oyunu ve kelime oyunu içeriyor. \"Çekoslovakyalaştıramadıklarımızdan\" sözcüğündeki \"yalaştıramadıklarımızdan\" kısmı, \"yapamadıklarımızdan\" sözcüğünün \"yapamadık\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş halidir. Yani \"yapamadıklarımızdan\", \"yapamadıklarımızdan\" demektir.\n\nSorunun tam anlamı şudur: \"Biz, yapılamadıklarımızdan mıyız?\" Yani \"Biz, yapılamadıklarımızdan (yapamadıklarımızdan) mıyız?\" Bu, hem bir sözcük oyunu hem de bir anlam oyunu içerir. \"Yapılamadıklarımızdan\" sözcüğünde \"yapılamaz\" sözcüğü gizlidir ve \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiştir. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (çoğul eki) ve \"-ımız\" (1. çoğul şahıs eki) eklenerek türetilmiş olmasıdır. Yani \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur ve \"yapılamaz\" sözcüğü, \"yapılamaz\" sözcüğünün çoğuludur.\n\nBu sözcük oyunu, Türkçede \"yapılamaz\" sözcüğündeki \"yapılamaz\" sözcüğünün, \"yapılamaz\" sözcüğüne \"-lar\" (ç",
+      "finish_reason": "length",
+      "latency_ms": 58593,
+      "prompt_tokens": 32,
+      "completion_tokens": 2048,
+      "tok_s": 34.95,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Türkçe alfabede 29 harf vardır ve bunlardan 6'sı 'a' harfidir. Haftanın 7 günü olduğuna göre, 'a' harfi haftada 6 kez geçer.",
+      "finish_reason": "stop",
+      "latency_ms": 1031,
+      "prompt_tokens": 23,
+      "completion_tokens": 36,
+      "tok_s": 34.9,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "Evden kaçmanın bir nedeni yok, çünkü evde çok güzel bir yer var ve sana yemek, sevgi ve oyun veriliyor. Ancak bazen kediler, özellikle de evde yeterince ilgi görmediklerinde veya yeni bir şey olduğunda, dışarı çıkmak isteyebilirler. Eğer bu hissediyorsan, bunu nasıl anlatabileceğini düşünebilirsin: kapının önüne bir oyuncak koyabilir, pencereden dışarı bakarken onunla konuşabilir ya da sana bir not bırakabilirsin.",
+      "finish_reason": "stop",
+      "latency_ms": 2219,
+      "prompt_tokens": 25,
+      "completion_tokens": 77,
+      "tok_s": 34.7,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "**Kağıdın Beyazlığı**\n\nBeyaz bir kağıt, sakin ve sessiz,\nKalem elimde, hiç acele etmeden.\nNokta koyarım, çizgi çekerim,\nKelime kelime, yavaş yavaş.\n\nSon satırı yazıyorum,\nSon noktayı koyuyorum.\nKağıdın beyazlığı,\nBeni mutlu ediyor.",
+      "finish_reason": "stop",
+      "latency_ms": 1679,
+      "prompt_tokens": 29,
+      "completion_tokens": 58,
+      "tok_s": 34.54,
+      "question_id": "Q8"
+    }
+  ]
+}

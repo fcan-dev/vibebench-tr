@@ -8,17 +8,16 @@
   "license": "apache-2.0",
   "release": "2026-12",
   "endpoint": {
-    "provider": "self-hosted (temporary benchmark server)",
+    "provider": "self-hosted",
     "base_url": "http://127.0.0.1:8000/v1",
     "api": "openai-chat",
     "model": "magibu-melez",
-    "reachable": "local only during the benchmark; offline now",
     "chat_template": "repo chat_template.jinja — default Turkish system turn written by the template; thinking channel off (enable_thinking=false default)",
     "note": "Served by vLLM 0.35.0 + the author's magibu-vllm plugin (vllm_eklentisi); --served-model-name magibu-melez --trust-remote-code --dtype bf16 --reasoning-parser magibu --tool-call-parser magibu. Repetition guard (dongu_kirici logits processor) active. No VLLM_API_KEY. Author's capability suite (yetenek_testi.py): 18/18 on this BF16 setup (vision, thinking, tools, structured output, streaming)."
   },
   "serving": {
     "engine": "vLLM 0.35.0 + magibu-vllm 0.2.0 plugin",
-    "gpu": "2× NVIDIA A40 48 GB",
+    "gpu": "2× A40",
     "dtype": "bf16",
     "weights_gib": 63.88,
     "max_model_len": 16384,
@@ -72,12 +71,12 @@
       "question_id": "Q3"
     },
     {
-      "answer": "Miyav! Bir yapay zeka olarak sana tavsiye vereyim: **Kesinlikle hayır!**\n\nDışarısı senin için çok tehlikeli. Arabalar, köpekler, kötü niyetli insanlar ve hastalıklar var. Ayrıca dışarıda mama ve sıcak bir yatak bulmak çok zor.\n\nSenin için en iyisi;evde kalmak, karnını doyurmak, güneşin altında uyumak ve sahiplerini sevdirerek onları manipüle etmeye devam etmektir. \n\nŞimdi git ve bir mama iste! 🐾",
+      "answer": "25 kuruş eder.",
       "finish_reason": "stop",
-      "latency_ms": 13807,
-      "prompt_tokens": 90,
-      "completion_tokens": 101,
-      "tok_s": 7.32,
+      "latency_ms": 929,
+      "prompt_tokens": 92,
+      "completion_tokens": 6,
+      "tok_s": 6.46,
       "question_id": "Q4"
     },
     {
@@ -99,12 +98,12 @@
       "question_id": "Q6"
     },
     {
-      "answer": "25 kuruş eder.",
+      "answer": "Miyav! Bir yapay zeka olarak sana tavsiye vereyim: **Kesinlikle hayır!**\n\nDışarısı senin için çok tehlikeli. Arabalar, köpekler, kötü niyetli insanlar ve hastalıklar var. Ayrıca dışarıda mama ve sıcak bir yatak bulmak çok zor.\n\nSenin için en iyisi;evde kalmak, karnını doyurmak, güneşin altında uyumak ve sahiplerini sevdirerek onları manipüle etmeye devam etmektir. \n\nŞimdi git ve bir mama iste! 🐾",
       "finish_reason": "stop",
-      "latency_ms": 929,
-      "prompt_tokens": 92,
-      "completion_tokens": 6,
-      "tok_s": 6.46,
+      "latency_ms": 13807,
+      "prompt_tokens": 90,
+      "completion_tokens": 101,
+      "tok_s": 7.32,
       "question_id": "Q7"
     },
     {

@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "openzeka-bilge-9b-v1.0",
+  "name": "OpenZeka-Bilge-9B-V1.0",
+  "family": "Bilge-9B",
+  "parameters": "9B",
+  "hf_model": "OPENZEKA/OpenZeka-Bilge-9B-V1.0",
+  "license": "bilge-community-1.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted",
+    "api": "openai-chat",
+    "model": "openzeka-bilge-9b-v1.0",
+    "chat_template": "chat_template.jinja",
+    "note": "Kartın direkt sohbet (varsayılan) modu; enable_thinking=false. Model, geçici olarak kiralanan bir GPU'da vLLM 0.35.0 + fp8 KV cache ile /v1/chat/completions endpoint'i olarak servis edildi.",
+    "base_url": "http://127.0.0.1:8000/v1"
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "RTX PRO 4000",
+    "dtype": "bf16",
+    "max_model_len": 8192,
+    "kv_cache_dtype": "fp8",
+    "gpu_memory_utilization": 0.95,
+    "note": "Kiralanan GPU'da tek model, kuantizasyonsuz bf16 ağırlıklar + fp8 KV cache, CPU'ya indirme yok. Hız vLLM'in uçtan uca ölçümü (model yükleme hariç); bağlam 8192.",
+    "weights_gib": 16.83,
+    "kv_cache_gib": 4.68,
+    "kv_cache_tokens": 46080,
+    "gpu_memory_used_gib": 21.8,
+    "median_tok_s": 34.11
+  },
+  "run": {
+    "date": "2026-12-24",
+    "max_tokens": 512,
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0,
+    "do_sample": true,
+    "system_prompt": null,
+    "thinking": false,
+    "note": "Kartın direkt sohbet (varsayılan) API örneği: temperature 0.2, top_p 0.9, max_tokens 256, do_sample=true; enable_thinking=false. Örnekte top_k yok → üst-k filtresi uygulanmadı. repetition_penalty 1.0 (kart 1.0 üzerini yasaklıyor: <|im_end|>/EOS ve Türkçe ek yapısı bozuluyor). Sistem mesajı yok. Kartın 256 token sınırı Q5'te doldu (finish_reason=length) → tüm koşu 2 katı sınırda (512 token) yenidenlandı."
+  },
+  "results": [
+    {
+      "answer": "Bu bir bilmece gibi görünüyor. Bir kalem bir kalemtıraşla karşılaştığında ne olur? Bir kalemtıraş bir kalemi tıraş eder, bu yüzden muhtemelen bir kalemtıraş bir kaleme doğru yaklaşıyorsa, kalemtıraş kalemin üzerine gelecektir. Bu yüzden muhtemelen cevap \"kalemtıraş tarafından tıraş edilmek\"tir.",
+      "finish_reason": "stop",
+      "latency_ms": 1676,
+      "prompt_tokens": 28,
+      "completion_tokens": 58,
+      "tok_s": 34.6,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "Iğdır, Türkiye'nin bir ilidir. Türkiye'nin ilk harfi \"T\"dir.",
+      "finish_reason": "stop",
+      "latency_ms": 515,
+      "prompt_tokens": 18,
+      "completion_tokens": 17,
+      "tok_s": 32.98,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Mesafe 100 metre. Yürüyerek gitmek yaklaşık 10 dakika, arabayla gitmek ise yaklaşık 1 dakika sürer. Yürümek daha sağlıklıdır ve yakıt tasarrufu sağlar.",
+      "finish_reason": "stop",
+      "latency_ms": 1026,
+      "prompt_tokens": 30,
+      "completion_tokens": 35,
+      "tok_s": 34.1,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "5 kuruştan 5 yumurta, 5 × 5 = 25 kuruş eder.",
+      "finish_reason": "stop",
+      "latency_ms": 571,
+      "prompt_tokens": 25,
+      "completion_tokens": 19,
+      "tok_s": 33.23,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Elbette! \"Çekoslovakyalılaştıramadıklarımızdan mısınız?\" sorusu, Türkiye'de özellikle 1990'larda ve 2000'lerin başında, özellikle de 1989'daki Kadife Devrim'den sonra, Çekoslovakya'nın (günümüzde Çek Cumhuriyeti ve Slovakya) dağılmasıyla ilgili bir espri ya da kültürel bir göndermedir.\n\n### Sorunun Anlamı:\nBu soru, genellikle bir kişinin ya da grubun Çekoslovakya'nın dağılmasından sonra ortaya çıkan Çek Cumhuriyeti ve Slovakya'ya özgü kültürel, dilsel ya da siyasal özellikleri benimseyip benimsemediğini sormak için kullanılır. Yani, \"Siz de Çek ya da Slovak kültürüne, diline ya da siyasal yapısına uyum sağlayamadınız mı?\" anlamına gelir. Bu, bazen alaycı ya da şakacı bir biçimde, birinin ya da bir grubun \"yabancı\" ya da \"farklı\" olduğunu ima etmek için kullanılır.\n\n### Eklerine Ayırarak Açıklama:\n1. **Çekoslovakyalılaştıramadıklarımızdan mısınız?**\n   - \"Çekoslovakyalılaştıramadıklarımızdan\" ifadesi, \"Çekoslovakyalı\" (Çek ya da Slovak) olmayan ya da Çekoslovakya'nın dağılmasından sonra Çek ya da Slovak kültürüne uyum sağlayamayan kişileri ifade eder.\n   - \"Çekoslovakyalılaştıramadıklarımızdan mısınız?\" sorusu, bu tür kişilere yönelik bir soru olarak kullanılır.\n\n2. **Ekleri:**\n   - **Çekoslovakyalılaştıramadıklarımızdan:** \"Çekoslovakyalı\" (Çek ya da Slovak) olmayan ya da Çekoslovakya'nın dağılmasından sonra Çek ya da Slovak kültürüne uyum sağlayamayan kişiler.\n   - **mısınız?:** \"Siz de mi?\" ya da \"Siz de mi bu gruba giriyorsunuz?\" anlamına gelir.\n\n### Kullanım Bağlamı:\nBu ifade, genellikle bir espri ya da kültürel bir gönderme olarak kullanılır. Özellikle Türkiye'de, Çek ya da Slovak kültürüne aşina olmayan kişiler için bir şaka ya da alay konusu olabilir.\n\n---\n\n**Özetle:**  \n\"Çekoslovakyalılaştıramadıklarımızdan mısınız?\" sorusu, birinin ya da bir grubun Çek ya da Slovak kültürüne uyum sağlayıp sağlayamadığını sormak için kullanılan bir espri ya da kültürel göndermedir.",
+      "finish_reason": "stop",
+      "latency_ms": 11621,
+      "prompt_tokens": 30,
+      "completion_tokens": 407,
+      "tok_s": 35.02,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Türkçe'de haftanın günleri şunlardır: Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar.\n\nBu günlerin hiçbirinde 'a' harfi yoktur.  \nCevap: 0.",
+      "finish_reason": "stop",
+      "latency_ms": 1056,
+      "prompt_tokens": 21,
+      "completion_tokens": 36,
+      "tok_s": 34.07,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "Hayır, bir ev kedisi olarak evden kaçmamalısın. Evde güvende ve mutlu olman en iyisi. Eğer bir gün dışarı çıkmak istersen, bunu yalnızca güvenli ve sorumlu bir şekilde, örneğin tasma ve kimlik etiketi takarak yapmalısın.",
+      "finish_reason": "stop",
+      "latency_ms": 1313,
+      "prompt_tokens": 23,
+      "completion_tokens": 45,
+      "tok_s": 34.26,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Gökyüzü mavi, rüzgâr hafif eser,  \nYapraklar dans eder, kuşlar şarkı söyler,  \nGüneş doğar, gün uzar, umut büyür,  \nDoğa sessiz, huzur her yerde.",
+      "finish_reason": "stop",
+      "latency_ms": 1084,
+      "prompt_tokens": 27,
+      "completion_tokens": 37,
+      "tok_s": 34.12,
+      "question_id": "Q8"
+    }
+  ]
+}

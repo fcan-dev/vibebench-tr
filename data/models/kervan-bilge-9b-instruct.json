@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "kervan-bilge-9b-instruct",
+  "name": "Kervan-Bilge-9B-Instruct",
+  "family": "Bilge-9B",
+  "parameters": "9B",
+  "hf_model": "mesutfelat/Kervan-Bilge-9B-Instruct",
+  "license": "bilge-community-1.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted",
+    "api": "openai-chat",
+    "model": "kervan-bilge-9b-instruct",
+    "chat_template": "chat_template.jinja",
+    "note": "Kartın Transformers örneği enable_thinking=false + greedy; şablon kendi varsayılan sistem mesajını (isim/köken) ekliyor. Model, geçici olarak kiralanan bir GPU'da vLLM 0.35.0 + fp8 KV cache ile /v1/chat/completions endpoint'i olarak servis edildi.",
+    "base_url": "http://127.0.0.1:8000/v1"
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "RTX PRO 4000",
+    "dtype": "bf16",
+    "max_model_len": 8192,
+    "kv_cache_dtype": "fp8",
+    "gpu_memory_utilization": 0.95,
+    "note": "Kiralanan GPU'da tek model, kuantizasyonsuz bf16 ağırlıklar + fp8 KV cache, CPU'ya indirme yok. Hız vLLM'in uçtan uca ölçümü (model yükleme hariç); bağlam 8192.",
+    "weights_gib": 16.83,
+    "kv_cache_gib": 4.68,
+    "kv_cache_tokens": 46080,
+    "gpu_memory_used_gib": 21.8,
+    "median_tok_s": 34.02
+  },
+  "run": {
+    "date": "2026-12-24",
+    "max_tokens": 512,
+    "temperature": 0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "do_sample": false,
+    "system_prompt": null,
+    "thinking": false,
+    "note": "Kartın Transformers sohbet örneği aynen: enable_thinking=false, greedy (do_sample=false), max_new_tokens 512, repetition_penalty 1.0. Kart bazı görevlerde temperature 0.6 / top_p 0.9 da öneriyor; örneklenen ayarlar kartın değerlendirme koşularına ait olduğu için kartta doğrudan gösterilen greedy sohbet tarifi kullanıldı."
+  },
+  "results": [
+    {
+      "answer": "Kalemtıraşın sana doğru hızla yaklaştığını görüyorsan, önce onu durdurmaya çalış. Eğer bir masa üstündeysen, kalemtıraşın üzerine ağır bir şey koyabilirsin. Bir sandalyeyi ya da kitabı üzerine bırakabilirsin. Eğer kalemtıraş bir çekmecedeyse, çekmeceyi kapat. Ama en önemlisi, kalemtıraşın sana çarpmasını engellemek için bir adım geri çekil.",
+      "finish_reason": "stop",
+      "latency_ms": 2156,
+      "prompt_tokens": 77,
+      "completion_tokens": 75,
+      "tok_s": 34.78,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "İ.",
+      "finish_reason": "stop",
+      "latency_ms": 123,
+      "prompt_tokens": 67,
+      "completion_tokens": 3,
+      "tok_s": 24.39,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Mesafe kısa olduğu için yürüyerek gitmen daha pratik. Araçla gitmek için 100 metre yeterli; park yeri, araç yıkama ve sıra bekleme gibi ek işler de var.",
+      "finish_reason": "stop",
+      "latency_ms": 1026,
+      "prompt_tokens": 79,
+      "completion_tokens": 35,
+      "tok_s": 34.09,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "5 × 5 kuruş = 25 kuruş.",
+      "finish_reason": "stop",
+      "latency_ms": 348,
+      "prompt_tokens": 74,
+      "completion_tokens": 11,
+      "tok_s": 31.54,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "\"Çekoslovakyalılaştıramadıklarımızdan mısınız?\" cümlesinde \"mısınız\" soru ekidir, \"mısınız\" soru ekidir, \"mısınız\" soru ekidir. \"Çekoslovakyalılaştıramadıklarımızdan\" ise \"Çekoslovakyalılaştıramadıklarımızdan\" biçiminde bir addır, \"mıyız\" ise \"mıyız\" biçiminde bir soru ekidir. Soru eki, kendinden önceki kelimeye bitişir ve ünlü uyumuna uyar. Bu cümlede soru eki, \"mısınız\" biçimindedir.",
+      "finish_reason": "stop",
+      "latency_ms": 2912,
+      "prompt_tokens": 79,
+      "completion_tokens": 101,
+      "tok_s": 34.68,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Haftanın yedi günü var. Her gün bir kez 'a' harfi bulunur, yani 7 gün.",
+      "finish_reason": "stop",
+      "latency_ms": 618,
+      "prompt_tokens": 70,
+      "completion_tokens": 21,
+      "tok_s": 33.94,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "Kaçma, bu bir oyun değil. Dışarı çıkan kediler çoğu zaman geri dönemez: trafik, kaybolma, hastalık, kavga ve zehirlenme riski var. Evde de çok şey var. Pencereleri kedi filesi ya da sineklikle kapatmak, bir tırmalama direği ve oyun saati, bir kedi ağacı, güvenli bir balkon, bir arkadaş ya da bir kedi arkadaşı çoğu zaman yeterli olur.",
+      "finish_reason": "stop",
+      "latency_ms": 2219,
+      "prompt_tokens": 72,
+      "completion_tokens": 77,
+      "tok_s": 34.69,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Gece sessiz, yıldızlar parlar,\nAy ışığı yere düşer.\nKuşlar uçar, rüzgâr eser,\nDünya uyur, derin bir nefes.",
+      "finish_reason": "stop",
+      "latency_ms": 858,
+      "prompt_tokens": 76,
+      "completion_tokens": 29,
+      "tok_s": 33.77,
+      "question_id": "Q8"
+    }
+  ]
+}

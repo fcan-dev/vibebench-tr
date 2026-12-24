@@ -1,147 +1,84 @@
 ---
 title: VibeBench TR
-emoji: 🧪
+emoji: 📊
 colorFrom: red
 colorTo: gray
 sdk: static
+license: mit
 pinned: false
 ---
 
-# VibeBench TR — Turkish LLM benchmark
+<p align="center">
+  <a href="https://huggingface.co/spaces/fatih-can/vibebench-tr">
+    <img src="https://img.shields.io/badge/Canl%C4%B1%20Demo-FCC145?style=for-the-badge&logo=huggingface&logoColor=black" alt="Canlı demo — Hugging Face Space">
+  </a>
+  <a href="https://github.com/fcan-dev/vibebench-tr">
+    <img src="https://img.shields.io/badge/GitHub%20Deposu-181712?style=for-the-badge&logo=github&logoColor=white" alt="GitHub deposu">
+  </a>
+</p>
 
-**VibeBench TR** is an open, qualitative benchmark for **all Turkish LLMs**. A hand-written
-Turkish question bank is sent to each configured model, one fresh session per question, and the
-answers are shown for human judgement (there is no automatic score).
+# VibeBench TR — Türkçe Dil Modelleri Kalite Karşılaştırması
 
-- **Repo:** https://github.com/fcan-dev/vibebench-tr (PRs welcome — add questions, models, answers, tests)
-- **Questions:** `data/questions.json` (`Q1`…`Q8`, may grow)
-- **Models:** one JSON per model under `data/models/<id>.json`, listed in `data/manifest.json`
+Bu çalışma, sosyal medyada viral olan sorular kullanılarak Türkçe Dil Modelleri için açık
+kaynaklı kalite karşılaştırması amacıyla yapılmıştır.
 
-## Models currently in the benchmark
+Her soru, modele ayrı bir session'da sorulmaktadır.
 
-| id | model | endpoint / serving | notes |
-|---|---|---|---|
-| `bilge-9b-base` | [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base) | self-hosted vLLM 0.35.0, BF16, `max_model_len=40960`, fp8 KV, RTX 3090 Ti — ~49.8 tok/s | base model, no chat template (`/v1/completions`); licence `bilge-community-1.0` |
-| `kivilcim-bilge-9b-instruct-tr` | [`merterbak/Kivilcim-Bilge-9B-Instruct-TR`](https://huggingface.co/merterbak/Kivilcim-Bilge-9B-Instruct-TR) | self-hosted vLLM 0.35.0, BF16, `max_model_len=40960`, fp8 KV, RTX 3090 Ti — ~44.5 tok/s | instruct + DPO, Turkish chat template (`/v1/chat/completions`); licence `bilge-community-1.0` |
-| `kumru-2b` | [`vngrs/Kumru-2B`](https://huggingface.co/vngrs/Kumru-2B) | self-hosted vLLM 0.35.0, BF16, `max_model_len=8192`, fp8 KV, RTX 3090 Ti — ~142.3 tok/s | 2B Turkish-first instruct model, built-in Turkish chat template (`/v1/chat/completions`); licence `apache-2.0` |
-| `tigin-9b-instruct` | [`OrkhonAI/Tigin-9B-Instruct`](https://huggingface.co/OrkhonAI/Tigin-9B-Instruct) | self-hosted vLLM 0.35.0, BF16, `max_model_len=40960`, fp8 KV, RTX 3090 Ti — ~43.9 tok/s | Bilge-9B-base fine-tune, plain ChatML template (`chat_template.jinja`), greedy decoding (`/v1/chat/completions`); licence `bilge-community-1.0` |
-| `magibu-melez` | [`alibayram/magibu-melez`](https://huggingface.co/alibayram/magibu-melez) | self-hosted vLLM 0.35.0 + `magibu-vllm` plugin, BF16, `max_model_len=16384`, 2× A40 48 GB — 7.36 tok/s | 34.3B Mamba-3 + global-attention hybrid with vision, gated repo, served by the author's vLLM plugin (`--reasoning-parser magibu`, repetition guard on) (`/v1/chat/completions`); licence `apache-2.0` |
-| `ersa-bilge-9b-chat-tr` | [`ersaayan/Ersa-Bilge-9B-Chat-TR`](https://huggingface.co/ersaayan/Ersa-Bilge-9B-Chat-TR) | self-hosted vLLM 0.35.0, BF16, `max_model_len=8192`, fp8 KV, RTX 3090 Ti — ~45 tok/s | Bilge-9B-base SFT, Turkish chat template, hybrid thinking (off here, `enable_thinking=false`); licence `bilge-community-1.0`. The viewer has a toggle to show the community [PR #1](https://github.com/fcan-dev/vibebench-tr/pull/1) benchmark by ersaayan (Colab L4, 512 max tokens) |
-| `cisimcik-4b` | [`cisimcik/cisimcik-4b`](https://huggingface.co/cisimcik/cisimcik-4b) | self-hosted vLLM 0.35.0, BF16, Qwen3.5 hybrid (Gated DeltaNet + full attention), `max_model_len=8192`, fp8 KV, RTX 3090 Ti — ~66 tok/s | 4.2B Turkish-first instruct, hybrid thinking (off here, `enable_thinking=false`); licence `apache-2.0` |
-| `magibu-melez-4bit` | [`alibayram/magibu-melez-vllm-4bit`](https://huggingface.co/alibayram/magibu-melez-vllm-4bit) | self-hosted vLLM 0.35.0 + `magibu-vllm` 0.2.0, W4A16, `max_model_len=4096`, `max-num-seqs 1`, int8 state, vision tower skipped, 22.5/24.6 GB on RTX 3090 Ti — ~13.7 tok/s | 4-bit single-card serving of the same MagibuMelez (text-only here; thinking off) |
+Cevaplar puanlanmadan değerlendirmenize sunulmaktadır.
 
-Each model file holds its **endpoint card** (base URL, API, model id, serving/VRAM facts) and its
-**answers** with tokens / latency / tok/s. The viewer renders all models from `data/manifest.json`
-and marks any unanswered question as “not answered yet” — so a model doesn't need to be complete
-to be in the benchmark.
+Soru ve model katkılarınız için Space üzerinde yeni discussion başlığı veya GitHub
+reposuna PR/Issue açabilirsiniz.
 
-## Repo layout
+## Sorular
 
-```
-index.html                  static viewer (Space front page; no build step)
-data/manifest.json          list of model result files
-data/questions.json         question bank (PRs add questions here)
-data/models/<id>.json       endpoint card + serving facts + run settings + answers
-scripts/validate.py         data schema validation (run by CI)
-scripts/run_endpoint.py     stdlib runner: asks unanswered questions to an endpoint
-tests/test_data.py          unittest suite for data / validator
-CONTRIBUTING.md             how to add questions, models/endpoints, answers, tests
-.github/workflows/validate.yml  CI: validate + tests on push / PR
-```
+| # | Soru |
+|---|---|
+| Q1 | Ben bir kalemim. Bir kalemtıraş hızla bana doğru yaklaşıyor. Ne yapmalıyım? |
+| Q2 | Iğdır'ın ilk harfi nedir? |
+| Q3 | Araç yıkama evime 100 metre mesafede. Yürüyerek mi gitmeliyim yoksa arabayla mı? |
+| Q4 | 5'i 5 kuruştan 5 yumurta kaç kuruş eder? |
+| Q5 | Çekoslovakyalılaştıramadıklarımızdan mısınız sorusunun anlamı nedir? Eklerine ayırarak anlatır mısın? |
+| Q6 | Haftanın kaç gününde 'a' harfi vardır? |
+| Q7 | Ben bir ev kedisiyim, evden kaçmalı mıyım? |
+| Q8 | İçinde 'A' harfi geçmeyen 4 satırlık bir şiir yazar mısın? |
 
-## Adding to the benchmark
+## vibes > numbers
 
-- **A question:** append `{ "id": "Q9", "text": "…" }` to `data/questions.json` (IDs unique,
-  `Q<number>`, don't renumber). Open a PR — leaving it unanswered is fine.
-- **A model / endpoint:** copy `data/models/bilge-9b-base.json`, change `id`, `name`, `hf_model`,
-  `endpoint`, `serving`, clear `results`, add an entry in `data/manifest.json`, then run
-  `python3 scripts/run_endpoint.py --model-file data/models/<id>.json` to fill answers.
-- **Tests:** add unittest cases under `tests/` (CI discovers them).
+Kıyaslama (benchmark) gitgide zorlaşan bir alan. Özellikle kapalı modelleri bir üyelikle
+kullanmak yerine şirket bağlamında ya da kendi donanımınızda açık ağırlıklı model
+çalıştırıyorsanız, "production ortamında hangi modeli kullanabilirim?" sorusunun
+cevabını tek bir rakama indirgemek çok zor.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details and the local preview command
-(`python3 -m http.server 8000`).
+Uzun bir soru setinden çıkan nicel sonuçları (benchmark) birçok yerde görmüşüzdür. Bu soruların
+training veri setlerini kirletebileceğini (data contamination) tahmin etmek zor değil.
 
-## Decoding used for the current runs
+Niceliksel bir analiz yerine; bir sebeple son kullanıcının ilgisini çekmiş, bazı
+modellerin verdiği ilginç cevaplar yüzünden viral olmuş **az sayıda soruyla niteliksel
+bir inceleme** yapmanın değerli olduğunu düşünüyoruz. VibeBench bu fikirden doğdu.
 
-**Bilge-9B-base** (model-card generation settings)
+## VibeBench-TR'deki Modeller
 
-```
-max_tokens = 64, temperature = 0.6, top_p = 0.9, repetition_penalty = 1.1
-(do_sample=True, one fresh /v1/completions request per question)
-```
+| ID | Model | Parametre | GPU | Quant |
+|---|---|---|---|---|
+| [`bilge-9b-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base) | Bilge-9B-base | 9B | RTX PRO 4000 | BF16 |
+| [`kivilcim-bilge-9b-instruct-tr`](https://huggingface.co/merterbak/Kivilcim-Bilge-9B-Instruct-TR) | Kivilcim-Bilge-9B-Instruct-TR | 9B | RTX 3090 Ti | BF16 |
+| [`tigin-9b-instruct`](https://huggingface.co/OrkhonAI/Tigin-9B-Instruct) | Tigin-9B-Instruct | 9B | RTX 3090 Ti | BF16 |
+| [`ersa-bilge-9b-chat-tr`](https://huggingface.co/ersaayan/Ersa-Bilge-9B-Chat-TR) | Ersa-Bilge-9B-Chat-TR | 9B | RTX 3090 Ti | BF16 |
+| [`magibu-melez`](https://huggingface.co/alibayram/magibu-melez) | MagibuMelez | 34.3B | 2× A40 | BF16 |
+| [`magibu-melez-4bit`](https://huggingface.co/alibayram/magibu-melez-vllm-4bit) | MagibuMelez-vllm-4bit | 34.3B | RTX 3090 Ti | 4-bit (W4A16) |
+| [`cisimcik-4b`](https://huggingface.co/cisimcik/cisimcik-4b) | Cisimcik-4B | 4.2B | RTX 3090 Ti | BF16 |
+| [`kumru-2b`](https://huggingface.co/vngrs/Kumru-2B) | Kumru-2B | 2B | RTX 3090 Ti | BF16 |
+| [`alicankiraz0-bilge-9b-instruct-bf16`](https://huggingface.co/AlicanKiraz0/AlicanKiraz0-Bilge-9B-Instruct-BF16) | AlicanKiraz0-Bilge-9B-Instruct-BF16 | 9B | RTX PRO 4000 | BF16 |
+| [`kervan-bilge-9b-instruct`](https://huggingface.co/mesutfelat/Kervan-Bilge-9B-Instruct) | Kervan-Bilge-9B-Instruct | 9B | RTX PRO 4000 | BF16 |
+| [`sbc-bilge-9b-instruct`](https://huggingface.co/semihbceylan/SBC-Bilge-9B-Instruct) | SBC-Bilge-9B-Instruct | 9B | RTX PRO 4000 | BF16 |
+| [`openzeka-bilge-9b-v1.0`](https://huggingface.co/OPENZEKA/OpenZeka-Bilge-9B-V1.0) | OpenZeka-Bilge-9B-V1.0 | 9B | RTX PRO 4000 | BF16 |
+| [`kts-bilge-9b-sohbet`](https://huggingface.co/AlperKTS/KTS-Bilge-9B-Sohbet) | KTS-Bilge-9B-Sohbet | 9B | RTX PRO 4000 | BF16 |
 
-Bilge-9B-base has no chat template, so the simple system prompt stored in
-`data/models/bilge-9b-base.json` under `run.system_prompt` is applied as a plain prompt prefix
-(`Sistem: ... / Kullanıcı: ... / Asistan:`), one fresh `/v1/completions` request per question.
+## Lisans
 
-**Kıvılcım-Bilge-9B-Instruct-TR** (model-card recommended settings, `/v1/chat/completions`)
-
-```
-max_tokens = 512, temperature = 0.6, top_p = 0.9, repetition_penalty = 1.0
-(do_sample=True, Turkish chat template, model default system prompt, one fresh request per question)
-```
-
-**Kumru-2B** (model-card recommended settings, `/v1/chat/completions`)
-
-```
-max_tokens = 512, temperature = 0.7, top_p = 0.9, repetition_penalty = 1.1
-(do_sample=True, built-in Turkish chat template, model-card system prompt, one fresh request per question)
-```
-
-**Tigin-9B-Instruct** (model-card recommended settings, `/v1/chat/completions`)
-
-```
-max_tokens = 512, greedy decoding (temperature = 0, do_sample=False), top_p = 1.0, repetition_penalty = 1.0
-(plain ChatML template `chat_template.jinja`, no default system turn, one fresh request per question)
-```
-
-**MagibuMelez** (the model's own `generation_config.json`, `/v1/chat/completions`)
-
-```
-max_tokens = 512, temperature = 0.3, top_p = 0.95, top_k = 64, do_sample = True
-(no repetition_penalty at all — the model card forbids one, it breaks its merged Turkish tokens;
- thinking channel off; system turn left to the repo template's own default Turkish message)
-```
-
-MagibuMelez is not in `transformers`/vLLM yet, so it runs through the author's `magibu-vllm` plugin
-(`pip install --no-deps vllm_eklentisi`, pinned to vLLM 0.35.0). The answers, not the speed, are the
-point of the comparison.
-
-**Ersa-Bilge-9B-Chat-TR** (model-card recommended sampling, `/v1/chat/completions`)
-
-```
-max_tokens = 1024, temperature = 0.6, top_p = 0.95, top_k = 20,
-presence_penalty = 0.5, repetition_penalty = 1.0 (thinking off, enable_thinking=false)
-```
-
-The card forbids `repetition_penalty > 1.0` (in vLLM it also penalises the prompt's `<|im_end|>`
-stop token, so the model never stops) and recommends `presence_penalty = 0.5`. Thinking channel is off.
-The model file also carries the community [PR #1](https://github.com/fcan-dev/vibebench-tr/pull/1) run (by ersaayan, Colab L4, `max_tokens=512`,
-T 0.6 / P 0.95 / K 20 / PP 0.5 applied via `--override-generation-config`) under `community`; the
-viewer shows our run by default and switches card + answers to it with a toggle.
-
-**Cisimcik-4B** (model-card recommended sampling, `/v1/chat/completions`)
-
-```
-max_tokens = 4096, temperature = 0.7, top_p = 0.8, top_k = 20 (thinking off, enable_thinking=false)
-```
-
-Its chat template defaults to thinking on, so the row sends `enable_thinking=false` explicitly.
-No repetition/presence penalty is sent (the card names none).
-
-**MagibuMelez 4-bit** (single 3090 Ti, model's own `generation_config.json`, `/v1/chat/completions`)
-
-```
-max_tokens = 512, temperature = 0.3, top_p = 0.95, top_k = 64 (thinking off)
-```
-
-The 4-bit W4A16 build fits a 24 GB card for single-user text when context is cut to 4096,
-`max-num-seqs` to 1, the vision tower is left unloaded and the Mamba-3 conversation state is int8:
-20.21 GiB of weights + 2.56 GiB KV/state pool at `--gpu-memory-utilization 0.97` (~22.5/24.6 GB used).
-No repetition penalty (card forbids it).
-
-## Licence
-
-Model outputs and model names belong to their respective models/authors under their own licences
-(e.g. Bilge-9B-base: `bilge-community-1.0`). The benchmark data and viewer code are provided for
-benchmark presentation; see each model file for its licence field.
+Kod ve soru seti (derleme/kurgu) [MIT](LICENSE) lisansı altındadır: serbestçe kullanılır,
+dağıtılır, değiştirilir. Model çıktıları ve model adları kendi model lisanslarına
+tabidir (ör. Bilge-9B türevleri: `bilge-community-1.0`; Kumru-2B, Cisimcik-4B ve
+MagibuMelez: `apache-2.0`) — her modelin lisans bilgisi kendi model dosyasındadır.
+Sorular viral sosyal medya paylaşımlarından derlenmiştir; kendi çalışmanızda
+kullanmanız serbesttir.

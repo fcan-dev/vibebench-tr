@@ -1,76 +1,61 @@
 # Contributing
 
-Thanks for helping grow the Turkish LLM question bank! Everything is plain JSON + one static page.
+Everything is plain JSON plus one static page. The files under `data/` are the source of
+truth; `index.html` embeds them and must be regenerated whenever data changes.
 
 ## Add a question
 
-1. Edit `data/questions.json` and append an entry:
-
-   ```json
-   { "id": "Q9", "text": "Yeni sorunuz buraya." }
-   ```
-
-   Rules (enforced by `scripts/validate.py`):
-   - `id` must be unique, non-empty, and match `Q<number>` (e.g. `Q9`). Don't renumber existing IDs.
-   - `text` must be a non-empty string. Keep one question per entry.
-   - Prefer concise, self-contained Turkish prompts (the question bank tests Turkish
-     understanding / reasoning / wordplay).
-2. (Optional) Let a model answer the new question — after the endpoint is running:
-
-   ```sh
-   python3 scripts/run_endpoint.py --model-file data/models/bilge-9b-base.json
-   ```
-
-   This asks **only unanswered questions** to the endpoint recorded in that model file and appends
-   the results. If you cannot reach the endpoint, open the PR with just the question — the UI shows
-   "not answered yet" for missing answers.
-3. Run validation locally:
-
-   ```sh
-   python3 scripts/validate.py
-   python3 -m unittest discover -s tests -t .
-   ```
-4. Open a PR. The GitHub Action runs the same checks.
-
-## Add a model / another endpoint
-
-Copy `data/models/bilge-9b-base.json`, change `id`, `name`, `hf_model`, `endpoint`, `serving`
-and `release`, clear `results`, then add an entry to `data/manifest.json`.
-`release` is the model's release month as `"YYYY-MM"` (e.g. `"2026-12"`); use `null` if the
-release month is unknown and fill it in later.
+Append an entry to `data/questions.json`:
 
 ```json
-{ "id": "my-model", "file": "data/models/my-model.json" }
+{ "id": "Q9", "text": "Yeni sorunuz buraya." }
 ```
 
-Then run `scripts/run_endpoint.py --model-file data/models/my-model.json`.
-The viewer renders one answer block per model in manifest order.
+- IDs are unique and match `Q<number>`.
+- An ID belongs to its question **text**, not to its position: if you reorder the bank, move
+  the IDs with the texts and renumber every `results[].question_id` (including
+  `community.results`) in the same commit.
+- Keep prompts concise, self-contained Turkish.
 
-For a model that uses the OpenAI **chat** API instead of `/v1/completions`, set
-`"endpoint": { "api": "openai-chat", ... }` (runner sends `messages` instead of `prompt`).
+You do not need to provide answers — open a PR with just the question and the UI will show
+"not answered yet".
 
-Sampling comes from the model file's `run` block (CLI flags `--max-tokens/--temperature/--top-p/
---top-k/--presence-penalty/--repetition-penalty/--no-repetition-penalty/--thinking/--no-thinking` override it). Use the
-model card's own settings and prefer `generation_config.json` over our habits: a `null` value means
-*do not send that field at all* — e.g. MagibuMelez forbids a repetition penalty, and its `top_k = 64`
-is only applied because `run.top_k` is set. `run.thinking: true` sends
-`chat_template_kwargs={"enable_thinking": true}`, and `run.thinking_token_budget` caps the thinking
-channel; when thinking is on, `max_tokens` covers thinking **and** answer, and the returned
-`reasoning` is stored per answer as `thinking`.
+## Add a model
 
-Store answers as returned by the model.
+1. Copy `data/models/bilge-9b-base.json`; edit `id`, `name`, `hf_model`, `release`
+   (`"YYYY-MM"`, or `null` if unknown), `endpoint` and `serving`; clear `results`.
+2. Add it to `data/manifest.json`:
+   ```json
+   { "id": "my-model", "file": "data/models/my-model.json" }
+   ```
+3. Serve the model and fill in the answers:
 
-## Add tests
+   ```sh
+   python3 scripts/run_endpoint.py --model-file data/models/my-model.json
+   ```
 
-`tests/test_data.py` uses only the stdlib `unittest` module; the validator helper functions are
-importable from `scripts/validate.py` (e.g. `validate_questions(obj)`). Add cases there or a new
-`tests/test_*.py` file. CI discovers everything under `tests/`.
+   The runner asks only unanswered questions — serve the model with any OpenAI-compatible
+   endpoint (the existing rows use vLLM 0.35.0, BF16, `--kv-cache-dtype fp8`) and point the
+   model file's `endpoint` at it.
 
-## Local preview
+A few rules the data files follow:
+
+- Set `endpoint.api` to `openai-chat` or `openai-completions` to match the model.
+- Use the model card's own sampling settings in the `run` block; a `null` value means
+  "do not send that field". The runner rejects any `run` key it cannot send, and CLI flags
+  can override the file.
+- Output caps: run at the card's cap; if an answer fills it (`finish_reason: length`),
+  repeat the whole run once at double the cap — never twice.
+- Store answers exactly as the model returned them.
+
+## Tests and local preview
 
 ```sh
-python3 scripts/bundle_data.py  # regenerate the viewer after changing data/*.json or data/models/*.json
-python3 -m http.server 8000     # then open http://localhost:8000
+python3 scripts/validate.py                       # data schema
+python3 -m unittest discover -s tests -t .        # unittest, stdlib only
+python3 scripts/bundle_data.py                    # regenerate the viewer
+python3 -m http.server 8000                       # preview at http://localhost:8000
 ```
 
-The JSON files are the source of truth. Commit the regenerated `index.html` with any data changes; CI checks that the embedded data is current.
+Commit the regenerated `index.html` together with any data change; CI runs the same
+checks (and verifies the embedded data is current).

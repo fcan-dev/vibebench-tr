@@ -21,10 +21,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# `run` keys this runner understands: either they are sent in the request, or they describe the run
+# itself (date/note/do_sample, which vLLM infers from temperature=0). Anything else in a `run` block
+# would be a setting recorded but never sent — that is a data bug, so the runner refuses instead of
+# silently answering with different sampling than the model file claims.
+RUN_KEYS_SENT = {"max_tokens", "temperature", "top_p", "top_k", "min_p", "repetition_penalty",
+                 "presence_penalty", "thinking", "thinking_token_budget", "system_prompt"}
+RUN_KEYS_METADATA = {"date", "note", "do_sample"}
+HANDLED_RUN_KEYS = RUN_KEYS_SENT | RUN_KEYS_METADATA
+
 
 def completions_payload(model: str, prompt: str, max_tokens: int, temperature: float,
                         top_p: float | None = 1.0, repetition_penalty: float | None = 1.0,
-                        top_k: int | None = None, presence_penalty: float | None = None) -> dict:
+                        top_k: int | None = None, presence_penalty: float | None = None,
+                        min_p: float | None = None) -> dict:
     """Request body for /v1/completions. A None sampling value is left out entirely
     (some model cards forbid a parameter — e.g. MagibuMelez: no repetition penalty)."""
     payload = {"model": model, "prompt": prompt, "max_tokens": max_tokens, "temperature": temperature}
@@ -36,6 +46,8 @@ def completions_payload(model: str, prompt: str, max_tokens: int, temperature: f
         payload["top_k"] = top_k
     if presence_penalty is not None:
         payload["presence_penalty"] = presence_penalty
+    if min_p is not None:
+        payload["min_p"] = min_p
     return payload
 
 
@@ -43,7 +55,8 @@ def chat_payload(model: str, messages: list[dict], max_tokens: int, temperature:
                  top_p: float | None = 1.0, repetition_penalty: float | None = 1.0,
                  top_k: int | None = None, thinking: bool | None = None,
                  thinking_token_budget: int | None = None,
-                 presence_penalty: float | None = None) -> dict:
+                 presence_penalty: float | None = None,
+                 min_p: float | None = None) -> dict:
     """Request body for /v1/chat/completions (same None-means-omit rule).
 
     `thinking` is sent as chat_template_kwargs={"enable_thinking": ...} — models with a thinking
@@ -58,6 +71,8 @@ def chat_payload(model: str, messages: list[dict], max_tokens: int, temperature:
         payload["top_k"] = top_k
     if presence_penalty is not None:
         payload["presence_penalty"] = presence_penalty
+    if min_p is not None:
+        payload["min_p"] = min_p
     if thinking is not None:
         payload["chat_template_kwargs"] = {"enable_thinking": bool(thinking)}
     if thinking_token_budget is not None:
@@ -67,9 +82,10 @@ def chat_payload(model: str, messages: list[dict], max_tokens: int, temperature:
 
 def ask_completions(base_url: str, model: str, prompt: str, max_tokens: int, temperature: float,
                     top_p: float | None = 1.0, repetition_penalty: float | None = 1.0,
-                    top_k: int | None = None, presence_penalty: float | None = None):
+                    top_k: int | None = None, presence_penalty: float | None = None,
+                    min_p: float | None = None):
     payload = completions_payload(model, prompt, max_tokens, temperature, top_p,
-                                  repetition_penalty, top_k, presence_penalty)
+                                  repetition_penalty, top_k, presence_penalty, min_p)
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         base_url.rstrip("/") + "/completions", data=body,
@@ -96,14 +112,15 @@ def ask_chat(base_url: str, model: str, prompt: str, max_tokens: int, temperatur
              system_prompt: str | None = None, top_p: float | None = 1.0,
              repetition_penalty: float | None = 1.0, top_k: int | None = None,
              thinking: bool | None = None, thinking_token_budget: int | None = None,
-             presence_penalty: float | None = None):
+             presence_penalty: float | None = None,
+             min_p: float | None = None):
     messages = []
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": prompt})
     payload = chat_payload(model, messages, max_tokens, temperature, top_p,
                            repetition_penalty, top_k, thinking, thinking_token_budget,
-                           presence_penalty)
+                           presence_penalty, min_p)
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         base_url.rstrip("/") + "/chat/completions", data=body,
@@ -156,6 +173,8 @@ def main(argv=None) -> int:
     ap.add_argument("--top-k", type=int, default=None, help="override run.top_k (omitted when unset)")
     ap.add_argument("--presence-penalty", type=float, default=None,
                     help="override run.presence_penalty (omitted when unset)")
+    ap.add_argument("--min-p", type=float, default=None,
+                    help="override run.min_p (omitted when unset)")
     ap.add_argument("--thinking", action="store_true", help="force chat_template_kwargs enable_thinking=true")
     ap.add_argument("--no-thinking", action="store_true", help="force enable_thinking=false")
     args = ap.parse_args(argv)
@@ -165,6 +184,12 @@ def main(argv=None) -> int:
     questions = json.loads(Path(args.questions).read_text(encoding="utf-8"))["questions"]
     ep = model.get("endpoint", {})
     run = model.get("run", {})
+    unsent = sorted(set(run) - HANDLED_RUN_KEYS)
+    if unsent:
+        print(f"error: {mpath.name}: 'run' records {', '.join(unsent)}, which this runner never "
+              f"sends — drop the key or implement it in scripts/run_endpoint.py, so the card matches "
+              f"the request", file=sys.stderr)
+        return 2
     base_url = args.base_url or ep.get("base_url")
     model_id = ep.get("model") or model.get("id")
     api = ep.get("api", "openai-completions")
@@ -184,6 +209,11 @@ def main(argv=None) -> int:
     else:
         pp = run.get("presence_penalty")
         presence_penalty = None if pp is None else float(pp)
+    if args.min_p is not None:
+        min_p: float | None = float(args.min_p)
+    else:
+        mp = run.get("min_p")
+        min_p = None if mp is None else float(mp)
     if args.thinking:
         thinking: bool | None = True
     elif args.no_thinking:
@@ -211,14 +241,14 @@ def main(argv=None) -> int:
             r = ask_chat(base_url, model_id, q["text"], max_tokens, temperature, system_prompt,
                          top_p=top_p, repetition_penalty=repetition_penalty, top_k=top_k,
                          thinking=thinking, thinking_token_budget=thinking_token_budget,
-                         presence_penalty=presence_penalty)
+                         presence_penalty=presence_penalty, min_p=min_p)
         else:
             prompt = q["text"]
             if system_prompt:
                 prompt = f"Sistem: {system_prompt}\n\nKullanıcı: {q['text']}\nAsistan:"
             r = ask_completions(base_url, model_id, prompt, max_tokens, temperature,
                                 top_p=top_p, repetition_penalty=repetition_penalty, top_k=top_k,
-                                presence_penalty=presence_penalty)
+                                presence_penalty=presence_penalty, min_p=min_p)
         r["question_id"] = q["id"]
         model.setdefault("results", []).append(r)
         print(f"{r['completion_tokens']} tok, {r['latency_ms'] / 1000:.1f}s, {r['tok_s']} tok/s")

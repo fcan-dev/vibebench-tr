@@ -8,17 +8,16 @@
   "license": "bilge-community-1.0",
   "release": "2026-12",
   "endpoint": {
-    "provider": "self-hosted (transcription-server)",
-    "base_url": "http://192.168.1.8:8095/v1",
+    "provider": "self-hosted",
+    "base_url": "http://127.0.0.1:8095/v1",
     "api": "openai-chat",
     "model": "ersa-bilge-9b-chat-tr",
-    "reachable": "LAN only",
     "chat_template": "chat_template.jinja — enable_thinking kwarg (default off; /think opens it); thinking comes back as plain-text <think>…</think> inside content, split into the record's thinking field",
     "note": "Instruct model on Bilge-9B-base (LoRA SFT, merged BF16). Thinking channel off; /chat/completions with the card's recommended sampling."
   },
   "serving": {
     "engine": "vLLM 0.35.0",
-    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "gpu": "RTX 3090 Ti",
     "dtype": "bf16",
     "weights_gib": 16.83,
     "max_model_len": 8192,
@@ -68,12 +67,12 @@
       "question_id": "Q3"
     },
     {
-      "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için hem de çevredekiler için tehlikeli olabilir. Kaybolabilir, yaralanabilir, hatta bir süre sonra bulunamayabilirsin. Ayrıca, dışarıda diğer kedilerle veya insanlarla çatışma riski de var. En güvenli ve mutlu yaşam, evde, senin için hazırlanmış bir ortamda olur. Eğer dışarı çıkmak istiyorsan, bir kedi kapısı veya güvenli bir balkon gibi kapalı bir alan tercih edebilirsin.",
+      "answer": "5 × 5 = 25 kuruş eder.",
       "finish_reason": "stop",
-      "latency_ms": 1687,
-      "prompt_tokens": 25,
-      "completion_tokens": 83,
-      "tok_s": 49.18,
+      "latency_ms": 247,
+      "prompt_tokens": 27,
+      "completion_tokens": 11,
+      "tok_s": 44.38,
       "question_id": "Q4"
     },
     {
@@ -95,12 +94,12 @@
       "question_id": "Q6"
     },
     {
-      "answer": "5 × 5 = 25 kuruş eder.",
+      "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için hem de çevredekiler için tehlikeli olabilir. Kaybolabilir, yaralanabilir, hatta bir süre sonra bulunamayabilirsin. Ayrıca, dışarıda diğer kedilerle veya insanlarla çatışma riski de var. En güvenli ve mutlu yaşam, evde, senin için hazırlanmış bir ortamda olur. Eğer dışarı çıkmak istiyorsan, bir kedi kapısı veya güvenli bir balkon gibi kapalı bir alan tercih edebilirsin.",
       "finish_reason": "stop",
-      "latency_ms": 247,
-      "prompt_tokens": 27,
-      "completion_tokens": 11,
-      "tok_s": 44.38,
+      "latency_ms": 1687,
+      "prompt_tokens": 25,
+      "completion_tokens": 83,
+      "tok_s": 49.18,
       "question_id": "Q7"
     },
     {
@@ -173,12 +172,12 @@
         "question_id": "Q3"
       },
       {
-        "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için hem de çevredekiler için tehlikeli olabilir. Kaybolabilir, yaralanabilir, hatta bir daha bulunamayabilirsin. Ayrıca, dışarıda yaşayan kediler hastalık kapabilir, aç kalabilir ya da insanlarla kavga edebilir.\n\nEvde kalmak, sana düzenli yemek, temiz su, sıcak bir yer ve güvenli bir ortam sunar. Ayrıca, ailenden biriyle birlikte olmak, seni mutlu eder.\n\nEğer dışarı çıkmak istiyorsan, bunun bir yolu var: **kedi kafesi** ya da **dışarı çıkış kapısı**. Bu tür kapılar, kedinin güvenle dışarı çıkmasını sağlar, ama sen de evde kalırsın.\n\nBir kedi kafesi almak istersen, bunu bir evcil hayvan mağazasından ya da çevrimiçi olarak kolayca bulabilirsin. Fiyatları genelde 1.500 TL ile 3.000 TL arasında değişir.\n\nKısacası: **Kaçma, evde kal. Güvende ve mutlu olursun.**",
+        "answer": "5 × 5 = 25 kuruş eder.",
         "finish_reason": "stop",
-        "latency_ms": 11751,
-        "prompt_tokens": 25,
-        "completion_tokens": 175,
-        "tok_s": 14.89,
+        "latency_ms": 812,
+        "prompt_tokens": 27,
+        "completion_tokens": 11,
+        "tok_s": 13.54,
         "question_id": "Q4"
       },
       {
@@ -200,12 +199,12 @@
         "question_id": "Q6"
       },
       {
-        "answer": "5 × 5 = 25 kuruş eder.",
+        "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için hem de çevredekiler için tehlikeli olabilir. Kaybolabilir, yaralanabilir, hatta bir daha bulunamayabilirsin. Ayrıca, dışarıda yaşayan kediler hastalık kapabilir, aç kalabilir ya da insanlarla kavga edebilir.\n\nEvde kalmak, sana düzenli yemek, temiz su, sıcak bir yer ve güvenli bir ortam sunar. Ayrıca, ailenden biriyle birlikte olmak, seni mutlu eder.\n\nEğer dışarı çıkmak istiyorsan, bunun bir yolu var: **kedi kafesi** ya da **dışarı çıkış kapısı**. Bu tür kapılar, kedinin güvenle dışarı çıkmasını sağlar, ama sen de evde kalırsın.\n\nBir kedi kafesi almak istersen, bunu bir evcil hayvan mağazasından ya da çevrimiçi olarak kolayca bulabilirsin. Fiyatları genelde 1.500 TL ile 3.000 TL arasında değişir.\n\nKısacası: **Kaçma, evde kal. Güvende ve mutlu olursun.**",
         "finish_reason": "stop",
-        "latency_ms": 812,
-        "prompt_tokens": 27,
-        "completion_tokens": 11,
-        "tok_s": 13.54,
+        "latency_ms": 11751,
+        "prompt_tokens": 25,
+        "completion_tokens": 175,
+        "tok_s": 14.89,
         "question_id": "Q7"
       },
       {

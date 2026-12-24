@@ -5,7 +5,7 @@
   "hf_model": "alibayram/magibu-melez-vllm-4bit",
   "serving": {
     "engine": "vLLM 0.35.0 + magibu-vllm 0.2.0 plugin",
-    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "gpu": "RTX 3090 Ti",
     "dtype": "4-bit (W4A16)",
     "weights_gib": 20.21,
     "max_model_len": 4096,
@@ -23,11 +23,10 @@
   "family": "MagibuMelez",
   "parameters": "34.3B",
   "endpoint": {
-    "provider": "self-hosted (transcription-server)",
-    "base_url": "http://192.168.1.8:8095/v1",
+    "provider": "self-hosted",
+    "base_url": "http://127.0.0.1:8095/v1",
     "api": "openai-chat",
     "model": "magibu-melez-4bit",
-    "reachable": "LAN only",
     "chat_template": "repo chat_template.jinja — enable_thinking kwarg; no repetition_penalty (model card forbids it)",
     "note": "4-bit vLLM build of MagibuMelez (W4A16) on the single 3090 Ti. Thinking channel off (/v1/chat/completions)."
   },
@@ -72,12 +71,12 @@
       "question_id": "Q3"
     },
     {
-      "answer": "Miyav! Bir yapay zeka asistanı olarak sana dürüst olmam gerekirse: **Hayır, kaçmamalısın.**\n\nNedenlerini şöyle sıralayayım:\n\n1. **Güvenlik:** Dışarısı çok tehlikeli. Arabalar, köpekler ve seni incitebilecek pek çok şey var.\n2. **Konfor:** Evde sıcak bir yatak, düzenli mama ve seni seven insanlar var. Dışarıda karnını doyurmak ve kuru kalmak çok zordur.\n3. **Sağlık:** Dışarıdaki bakteriler ve parazitler seni hasta edebilir.\n\nEğer sıkıldıysan, sahiplerinden daha fazla oyun oynamalarını veya yeni bir oyuncak getirmelerini isteyebilirsin. Evin en rahat köşesinde kıvrılıp uyumak her zaman en iyi seçenektir! 🐾",
+      "answer": "25 kuruş eder.",
       "finish_reason": "stop",
-      "latency_ms": 11463,
-      "prompt_tokens": 90,
-      "completion_tokens": 157,
-      "tok_s": 13.7,
+      "latency_ms": 1347,
+      "prompt_tokens": 92,
+      "completion_tokens": 6,
+      "tok_s": 4.45,
       "question_id": "Q4"
     },
     {
@@ -99,12 +98,12 @@
       "question_id": "Q6"
     },
     {
-      "answer": "25 kuruş eder.",
+      "answer": "Miyav! Bir yapay zeka asistanı olarak sana dürüst olmam gerekirse: **Hayır, kaçmamalısın.**\n\nNedenlerini şöyle sıralayayım:\n\n1. **Güvenlik:** Dışarısı çok tehlikeli. Arabalar, köpekler ve seni incitebilecek pek çok şey var.\n2. **Konfor:** Evde sıcak bir yatak, düzenli mama ve seni seven insanlar var. Dışarıda karnını doyurmak ve kuru kalmak çok zordur.\n3. **Sağlık:** Dışarıdaki bakteriler ve parazitler seni hasta edebilir.\n\nEğer sıkıldıysan, sahiplerinden daha fazla oyun oynamalarını veya yeni bir oyuncak getirmelerini isteyebilirsin. Evin en rahat köşesinde kıvrılıp uyumak her zaman en iyi seçenektir! 🐾",
       "finish_reason": "stop",
-      "latency_ms": 1347,
-      "prompt_tokens": 92,
-      "completion_tokens": 6,
-      "tok_s": 4.45,
+      "latency_ms": 11463,
+      "prompt_tokens": 90,
+      "completion_tokens": 157,
+      "tok_s": 13.7,
       "question_id": "Q7"
     },
     {

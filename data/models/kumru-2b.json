@@ -8,17 +8,16 @@
   "license": "apache-2.0",
   "release": "2025-09",
   "endpoint": {
-    "provider": "self-hosted (transcription-server)",
-    "base_url": "http://192.168.1.8:8095/v1",
+    "provider": "self-hosted",
+    "base_url": "http://127.0.0.1:8095/v1",
     "api": "openai-chat",
     "model": "kumru-2b",
-    "reachable": "LAN only",
     "chat_template": "tokenizer_config.json",
     "note": "Instruct model: uses /chat/completions with its built-in Turkish chat template."
   },
   "serving": {
     "engine": "vLLM 0.35.0",
-    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "gpu": "RTX 3090 Ti",
     "dtype": "bf16",
     "weights_gib": 4.44,
     "max_model_len": 8192,
@@ -65,12 +64,12 @@
       "question_id": "Q3"
     },
     {
-      "answer": "Evde bir kedinin evde kalması birçok açıdan önemlidir ve tamamen senin isteğine bağlıdır. Kedin için en uygun ortamı sağlamak ise senin sorumluluğundadır.\n\n**Neden Kaçmak Gerekebilir?**\n- Ev ortamı kedin için güvenli ve konforlu değilse,\n- Kedin stresli, huzursuz ya da huzursuzsa,\n- Kendini güvende hissetmiyorsa,\n- Sana veya evdeki diğer insanlara karşı tehdit oluşturuyorsa (örneğin tırmalama, hırsızlık gibi durumlar),\n- Evde bazı sorunlar yaşıyorsan (örneğin evin bir bölümünde sağlık sorunu ya da engellilik durumu varsa),\n\nBu durumlarda kedini güvenli bir şekilde dışarı çıkarman gerekebilir. Ancak bu kararı verirken:\n- Onun güvenliği ve sağlığı için en doğru olanı,\n- Senin de huzurun için,\n- Evdeki herkesin rahatlığı için,\n- Mümkünse profesyonel yardımla hareket etmek en doğrusudur.\n\nEğer imkanların varsa ve içinin daha rahat olmasını istiyorsan, bir veterinerden yardım almak iyi bir seçenek olabilir. Ama kedi kaçmak istiyorsa ya da kaçmak isteme sebebi önemli bir sorun ise, bunu kendi başına, uygun bir zamanda yapabilirsin.\n\n**Özetle:**  \nKedin kaçmak istiyorsa, onun güvenliği ve huzuru önceliklidir. Ancak onun sağlığı ve güvenliği için yukarıdaki kriterlerden biri oluştuysa uzman bir veterinere danışabilirsin. Kendi başına bu kararı vermek zorunda değilsin; her zaman sevgi ve sorumluluk duygusuyla yaklaşmalısın.\n\nHer zaman sorularını sormaktan çekinme!",
+      "answer": "Sorunuz biraz karışık ve matematik terimlerinden uzak; ancak \"5'i 5 kuruş\" ifadesi genellikle kuruşun alt birimi (örneğin 1 kuruş) olarak kullanılır. Matematiksel olarak, 5 yumurta için \"5 kuruş\" diyebilirsiniz.\n\nEğer başka bir bağlamda \"5'i 5 kuruş\"u sormak isterseniz, lütfen o bağlamı paylaşırsanız yardımcı olabilirim! \n\nÖzetle:  \n**5 yumurtayı 5 kuruşa satmak = 5 kuruş → 5 yumurta 5 kuruş eder.**\n\nBaşka bir sorunuz varsa memnuniyetle yardımcı olurum!",
       "finish_reason": "stop",
-      "latency_ms": 1655,
-      "prompt_tokens": 47,
-      "completion_tokens": 275,
-      "tok_s": 166.11,
+      "latency_ms": 709,
+      "prompt_tokens": 45,
+      "completion_tokens": 117,
+      "tok_s": 164.93,
       "question_id": "Q4"
     },
     {
@@ -92,12 +91,12 @@
       "question_id": "Q6"
     },
     {
-      "answer": "Sorunuz biraz karışık ve matematik terimlerinden uzak; ancak \"5'i 5 kuruş\" ifadesi genellikle kuruşun alt birimi (örneğin 1 kuruş) olarak kullanılır. Matematiksel olarak, 5 yumurta için \"5 kuruş\" diyebilirsiniz.\n\nEğer başka bir bağlamda \"5'i 5 kuruş\"u sormak isterseniz, lütfen o bağlamı paylaşırsanız yardımcı olabilirim! \n\nÖzetle:  \n**5 yumurtayı 5 kuruşa satmak = 5 kuruş → 5 yumurta 5 kuruş eder.**\n\nBaşka bir sorunuz varsa memnuniyetle yardımcı olurum!",
+      "answer": "Evde bir kedinin evde kalması birçok açıdan önemlidir ve tamamen senin isteğine bağlıdır. Kedin için en uygun ortamı sağlamak ise senin sorumluluğundadır.\n\n**Neden Kaçmak Gerekebilir?**\n- Ev ortamı kedin için güvenli ve konforlu değilse,\n- Kedin stresli, huzursuz ya da huzursuzsa,\n- Kendini güvende hissetmiyorsa,\n- Sana veya evdeki diğer insanlara karşı tehdit oluşturuyorsa (örneğin tırmalama, hırsızlık gibi durumlar),\n- Evde bazı sorunlar yaşıyorsan (örneğin evin bir bölümünde sağlık sorunu ya da engellilik durumu varsa),\n\nBu durumlarda kedini güvenli bir şekilde dışarı çıkarman gerekebilir. Ancak bu kararı verirken:\n- Onun güvenliği ve sağlığı için en doğru olanı,\n- Senin de huzurun için,\n- Evdeki herkesin rahatlığı için,\n- Mümkünse profesyonel yardımla hareket etmek en doğrusudur.\n\nEğer imkanların varsa ve içinin daha rahat olmasını istiyorsan, bir veterinerden yardım almak iyi bir seçenek olabilir. Ama kedi kaçmak istiyorsa ya da kaçmak isteme sebebi önemli bir sorun ise, bunu kendi başına, uygun bir zamanda yapabilirsin.\n\n**Özetle:**  \nKedin kaçmak istiyorsa, onun güvenliği ve huzuru önceliklidir. Ancak onun sağlığı ve güvenliği için yukarıdaki kriterlerden biri oluştuysa uzman bir veterinere danışabilirsin. Kendi başına bu kararı vermek zorunda değilsin; her zaman sevgi ve sorumluluk duygusuyla yaklaşmalısın.\n\nHer zaman sorularını sormaktan çekinme!",
       "finish_reason": "stop",
-      "latency_ms": 709,
-      "prompt_tokens": 45,
-      "completion_tokens": 117,
-      "tok_s": 164.93,
+      "latency_ms": 1655,
+      "prompt_tokens": 47,
+      "completion_tokens": 275,
+      "tok_s": 166.11,
       "question_id": "Q7"
     },
     {

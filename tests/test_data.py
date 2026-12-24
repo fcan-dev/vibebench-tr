@@ -36,6 +36,19 @@ class TestRepoData(unittest.TestCase):
         # results), but the benchmark itself must hold answers.
         self.assertGreater(answered, 0)
 
+    def test_run_blocks_only_record_sendable_settings(self):
+        """A `run` block must not record a sampling setting the runner never sends.
+
+        KTS's card recommends min_p; a row that stores such a key without the runner sending
+        it claims sampling the answers were not produced with.
+        """
+        import run_endpoint
+        m = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))
+        for entry in m["models"]:
+            doc = json.loads((ROOT / entry["file"]).read_text(encoding="utf-8"))
+            unsent = set(doc.get("run", {})) - run_endpoint.HANDLED_RUN_KEYS
+            self.assertFalse(unsent, f"{entry['file']}: run keys never sent: {sorted(unsent)}")
+
     def test_new_questions_allowed_unanswered(self):
         """A PR can add a question without answers — that must still validate."""
         q = json.loads((ROOT / "data/questions.json").read_text(encoding="utf-8"))
@@ -161,6 +174,13 @@ class TestPayload(unittest.TestCase):
         p = self.re.chat_payload("m", [{"role": "user", "content": "x"}], 512, 0.3)
         self.assertNotIn("chat_template_kwargs", p)
         self.assertNotIn("thinking_token_budget", p)
+
+    def test_min_p_sent_when_recorded(self):
+        p = self.re.chat_payload("m", [{"role": "user", "content": "x"}], 1024, 0.6,
+                                 top_p=0.9, top_k=20, min_p=0.05)
+        self.assertEqual(p["min_p"], 0.05)
+        q = self.re.completions_payload("m", "p", 256, 0.6)
+        self.assertNotIn("min_p", q)
 
     def test_magibu_model_file_omits_penalty(self):
         """MagibuMelez runs with its own card settings: no repetition penalty, top_k 64."""

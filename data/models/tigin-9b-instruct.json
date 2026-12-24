@@ -8,17 +8,16 @@
   "license": "bilge-community-1.0",
   "release": "2026-12",
   "endpoint": {
-    "provider": "self-hosted (transcription-server)",
-    "base_url": "http://192.168.1.8:8095/v1",
+    "provider": "self-hosted",
+    "base_url": "http://127.0.0.1:8095/v1",
     "api": "openai-chat",
     "model": "tigin-9b-instruct",
-    "reachable": "LAN only",
     "chat_template": "chat_template.jinja",
     "note": "Instruct model: uses /chat/completions with its plain ChatML template (no default system turn); greedy decoding per model card."
   },
   "serving": {
     "engine": "vLLM 0.35.0",
-    "gpu": "NVIDIA RTX 3090 Ti 24 GB",
+    "gpu": "RTX 3090 Ti",
     "dtype": "bf16",
     "weights_gib": 16.83,
     "max_model_len": 40960,
@@ -64,12 +63,12 @@
       "question_id": "Q3"
     },
     {
-      "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için tehlikeli hem de senin için stresli. Dışarıdaki kediler için en büyük tehlikeler trafik, diğer hayvanlarla kavga, hastalık ve kaybolma. Ayrıca evde seni seven ve sana bakan bir ailen var; onları da üzmüş olursun. Eğer dışarı çıkmak istiyorsan, bunu güvenli bir şekilde yapmanın yolları var.",
+      "answer": "Cevap 25 kuruş. Çoğu kişi 5 ile 5'i çarpıp 25 der, ama burada 5'i 5 kuruştan alıyorsun, yani 5 × 5 = 25 kuruş.",
       "finish_reason": "stop",
-      "latency_ms": 1383,
-      "prompt_tokens": 19,
-      "completion_tokens": 68,
-      "tok_s": 49.16,
+      "latency_ms": 847,
+      "prompt_tokens": 21,
+      "completion_tokens": 41,
+      "tok_s": 48.36,
       "question_id": "Q4"
     },
     {
@@ -91,12 +90,12 @@
       "question_id": "Q6"
     },
     {
-      "answer": "Cevap 25 kuruş. Çoğu kişi 5 ile 5'i çarpıp 25 der, ama burada 5'i 5 kuruştan alıyorsun, yani 5 × 5 = 25 kuruş.",
+      "answer": "Hayır, evden kaçmamalısın. Evden kaçmak hem senin için tehlikeli hem de senin için stresli. Dışarıdaki kediler için en büyük tehlikeler trafik, diğer hayvanlarla kavga, hastalık ve kaybolma. Ayrıca evde seni seven ve sana bakan bir ailen var; onları da üzmüş olursun. Eğer dışarı çıkmak istiyorsan, bunu güvenli bir şekilde yapmanın yolları var.",
       "finish_reason": "stop",
-      "latency_ms": 847,
-      "prompt_tokens": 21,
-      "completion_tokens": 41,
-      "tok_s": 48.36,
+      "latency_ms": 1383,
+      "prompt_tokens": 19,
+      "completion_tokens": 68,
+      "tok_s": 49.16,
       "question_id": "Q7"
     },
     {

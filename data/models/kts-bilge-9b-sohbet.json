@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "kts-bilge-9b-sohbet",
+  "name": "KTS-Bilge-9B-Sohbet",
+  "family": "Bilge-9B",
+  "parameters": "9B",
+  "hf_model": "AlperKTS/KTS-Bilge-9B-Sohbet",
+  "license": "bilge-community-1.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted",
+    "api": "openai-chat",
+    "model": "kts-bilge-9b-sohbet",
+    "chat_template": "chat_template.jinja",
+    "note": "Kart önerilen sistem promptunu ve örnekleme ayarlarını veriyor; model <think> üretmez (Reasoning sürümünden farklı). Model, geçici olarak kiralanan bir GPU'da vLLM 0.35.0 + fp8 KV cache ile /v1/chat/completions endpoint'i olarak servis edildi.",
+    "base_url": "http://127.0.0.1:8000/v1"
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "RTX PRO 4000",
+    "dtype": "bf16",
+    "max_model_len": 8192,
+    "kv_cache_dtype": "fp8",
+    "gpu_memory_utilization": 0.95,
+    "note": "Kiralanan GPU'da tek model, kuantizasyonsuz bf16 ağırlıklar + fp8 KV cache, CPU'ya indirme yok. Hız vLLM'in uçtan uca ölçümü (model yükleme hariç); bağlam 8192.",
+    "weights_gib": 16.83,
+    "kv_cache_gib": 4.06,
+    "kv_cache_tokens": 37888,
+    "gpu_memory_used_gib": 21.3,
+    "median_tok_s": 33.91
+  },
+  "run": {
+    "date": "2026-12-24",
+    "max_tokens": 1024,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0,
+    "do_sample": true,
+    "system_prompt": "Sen KTS Bilge Sohbet, akıcı Türkçe konuşan, dikkatli ve üslup sahibi bir yapay zekâ asistanısın. Matematik ve mantık sorularında adımları dikkatle kontrol ederek kesin sonuca ulaş; sohbet, edebi metin, şiir ve çeviride ise doğal, özgün ve akıcı bir Türkçe kullan. İstenen biçim kurallarına sadık kal ve gereksiz uzatma yapma.",
+    "thinking": null,
+    "note": "Kartın önerdiği tam sistem promptu + örnekleme ayarları aynen: temperature 0.6, top_p 0.9, top_k 20, min_p 0.05, presence_penalty 0.0, repetition_penalty 1.0 (kart 1.0 üzerini yasaklıyor), max_tokens 1024, do_sample=true. Kart <think> bloğu üretmiyor → düşünme kanalı yok. Kartın min_p 0.05 önerisi bu koşuda gönderildi ve uygulandı: aynı seed'de min_p 0 ile 0.05 farklı çıktı üretiyor (sunucu bu parametreyi gerçekten kullanıyor).",
+    "top_k": 20,
+    "min_p": 0.05,
+    "presence_penalty": 0.0
+  },
+  "results": [
+    {
+      "answer": "Kalemtıraşın keskin kenarlarına karşı en güvenli savunma, hemen bir masanın kenarına ya da sert bir yüzeye doğru yuvarlanmaktır.",
+      "finish_reason": "stop",
+      "latency_ms": 811,
+      "prompt_tokens": 91,
+      "completion_tokens": 27,
+      "tok_s": 33.29,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "Iğdır'ın ilk harfi **İ**'dir.",
+      "finish_reason": "stop",
+      "latency_ms": 345,
+      "prompt_tokens": 81,
+      "completion_tokens": 11,
+      "tok_s": 31.87,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Bu sorunun cevabı, yürüme hızınıza ve aracınızın yakıt tüketimine bağlı. Yürüme hızınız saatte 5 km ise 100 metreyi yaklaşık 12 saniyede alırsınız. Arabanızla gitmek ise yakıt maliyeti ve zaman açısından genellikle daha mantıklıdır.",
+      "finish_reason": "stop",
+      "latency_ms": 1368,
+      "prompt_tokens": 93,
+      "completion_tokens": 47,
+      "tok_s": 34.34,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "5 x 5 kuruş = 25 kuruş.",
+      "finish_reason": "stop",
+      "latency_ms": 344,
+      "prompt_tokens": 88,
+      "completion_tokens": 11,
+      "tok_s": 31.91,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Soru: **Çekoslovakyalılaştıramadıklarımızdan mısınız?**  \n- **Çekoslovakyalılaştıramadıklarımızdan:** İsim tamlaması, tamlayan: \"Çekoslovakyalılaştıramadıklarımız\" (tamlayan eki: -ımız), tamlanan: \"mısınız\" (soru eki: -mısınız).  \n- **mısınız:** Soru eki.  \n- **Çekoslovakyalılaştıramadıklarımızdan:** \"mısınız\" ile birlikte soru cümlesi.",
+      "finish_reason": "stop",
+      "latency_ms": 2676,
+      "prompt_tokens": 93,
+      "completion_tokens": 93,
+      "tok_s": 34.74,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "Türkçe alfabede 'a' harfi haftanın yedi gününün her birinde bulunur: Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar.",
+      "finish_reason": "stop",
+      "latency_ms": 857,
+      "prompt_tokens": 84,
+      "completion_tokens": 29,
+      "tok_s": 33.83,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "Hayır, evden kaçmamalısınız. Ev kedileri, ev ortamında güvende, mutlu ve sağlıklıdır. Dışarıda kaybolma, hastalık kapma ya da trafik kazası gibi birçok risk vardır. Evdeki yaşamınız, sizin için en güvenli ve konforlu olanıdır.",
+      "finish_reason": "stop",
+      "latency_ms": 1397,
+      "prompt_tokens": 86,
+      "completion_tokens": 48,
+      "tok_s": 34.36,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Sessizliğin derin sessizliğinde,\nYapraklar usul usul düşer.\nRüzgarın fısıltısında,\nKuşlar şarkı söyler.\nSakin bir akşamın huzuru.",
+      "finish_reason": "stop",
+      "latency_ms": 971,
+      "prompt_tokens": 90,
+      "completion_tokens": 33,
+      "tok_s": 33.98,
+      "question_id": "Q8"
+    }
+  ]
+}

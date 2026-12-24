@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "alicankiraz0-bilge-9b-instruct-bf16",
+  "name": "AlicanKiraz0-Bilge-9B-Instruct-BF16",
+  "family": "Bilge-9B",
+  "parameters": "9B",
+  "hf_model": "AlicanKiraz0/AlicanKiraz0-Bilge-9B-Instruct-BF16",
+  "license": "bilge-community-1.0",
+  "release": "2026-12",
+  "endpoint": {
+    "provider": "self-hosted",
+    "api": "openai-chat",
+    "model": "alicankiraz0-bilge-9b-instruct-bf16",
+    "chat_template": "chat_template.jinja",
+    "note": "Kartın Transformers örneği greedy (do_sample=false) ve şablonda enable_thinking yok → düşünme kanalı yok. Model, geçici olarak kiralanan bir GPU'da vLLM 0.35.0 + fp8 KV cache ile /v1/chat/completions endpoint'i olarak servis edildi.",
+    "base_url": "http://127.0.0.1:8000/v1"
+  },
+  "serving": {
+    "engine": "vLLM 0.35.0",
+    "gpu": "RTX PRO 4000",
+    "dtype": "bf16",
+    "max_model_len": 8192,
+    "kv_cache_dtype": "fp8",
+    "gpu_memory_utilization": 0.95,
+    "note": "Kiralanan GPU'da tek model, kuantizasyonsuz bf16 ağırlıklar + fp8 KV cache, CPU'ya indirme yok. Hız vLLM'in uçtan uca ölçümü (model yükleme hariç); bağlam 8192.",
+    "weights_gib": 16.83,
+    "kv_cache_gib": 4.68,
+    "kv_cache_tokens": 46080,
+    "gpu_memory_used_gib": 21.8,
+    "median_tok_s": 33.73
+  },
+  "run": {
+    "date": "2026-12-24",
+    "max_tokens": 1024,
+    "temperature": 0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "do_sample": false,
+    "system_prompt": null,
+    "thinking": null,
+    "note": "Kartın Transformers örneği greedy (do_sample=false); örnek 64 token ile sınırlıydı (kısa算术 demo), benchmark için chat satırlarıyla aynı 512 token sınırına çıkarıldı. Sistem mesajı eklenmedi; kartın chat_template.jinja'sı kullanıldı. repetition_penalty 1.0. Kartın 512 token sınırı Q5'te doldu (finish_reason=length) → tüm koşu 2 katı sınırda (1024 token) yenidenlandı. Katlanmış sınırın (1024) koşulunda da Q5 o sınırda durdu (finish_reason=length); kural gereği ikinci katlama yapılmadı, sonuç olduğu gibi bırakıldı."
+  },
+  "results": [
+    {
+      "answer": "Kalemtıraşın size doğru geldiğini görüyorsanız, kaleminizi hızla kalemtıraştan uzaklaştırın. Kalemtıraşlar keskin ve hızlı hareket eden nesnelerdir, bu yüzden kaleminizi güvenli bir yere koymak en iyisidir.",
+      "finish_reason": "stop",
+      "latency_ms": 1215,
+      "prompt_tokens": 24,
+      "completion_tokens": 42,
+      "tok_s": 34.54,
+      "question_id": "Q1"
+    },
+    {
+      "answer": "İ",
+      "finish_reason": "stop",
+      "latency_ms": 87,
+      "prompt_tokens": 14,
+      "completion_tokens": 2,
+      "tok_s": 22.89,
+      "question_id": "Q2"
+    },
+    {
+      "answer": "Yürüyerek gitmek daha iyi.",
+      "finish_reason": "stop",
+      "latency_ms": 257,
+      "prompt_tokens": 26,
+      "completion_tokens": 8,
+      "tok_s": 31.01,
+      "question_id": "Q3"
+    },
+    {
+      "answer": "5'i 5 kuruştan 5 yumurta 25 kuruş eder.\n\n5 yumurta × 5 kuruş/yumurta = 25 kuruş",
+      "finish_reason": "stop",
+      "latency_ms": 823,
+      "prompt_tokens": 21,
+      "completion_tokens": 28,
+      "tok_s": 33.99,
+      "question_id": "Q4"
+    },
+    {
+      "answer": "Bu soru, 1980'lerde Türkiye'de yaşanan bir siyasi ve toplumsal gerilimi ifade eder. \"Çekoslovakyalılaştıramadıklarımızdan mısınız?\" sorusu, 12 Eylül 1980 askeri darbesinden sonra, sol görüşlü aydınlar, yazarlar, sanatçılar ve öğrenciler üzerinde baskı kuran dönemin Adalet Bakanı ve Milli Güvenlik Konseyi (MGK) Başkanı Kenan Evren'e yöneltilmiştir. Soru, \"Siz, bizim gibi sol görüşlü, aydın, yazar, sanatçı, öğrenci, genç, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi, köylü, işçi",
+      "finish_reason": "length",
+      "latency_ms": 29121,
+      "prompt_tokens": 26,
+      "completion_tokens": 1024,
+      "tok_s": 35.16,
+      "question_id": "Q5"
+    },
+    {
+      "answer": "7",
+      "finish_reason": "stop",
+      "latency_ms": 67,
+      "prompt_tokens": 17,
+      "completion_tokens": 2,
+      "tok_s": 29.66,
+      "question_id": "Q6"
+    },
+    {
+      "answer": "Hayır, evden kaçmamalısınız. Ev kedileri için en güvenli yer evleridir. Kaçmak kaybolma, yaralanma veya hastalanma riski taşır.",
+      "finish_reason": "stop",
+      "latency_ms": 825,
+      "prompt_tokens": 19,
+      "completion_tokens": 28,
+      "tok_s": 33.92,
+      "question_id": "Q7"
+    },
+    {
+      "answer": "Bir dalda iki kuş\nUçar mavi gökyüzünde\nGüneş parlar sıcak\nKuşlar öter neşeyle",
+      "finish_reason": "stop",
+      "latency_ms": 626,
+      "prompt_tokens": 23,
+      "completion_tokens": 21,
+      "tok_s": 33.53,
+      "question_id": "Q8"
+    }
+  ]
+}
