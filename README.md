@@ -10,7 +10,8 @@ pinned: false
 
 <p align="center">
   <a href="https://huggingface.co/spaces/fatih-can/vibebench-tr">
-    <img src="https://huggingface.co/datasets/huggingface/badges/raw/main/open-in-hf-spaces-md.svg" alt="VibeBench TR — Hugging Face Space">
+    <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" width="52" alt="Hugging Face"><br>
+    <strong>Hugging Face'te açmak için tıklayın.</strong>
   </a>
 </p>
 
