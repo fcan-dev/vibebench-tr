@@ -232,16 +232,8 @@ function entryModel(key) {
 const validKey = k => !!entryModel(k);
 const selected = () => state.sel.map(entryModel).filter(Boolean);
 const currentModel = () => entryModel(state.sel[0]);
-const LS = "vibebench-tr.sel";
-const saveSel = () => { try { localStorage.setItem(LS, `${state.compare ? "1" : "0"}|${state.sel.join(",")}`); } catch (e) {} };
-const loadSel = () => {
-  try {
-    const raw = localStorage.getItem(LS);
-    if (!raw) return { compare: false, keys: [] };
-    const [flag, list = ""] = String(raw).split("|");
-    return { compare: flag === "1", keys: list.split(",").map(s => s.trim()).filter(Boolean) };
-  } catch (e) { return { compare: false, keys: [] }; }
-};
+/* the selection is never remembered: every open starts with no model selected.
+   Only an explicit ?m= link (a shared state) picks a model on load. */
 function syncURL() {
   try {
     const p = new URLSearchParams(location.search);
@@ -380,10 +372,8 @@ function init() {
   const { models } = state.data;
   const params = new URLSearchParams(location.search);
   const fromURL = String(params.get("m") || "").split(",").map(s => s.trim()).filter(validKey);
-  const stored = loadSel();
-  const fallback = [];  // no model preselected on a fresh open
-  const keys = fromURL.length ? fromURL : stored.keys.length ? stored.keys : fallback;
-  state.compare = params.has("cmp") ? params.get("cmp") === "1" : keys.length > 1 ? true : stored.compare;
+  const keys = fromURL;   // no model preselected on any open, unless the link says otherwise
+  state.compare = params.has("cmp") ? params.get("cmp") === "1" : keys.length > 1;
   state.sel = (state.compare ? keys : keys.slice(0, 1)).slice(0, state.MAX);
   syncFamilyFromSel();
   if (!state.sel.length && !state.family) state.family = families().includes("Bilge-9B") ? "Bilge-9B" : state.ALL;
@@ -417,7 +407,7 @@ function setCompare(on) {
   state.compare = on;
   if (!on) state.sel = state.sel.slice(0, 1);
   syncFamilyFromSel();
-  saveSel(); syncURL(); renderAll();
+  syncURL(); renderAll();
 }
 
 /* the test a card shows: the benchmark's own run, or a community-submitted run */
@@ -550,7 +540,7 @@ function selectKey(key, additive) {
   if (state.sel.length > 1) state.compare = true; // shift/⌘ adding a 2nd model turns compare mode on
   if (state.sel.length) syncFamilyFromSel();      // deselecting to empty keeps the current family
   state.sel.forEach(k => { const m = entryModel(k); if (m && !k.includes("#")) state.lastByFamily[familyOf(m)] = m.id; });
-  saveSel(); syncURL(); renderAll();
+  syncURL(); renderAll();
 }
 
 function renderFamilyChips() {
@@ -565,7 +555,7 @@ function renderFamilyChips() {
       state.sel = state.compare ? state.sel.filter(k => validKey(k)) : [picked].filter(validKey);
     }
     state.family = fam;
-    saveSel(); syncURL(); renderAll();
+    syncURL(); renderAll();
   }));
 }
 
@@ -674,7 +664,7 @@ document.getElementById("modelCards").addEventListener("click", e => {
   if (next.includes(wanted)) { next.splice(at, 1); if (!next.length) next.push(wanted); }
   else next[at] = wanted;
   state.sel = next;
-  saveSel(); syncURL(); renderAll();
+  syncURL(); renderAll();
 });
 
 // one shared open/closed state for every "Çalıştırma ayarları" details block
